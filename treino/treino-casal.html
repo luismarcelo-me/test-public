@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Treino em Casal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Rotina semanal de treino em casa para casal: hipertrofia, perda de gordura e definição.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: caderno de treino — cabeçalho fixo com semana, grade de 7 dias, cartões de exercício em coluna única, temporizador fixo no rodapé */
+:root {
+  --bg: #F2F5F3;
+  --surface: #FFFFFF;
+  --surface-2: #E8EEEA;
+  --line: #D2DBD5;
+  --fg: #15201B;
+  --muted: #56655D;
+  --accent: #1E6E5A;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #DCEDE6;
+  --ele: #2D5788;
+  --ele-bg: #E5EDF7;
+  --ela: #8A3A6A;
+  --ela-bg: #F6E7F0;
+  --warn: #8A5200;
+  --warn-bg: #FFF2D9;
+  --danger: #A2251D;
+  --danger-bg: #FBE8E5;
+  --shadow: 0 1px 2px rgba(21, 32, 27, .06), 0 4px 14px rgba(21, 32, 27, .05);
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius: 14px;
+  --timer-h: 122px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1311; --surface: #151D1A; --surface-2: #1E2824; --line: #2B3732;
+    --fg: #E4ECE8; --muted: #9BAAA3; --accent: #5CC3A5; --accent-ink: #052019; --accent-soft: #173229;
+    --ele: #8EB8EB; --ele-bg: #18243a; --ela: #E29BC5; --ela-bg: #2D1A27;
+    --warn: #F1B84F; --warn-bg: #2D2311; --danger: #F18B81; --danger-bg: #331715;
+    --shadow: 0 1px 2px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1311; --surface: #151D1A; --surface-2: #1E2824; --line: #2B3732;
+  --fg: #E4ECE8; --muted: #9BAAA3; --accent: #5CC3A5; --accent-ink: #052019; --accent-soft: #173229;
+  --ele: #8EB8EB; --ele-bg: #18243a; --ela: #E29BC5; --ela-bg: #2D1A27;
+  --warn: #F1B84F; --warn-bg: #2D2311; --danger: #F18B81; --danger-bg: #331715;
+  --shadow: 0 1px 2px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-bottom: calc(var(--timer-h) + env(safe-area-inset-bottom, 0px) + 24px);
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--surface);
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+.wrap {
+  max-width: 860px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.num { font-variant-numeric: tabular-nums; }
+
+/* Cabeçalho */
+.top {
+  position: relative; z-index: 20;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+@media (min-width: 720px) and (min-height: 700px) {
+  .top { position: sticky; top: env(safe-area-inset-top, 0px); }
+}
+.top .wrap { padding-block: 10px; display: grid; gap: 10px; }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand h1 { font-size: 1.6rem; letter-spacing: .01em; font-weight: 700; }
+.brand h1 span { color: var(--accent); }
+.brand-tools { display: flex; gap: 8px; align-items: center; }
+.iconbtn {
+  min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface-2); font-size: .85rem; font-weight: 600; white-space: nowrap;
+}
+.weeks { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: 6px; align-items: center; }
+.weeks .lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding-right: 4px; }
+.wk {
+  min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+  font-weight: 600; font-size: .9rem;
+}
+.wk[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.day {
+  min-height: 52px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+  display: grid; place-items: center; padding: 4px 0; line-height: 1.1;
+}
+.day b { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; }
+.day small { font-size: .62rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.day.rest b { color: var(--muted); }
+.day[aria-current="page"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.day[aria-current="page"] small, .day.rest[aria-current="page"] b { color: var(--bg); opacity: .85; }
+.day .dot { width: 6px; height: 6px; border-radius: 50%; background: transparent; margin-top: 2px; }
+.day.done .dot { background: var(--accent); }
+.info { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.info button {
+  min-height: 40px; border-radius: 10px; border: 1px solid transparent; background: var(--surface-2);
+  font-size: .8rem; font-weight: 600; padding: 0 4px;
+}
+.info button[aria-current="page"] { border-color: var(--fg); background: var(--surface); }
+
+/* Avisos */
+.banner {
+  margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: .9rem;
+  background: var(--warn-bg); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+}
+
+/* Cabeçalho do dia */
+main { padding-block: 18px; display: grid; gap: 16px; }
+.dayhead { display: grid; gap: 8px; }
+.eyebrow { font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+.dayhead h2 { font-size: 2.3rem; font-weight: 700; }
+.dayhead p { margin: 0; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--fg);
+}
+.chip.together { background: var(--accent-soft); color: var(--accent); }
+.progress { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 4px; }
+.bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+.progress span { font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.weeknote {
+  border-left: 4px solid var(--accent); background: var(--surface); padding: 12px 14px;
+  border-radius: 0 12px 12px 0; font-size: .9rem; box-shadow: var(--shadow);
+}
+.weeknote b { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: .02em; }
+
+/* Blocos (aquecimento, cardio, volta à calma) */
+.block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.block > summary, .block > .bhead {
+  list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer;
+}
+.block > summary::-webkit-details-marker { display: none; }
+.block .bt { flex: 1; min-width: 0; }
+.block .bt h3 { font-size: 1.3rem; font-weight: 700; }
+.block .bt small { color: var(--muted); font-size: .8rem; }
+.block .caret { color: var(--muted); transition: transform .2s; font-size: .9rem; }
+.block[open] .caret { transform: rotate(180deg); }
+.block .bbody { padding: 0 14px 14px; display: grid; gap: 10px; }
+.block ol, .block ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.block.cardio { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.zone-pill { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+
+/* Checkbox grande */
+.chk { position: relative; flex: none; width: 34px; height: 34px; }
+.chk input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+.chk span {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  border: 2px solid var(--line); background: var(--surface); transition: background .15s, border-color .15s;
+}
+.chk input:checked + span { background: var(--accent); border-color: var(--accent); }
+.chk input:checked + span::after {
+  content: ""; width: 10px; height: 17px; border: solid var(--accent-ink); border-width: 0 3px 3px 0;
+  transform: rotate(45deg) translate(-1px, -2px);
+}
+.chk input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Cartão de exercício */
+.exlist { display: grid; gap: 14px; }
+.ex {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px; display: grid; gap: 12px; box-shadow: var(--shadow); min-width: 0;
+}
+.ex.is-done { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.ex.is-done h3 { color: var(--muted); }
+.exhead { display: flex; gap: 12px; align-items: flex-start; }
+.exhead .t { flex: 1; min-width: 0; }
+.exhead .order { font-family: var(--font-display); color: var(--muted); font-weight: 600; font-size: .95rem; }
+.exhead h3 { font-size: 1.45rem; font-weight: 700; }
+.exhead .eq { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
+.specs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.specs div { background: var(--surface-2); border-radius: 10px; padding: 7px 8px; min-width: 0; }
+.specs dt { font-size: .62rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.specs dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.15; }
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.who > div { border-radius: 10px; padding: 9px 11px; font-size: .86rem; min-width: 0; }
+.who .ele { background: var(--ele-bg); }
+.who .ela { background: var(--ela-bg); }
+.who b { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px; }
+.who .ele b { color: var(--ele); }
+.who .ela b { color: var(--ela); }
+.levels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .86rem; }
+.levels > div { border: 1px dashed var(--line); border-radius: 10px; padding: 8px 11px; min-width: 0; }
+.levels b { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.loads { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.loads label { display: grid; gap: 3px; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.loads label.l-ele { color: var(--ele); }
+.loads label.l-ela { color: var(--ela); }
+.loads input {
+  min-height: 44px; width: 100%; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+  padding: 0 10px; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--fg); font-weight: 500;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 600; font-size: .88rem;
+  text-decoration: none; color: var(--fg);
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.video::before { content: ""; width: 0; height: 0; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.tech { border-top: 1px solid var(--line); padding-top: 4px; }
+.tech summary { cursor: pointer; font-weight: 600; font-size: .88rem; padding: 8px 0; color: var(--accent); }
+.tech .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: .88rem; }
+.tech h4 { margin: 0 0 4px; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.tech ol, .tech ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.tech .bad li::marker { color: var(--danger); }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; font-size: .9rem; }
+.note h3 { font-size: 1.25rem; margin-bottom: 6px; }
+
+/* Páginas de informação */
+.page { display: grid; gap: 16px; }
+.page h2 { font-size: 2.2rem; }
+.page .lead { color: var(--muted); margin: 0; max-width: 65ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.panel h3 { font-size: 1.35rem; }
+.panel p { margin: 0; max-width: 68ch; }
+.panel ul, .panel ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 68ch; }
+.panel.danger { background: var(--danger-bg); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+.panel.danger h3 { color: var(--danger); }
+.panel.warn { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+.panel.warn h3 { color: var(--warn); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tablewrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; min-width: 520px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--surface-2); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td b { font-family: var(--font-display); font-size: 1.05rem; }
+.wkcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wkcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 6px; align-content: start; }
+.wkcard .n { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; line-height: 1; color: var(--accent); }
+.wkcard h3 { font-size: 1.2rem; }
+.wkcard dl { margin: 0; display: grid; gap: 4px; font-size: .84rem; }
+.wkcard dt { font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.wkcard dd { margin: 0; }
+.wkcard.deload .n { color: var(--muted); }
+.resetbtn { justify-self: start; }
+footer { padding-block: 8px 24px; color: var(--muted); font-size: .8rem; }
+footer p { margin: 0; max-width: 70ch; }
+
+/* Temporizador fixo */
+.timer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -6px 20px rgba(0,0,0,.08);
+}
+.timer .wrap { padding-block: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; }
+.tleft { min-width: 0; display: grid; gap: 4px; }
+.tmode { display: flex; gap: 4px; }
+.tmode button {
+  min-height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+  font-size: .78rem; font-weight: 600;
+}
+.tmode button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tlabel { font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.1em; }
+.tdisp {
+  font-family: var(--font-display); font-weight: 700; font-size: 2.9rem; line-height: 1; font-variant-numeric: tabular-nums;
+  text-align: right; letter-spacing: .02em;
+}
+.tdisp.running { color: var(--accent); }
+.tdisp.alarm { color: var(--danger); animation: pulse .6s ease-in-out 4; }
+@keyframes pulse { 50% { opacity: .3; } }
+.tctl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.tctl.sw { grid-template-columns: 2fr 1fr; }
+.tctl button {
+  min-height: 42px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2);
+  font-weight: 700; font-size: .86rem; font-variant-numeric: tabular-nums; padding: 0 2px; min-width: 0;
+}
+.tctl button.go { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tctl button.stop { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+
+@media (max-width: 560px) {
+  .specs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .who, .levels, .tech .cols, .grid2 { grid-template-columns: 1fr; }
+  .wkcards { grid-template-columns: 1fr 1fr; }
+  .dayhead h2 { font-size: 2rem; }
+  .brand h1 { font-size: 1.35rem; }
+  .info button { font-size: .72rem; }
+}
+@media (max-width: 360px) {
+  .day small { display: none; }
+  .tctl button { font-size: .76rem; }
+}
+@media (min-width: 720px) {
+  .timer .wrap { grid-template-columns: minmax(0, 1fr) auto 430px; }
+  .tctl { grid-column: auto; }
+  :root { --timer-h: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Treino <span>em Casal</span></h1>
+      <div class="brand-tools">
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="Alternar tema">Tema: auto</button>
+      </div>
+    </div>
+    <div class="weeks" role="group" aria-label="Semana do ciclo">
+      <span class="lbl">Semana</span>
+      <button class="wk" type="button" data-week="1" id="wk1">1</button>
+      <button class="wk" type="button" data-week="2" id="wk2">2</button>
+      <button class="wk" type="button" data-week="3" id="wk3">3</button>
+      <button class="wk" type="button" data-week="4" id="wk4">4 · Deload</button>
+    </div>
+    <nav class="days" id="daysNav" aria-label="Dias da semana"></nav>
+    <nav class="info" aria-label="Seções">
+      <button type="button" data-view="guia" id="nav-guia">Guia</button>
+      <button type="button" data-view="progressao" id="nav-progressao">Progressão</button>
+      <button type="button" data-view="alimentacao" id="nav-alimentacao">Alimentação</button>
+      <button type="button" data-view="seguranca" id="nav-seguranca">Segurança</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="banner" id="storageWarn" hidden>O navegador não permitiu salvar dados. Você pode treinar normalmente, mas as marcações e cargas serão perdidas ao fechar a página. Tente abrir fora da janela anônima.</div>
+  <main id="view" aria-live="polite"></main>
+  <footer>
+    <p>Esta rotina é educativa e não substitui avaliação médica nem acompanhamento presencial de educador físico, fisioterapeuta e nutricionista. Ao sentir dor no peito, falta de ar desproporcional, tontura ou dor articular aguda, pare e procure atendimento.</p>
+  </footer>
+</div>
+
+<div class="timer" id="timer" role="region" aria-label="Temporizador e cronômetro">
+  <div class="wrap">
+    <div class="tleft">
+      <div class="tmode" role="group" aria-label="Modo">
+        <button type="button" id="modeRest" aria-pressed="true">Descanso</button>
+        <button type="button" id="modeSw" aria-pressed="false">Cronômetro</button>
+      </div>
+      <div class="tlabel" id="tlabel">Toque em um tempo para descansar</div>
+    </div>
+    <output class="tdisp" id="tdisp" aria-live="off">00:00</output>
+    <div class="tctl" id="ctlRest">
+      <button type="button" data-preset="30">30s</button>
+      <button type="button" data-preset="45">45s</button>
+      <button type="button" data-preset="60">60s</button>
+      <button type="button" data-preset="90">90s</button>
+      <button type="button" data-preset="120">2min</button>
+      <button type="button" id="tPlus">+15</button>
+      <button type="button" class="stop" id="tStop">Parar</button>
+    </div>
+    <div class="tctl sw" id="ctlSw" hidden>
+      <button type="button" class="go" id="swGo">Iniciar</button>
+      <button type="button" id="swReset">Zerar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+"use strict";
+document.documentElement.lang = "pt-BR";
+
+/* ===================== DADOS ===================== */
+var SEMANAS = {
+  1: { nome: "Adaptação", txt: "Use uma série a menos nos exercícios de 4 séries. RPE 6–7 (sobram 3–4 repetições). Foco total em técnica e cadência. HIIT de terça: 4 tiros." },
+  2: { nome: "Acúmulo", txt: "Séries completas. RPE 7–8. Tente chegar ao topo da faixa de repetições em todas as séries. HIIT: 6 tiros." },
+  3: { nome: "Intensificação", txt: "Dupla progressão: bateu o topo da faixa em todas as séries? Aumente a carga ou use uma técnica (descida de 4 s, pausa, 1½ repetição, unilateral). RPE 8, até 9 na última série. HIIT: 8 tiros." },
+  4: { nome: "Deload", txt: "Semana leve para recuperar: no máximo 2 séries por exercício, mesma carga ou 10% menos, RPE 6. Cardio só em Zona 2 (sem tiros). Refaça medidas no domingo." }
+};
+
+var DIAS = [
+  {
+    id: "seg", nome: "Segunda", curto: "Seg", foco: "Inferiores A", tag: "Pernas",
+    sub: "Quadríceps e glúteos + core. Dia pesado de pernas.",
+    dur: "55–60 min", junto: "Série alternada",
+    aq: { min: "6–7 min", itens: [
+      "3 min de bike leve (Zona 1–2)",
+      "10 agachamentos livres com pausa de 2 s embaixo",
+      "8 gato-camelo (mobilidade da coluna)",
+      "6 rotações de quadril 90/90 por lado",
+      "10 pontes de glúteo com 2 s de contração no topo",
+      "1 série leve do 1º exercício (metade da carga, 8 repetições)"
+    ]},
+    ex: [
+      { n: "Agachamento goblet", eq: "Halter montado como kettlebell", s: "4", r: "10–12", d: 90, c: "3-1-1", rpe: "7–8", j: "Série alternada: um executa, o outro descansa e observa a técnica",
+        ele: "Halter de 8–10 kg. Se 10 kg ficar fácil antes da semana 3, use 1½ repetição.",
+        ela: "Halter de 6–8 kg. Desça até a coxa paralela ao chão ou abaixo, se não houver dor.",
+        f: "Sentar e levantar da cadeira com os braços à frente", p: "Goblet com pausa de 3 s embaixo + 1½ repetição",
+        t: ["Pés na largura dos ombros, pontas levemente para fora", "Joelhos acompanham a direção dos pés", "Halter colado ao peito, tronco alto e abdômen firme"],
+        e: ["Joelhos caindo para dentro", "Calcanhar saindo do chão", "Arredondar a lombar no fundo"],
+        q: "agachamento goblet com halter execução correta" },
+      { n: "Agachamento búlgaro", eq: "Halteres + sofá ou cadeira firme", s: "3", r: "8–10 por perna", d: 75, c: "3-0-1", rpe: "8", j: "Série alternada",
+        ele: "2 halteres de 6–8 kg.",
+        ela: "2 halteres de 3–5 kg. Incline o tronco levemente à frente para trabalhar mais glúteo.",
+        f: "Afundo parado com a mão apoiada na parede, sem carga", p: "Descida de 4 s + pausa de 2 s embaixo",
+        t: ["O pé de trás só se apoia; quem trabalha é a perna da frente", "Desça em linha reta, com o quadril entre os pés", "Joelho da frente alinhado com o segundo dedo do pé"],
+        e: ["Passo curto demais (o calcanhar da frente levanta)", "Empurrar com a perna de trás", "Usar apoio instável, como cadeira que desliza"],
+        q: "agachamento búlgaro com halteres em casa execução" },
+      { n: "Elevação pélvica", eq: "Barra montada + sofá + toalha dobrada no quadril", s: "4", r: "12–15", d: 75, c: "2-2-2", rpe: "8", j: "Lado a lado, no mesmo sofá, se houver espaço",
+        ele: "Barra de 14–20 kg.",
+        ela: "Barra de 14–20 kg. Prioridade do dia: na última série, termine com 10 repetições parciais no topo.",
+        f: "Ponte de glúteo no chão, sem carga", p: "Elevação pélvica unilateral com halter no quadril",
+        t: ["Escápulas apoiadas na borda do sofá", "Queixo levemente em direção ao peito, olhar para a frente", "Suba até o quadril alinhar com o tronco e contraia o glúteo por 2 s"],
+        e: ["Hiperestender a lombar no topo", "Pés longe demais (a posterior de coxa assume o trabalho)", "Barra direto sobre o osso do quadril, sem proteção"],
+        q: "elevação pélvica hip thrust com barra em casa execução" },
+      { n: "Coice de glúteo com elástico", eq: "Pilates board (cabo/banda) ou elástico", s: "3", r: "15 por perna", d: 45, c: "2-1-2", rpe: "7–8", j: "Lado a lado",
+        ele: "2 séries bastam.",
+        ela: "3–4 séries. Foco no glúteo: segure 1 s no topo.",
+        f: "Coice sem elástico, joelho dobrado", p: "Banda mais forte + pausa de 2 s no topo",
+        t: ["Quatro apoios: mãos sob os ombros, joelhos sob o quadril", "Empurre o calcanhar para trás e para cima", "Abdômen firme e quadril parado"],
+        e: ["Arquear a lombar para subir mais", "Girar o quadril", "Fazer rápido, sem controle"],
+        q: "pilates board coice de glúteo", q2: "coice de glúteo com elástico quatro apoios execução" },
+      { n: "Panturrilha unilateral em pé", eq: "Halter + degrau (ou anilha no chão)", s: "3", r: "15–20 por perna", d: 45, c: "2-2-2", rpe: "8", j: "Lado a lado",
+        ele: "Halter de 8–10 kg na mão do mesmo lado.",
+        ela: "Halter de 4–6 kg.",
+        f: "Bilateral, sem carga, segurando na parede", p: "Pausa de 3 s com a panturrilha alongada embaixo",
+        t: ["Ponta do pé na borda do degrau", "Suba o máximo e segure 2 s", "Desça devagar até sentir alongar"],
+        e: ["Quicar no fundo", "Dobrar o joelho para ajudar"],
+        q: "panturrilha unilateral em pé no degrau com halter" },
+      { n: "Prancha frontal", eq: "Apoios do pilates board ou tapete", s: "3", r: "30–45 s", d: 30, c: "Isometria", rpe: "7", j: "Juntos ao mesmo tempo, de frente um para o outro",
+        ele: "Avance até 60 s ou faça elevação alternada dos pés.",
+        ela: "30–45 s, com qualidade antes de tempo.",
+        f: "Prancha com os joelhos no chão", p: "Prancha alta nos apoios com toque no ombro",
+        t: ["Cotovelos embaixo dos ombros", "Glúteo e abdômen contraídos", "Respiração contínua, sem prender o ar"],
+        e: ["Quadril caindo (lombar afunda)", "Quadril alto demais"],
+        q: "prancha abdominal execução correta" },
+      { n: "Dead bug (inseto morto)", eq: "Tapete", s: "3", r: "8 por lado", d: 30, c: "3-1-3", rpe: "6–7", j: "Juntos",
+        ele: "Segure 1 halter de 3–4 kg com os braços estendidos.",
+        ela: "Sem carga.",
+        f: "Mover só as pernas", p: "Com halter + descida de 4 s",
+        t: ["Lombar colada no chão o tempo todo", "Braço e perna opostos se afastam devagar", "Solte o ar ao estender"],
+        e: ["Lombar desgrudando do chão", "Fazer com pressa"],
+        q: "dead bug exercício abdominal execução" }
+    ],
+    cardio: { t: "Bike ou esteira em Zona 2", min: "10–12 min", z: "Zona 2",
+      txt: "Ritmo de conversa: você fala frases completas. Revezem: um na bike, o outro em caminhada rápida na esteira (5,5–6,5 km/h). Se o tempo apertar, este bloco é o primeiro a sair." },
+    vc: { min: "5 min", itens: [
+      "Flexor do quadril em afundo ajoelhado: 30 s por lado",
+      "Quadríceps deitado de lado: 30 s por lado",
+      "Glúteo em figura 4, deitado: 30 s por lado",
+      "Panturrilha na parede: 30 s por lado",
+      "4 respirações lentas: inspire em 4 s, solte em 6 s"
+    ]}
+  },
+  {
+    id: "ter", nome: "Terça", curto: "Ter", foco: "Superiores A", tag: "Superior",
+    sub: "Peito, costas e ombros + core. Termina com intervalado na bike.",
+    dur: "55–60 min", junto: "Série alternada",
+    aq: { min: "6 min", itens: [
+      "3 min de bike leve",
+      "10 círculos de braço para frente e 10 para trás",
+      "12 afastamentos de elástico (pull-apart)",
+      "10 rotações externas de ombro com elástico por lado",
+      "8 flexões inclinadas (mãos no sofá)",
+      "8 deslizamentos de braço na parede (wall slide)"
+    ]},
+    ex: [
+      { n: "Flexão de braço nos apoios", eq: "Pilates board (apoios de flexão)", s: "4", r: "6–15", d: 90, c: "3-1-1", rpe: "8", j: "Série alternada",
+        ele: "Flexão completa. Passou de 15 repetições? Eleve os pés no sofá.",
+        ela: "Flexão inclinada (mãos no sofá) ou com joelhos. Meta: 3 × 8 completas no chão em 4–8 semanas.",
+        f: "Flexão na parede ou inclinada", p: "Pés elevados ou pausa de 2 s embaixo",
+        t: ["Mãos um pouco além da largura dos ombros", "Corpo em linha da cabeça ao calcanhar", "Cotovelos a cerca de 45° do tronco"],
+        e: ["Quadril caindo", "Cotovelos abertos a 90° (sobrecarrega o ombro)", "Amplitude pela metade"],
+        q: "pilates board flexão de braço apoios", q2: "flexão de braço execução correta iniciante" },
+      { n: "Remada curvada com halteres", eq: "Halteres ou barra", s: "4", r: "10–12", d: 90, c: "2-1-3", rpe: "7–8", j: "Série alternada",
+        ele: "2 halteres de 8–10 kg ou barra de 16–20 kg.",
+        ela: "2 halteres de 4–6 kg.",
+        f: "Remada unilateral com a mão apoiada no sofá", p: "Pausa de 2 s com os cotovelos atrás + descida de 4 s",
+        t: ["Quadril para trás, tronco a ~45°, coluna neutra", "Puxe os cotovelos em direção ao quadril", "Aproxime as escápulas no final"],
+        e: ["Arredondar as costas", "Usar impulso do tronco", "Encolher os ombros"],
+        q: "remada curvada com halteres execução correta" },
+      { n: "Supino no chão com halteres", eq: "Halteres + tapete", s: "3", r: "10–12", d: 75, c: "3-1-1", rpe: "7–8", j: "Lado a lado",
+        ele: "2 halteres de 8–10 kg, pausa de 1 s com o tríceps no chão.",
+        ela: "2 halteres de 3–5 kg.",
+        f: "Um halter segurado com as duas mãos", p: "Descida de 4 s + pausa de 2 s no chão",
+        t: ["Joelhos dobrados, pés no chão", "Cotovelos a ~45° do tronco", "Toque leve do tríceps no chão, sem quicar"],
+        e: ["Cotovelos abertos a 90°", "Bater um halter no outro em cima", "Arquear demais a lombar"],
+        q: "supino no chão com halteres floor press execução" },
+      { n: "Remada sentada no pilates board", eq: "Pilates board (cabos/bandas)", s: "3", r: "12–15", d: 60, c: "2-1-2", rpe: "7–8", j: "Série alternada",
+        ele: "Banda mais forte ou cabo duplo.",
+        ela: "Banda média.",
+        f: "Banda mais leve e amplitude menor", p: "Pausa de 3 s com os cotovelos atrás",
+        t: ["Sente alto, com os joelhos levemente dobrados", "Puxe as alças até a linha das costelas", "Volte devagar, deixando as escápulas se afastarem"],
+        e: ["Jogar o tronco para trás para puxar", "Ombros subindo em direção às orelhas"],
+        q: "pilates board remada sentada elástico", q2: "remada sentada com elástico execução" },
+      { n: "Desenvolvimento sentado", eq: "Halteres + cadeira com encosto", s: "3", r: "10–12", d: 75, c: "2-1-2", rpe: "7–8", j: "Série alternada",
+        ele: "2 halteres de 6–8 kg.",
+        ela: "2 halteres de 2–4 kg.",
+        f: "Alternado, um braço por vez", p: "Em pé, com descida de 3 s",
+        t: ["Halteres na linha das orelhas, cotovelos levemente à frente", "Suba sem travar o cotovelo", "Abdômen firme, sem arquear a lombar"],
+        e: ["Arquear as costas para empurrar", "Descer só até a metade"],
+        q: "desenvolvimento de ombro com halteres sentado execução" },
+      { n: "Crucifixo invertido", eq: "Halteres leves ou elástico", s: "3", r: "15", d: 45, c: "2-1-2", rpe: "7", j: "Lado a lado",
+        ele: "2 halteres de 3–4 kg.",
+        ela: "2 halteres de 1–2 kg ou elástico leve.",
+        f: "Pull-apart com elástico em pé", p: "Pausa de 2 s no topo",
+        t: ["Tronco inclinado, coluna neutra", "Braços levemente dobrados e fixos", "Abra os braços para os lados, como se afastasse as mãos"],
+        e: ["Usar carga pesada e balançar", "Encolher os ombros"],
+        q: "crucifixo invertido com halteres execução" },
+      { n: "Prancha lateral", eq: "Tapete", s: "3", r: "20–40 s por lado", d: 30, c: "Isometria", rpe: "7", j: "Juntos",
+        ele: "Até 45 s; depois, eleve a perna de cima.",
+        ela: "20–30 s; joelhos dobrados se precisar.",
+        f: "Prancha lateral com os joelhos apoiados", p: "Subir e descer o quadril 10 vezes",
+        t: ["Cotovelo embaixo do ombro", "Corpo alinhado e quadril alto", "Pescoço neutro"],
+        e: ["Quadril caindo", "Tronco girando para a frente"],
+        q: "prancha lateral execução correta" }
+    ],
+    cardio: { t: "Bike: intervalado moderado", min: "12–16 min", z: "Zona 4 nos tiros",
+      txt: "3 min leve, depois tiros de 30 s forte (Zona 4, só dá para falar poucas palavras) com 60 s leve (Zona 1–2) entre eles, e 3 min leve no fim. Semana 1: 4 tiros · Semana 2: 6 · Semana 3: 8 · Semana 4: troque por 12 min em Zona 2. Façam um depois do outro na bike, ou um na bike e o outro na esteira subindo só a velocidade da caminhada nos tiros." },
+    vc: { min: "5 min", itens: [
+      "Peitoral no batente da porta: 30 s por lado",
+      "Dorsal: mãos no sofá, quadril para trás: 30 s",
+      "Ombro posterior, braço cruzado no peito: 30 s por lado",
+      "Tríceps acima da cabeça: 30 s por lado",
+      "Respiração diafragmática deitado: 1 min"
+    ]}
+  },
+  {
+    id: "qua", nome: "Quarta", curto: "Qua", foco: "Recuperação ativa", tag: "Leve", rest: true, noLoad: true,
+    sub: "Cardio leve em Zona 2 + mobilidade. Ajuda a recuperar e a gastar energia sem cansar o corpo.",
+    dur: "40–45 min", junto: "Revezamento esteira/bike",
+    aq: { min: "3 min", itens: [
+      "2 min de caminhada lenta",
+      "Movimentos articulares: pescoço, ombros, quadril e tornozelos, 10 de cada"
+    ]},
+    ex: [
+      { n: "Caminhada ou bike em Zona 2", eq: "Esteira ou bike", s: "1", r: "25–30 min", d: 0, c: "Contínuo", rpe: "4–5", j: "Revezamento: um na esteira, o outro na bike; troquem na metade",
+        ele: "Caminhada rápida a 5,5–6,5 km/h ou bike leve.",
+        ela: "Caminhada rápida a 5–6 km/h ou bike leve.",
+        f: "Caminhada a 4–5 km/h por 20 min", p: "Alternar 3 min de caminhada rápida e 1 min de trote leve (só sem dor nos joelhos)",
+        t: ["Você precisa conseguir conversar em frases completas", "Passadas leves: a esteira é portátil, evite pisadas pesadas", "Postura alta, sem se pendurar no apoio"],
+        e: ["Transformar o dia leve em treino intenso", "Correr com dor articular"],
+        q: "caminhada na esteira zona 2 como fazer" },
+      { n: "Abertura torácica (open book)", eq: "Tapete", s: "2", r: "8 por lado", d: 20, c: "Lento", rpe: "2–3", j: "Juntos",
+        ele: "Segure 2 s no fim de cada giro.", ela: "Segure 2 s no fim de cada giro.",
+        f: "Amplitude menor, com almofada sob a cabeça", p: "Segure 5 s e respire no fim do giro",
+        t: ["Deitado de lado, joelhos dobrados a 90°", "Abra o braço de cima acompanhando com o olhar", "Joelhos colados no chão"],
+        e: ["Joelhos se separando", "Forçar o ombro além do conforto"],
+        q: "mobilidade torácica open book execução" },
+      { n: "Mobilidade de quadril 90/90", eq: "Tapete", s: "2", r: "6 por lado", d: 20, c: "Lento", rpe: "3", j: "Juntos",
+        ele: "Use as mãos no chão como apoio se precisar.", ela: "Use as mãos no chão como apoio se precisar.",
+        f: "Com as mãos apoiadas atrás do corpo", p: "Sem as mãos, tronco alto",
+        t: ["Sente com as duas pernas dobradas a 90°", "Gire os joelhos de um lado para o outro", "Tronco alto, sem pressa"],
+        e: ["Forçar o joelho com dor", "Prender a respiração"],
+        q: "mobilidade de quadril 90 90 execução" },
+      { n: "Gato-camelo", eq: "Tapete", s: "2", r: "10", d: 20, c: "Lento", rpe: "2", j: "Juntos",
+        ele: "Movimento vértebra por vértebra.", ela: "Movimento vértebra por vértebra.",
+        f: "Amplitude menor", p: "Pausa de 3 s em cada extremo",
+        t: ["Quatro apoios, mãos sob os ombros", "Arredonde e depois estenda a coluna devagar", "Respire: solta o ar ao arredondar"],
+        e: ["Movimento só do pescoço", "Pressa"],
+        q: "gato camelo mobilidade coluna" },
+      { n: "Alongamento de posterior com elástico", eq: "Elástico do pilates board ou toalha", s: "2", r: "30–45 s por perna", d: 0, c: "Estático", rpe: "3", j: "Juntos",
+        ele: "Perna de baixo estendida no chão.", ela: "Perna de baixo estendida no chão.",
+        f: "Perna de baixo dobrada", p: "Leve a perna para o lado após o alongamento frontal",
+        t: ["Deitado, elástico na sola do pé", "Joelho estendido sem travar", "Sinta alongar, sem dor"],
+        e: ["Puxar até doer", "Tirar o quadril do chão"],
+        q: "alongamento posterior de coxa deitado com elástico" },
+      { n: "Respiração 90/90", eq: "Tapete + sofá", s: "1", r: "2–3 min", d: 0, c: "4 s inspira, 6 s expira", rpe: "1", j: "Juntos",
+        ele: "Pés apoiados no sofá, joelhos e quadril a 90°.", ela: "Pés apoiados no sofá, joelhos e quadril a 90°.",
+        f: "Sentado com apoio nas costas", p: "Expiração de 8 s",
+        t: ["Mão no abdômen: ele sobe ao inspirar", "Costelas descem ao soltar o ar", "Ombros relaxados"],
+        e: ["Respirar só com o peito", "Acelerar o ritmo"],
+        q: "respiração diafragmática 90 90 deitado" }
+    ],
+    cardio: null,
+    vc: null,
+    nota: { t: "Hoje é para recuperar", txt: "A meta é sair melhor do que entrou. Se o corpo estiver muito dolorido, faça só a caminhada e a respiração." }
+  },
+  {
+    id: "qui", nome: "Quinta", curto: "Qui", foco: "Inferiores B", tag: "Pernas",
+    sub: "Posterior de coxa e glúteos + core. Dia pesado de pernas.",
+    dur: "55–60 min", junto: "Série alternada",
+    aq: { min: "6–7 min", itens: [
+      "3 min de bike leve",
+      "10 good mornings sem carga (mãos no peito)",
+      "8 pontes de glúteo unilaterais por lado",
+      "10 balanços de perna para a frente e para trás, por lado",
+      "8 afundos reversos sem carga",
+      "1 série leve do terra romeno (8 repetições)"
+    ]},
+    ex: [
+      { n: "Terra romeno (stiff)", eq: "Barra montada ou 2 halteres", s: "4", r: "10–12", d: 90, c: "3-1-1", rpe: "7–8", j: "Série alternada",
+        ele: "Barra de 18–20 kg (kit completo). Ficou fácil? Na semana 3, faça a versão unilateral.",
+        ela: "Barra ou halteres somando 10–16 kg.",
+        f: "Um halter leve, descendo só até os joelhos", p: "Terra romeno unilateral com halteres",
+        t: ["Joelhos levemente dobrados e fixos", "Leve o quadril para trás, com a carga rente às coxas", "Coluna neutra; pare quando sentir a posterior alongar"],
+        e: ["Arredondar as costas", "Dobrar demais os joelhos (vira agachamento)", "Descer além da sua mobilidade"],
+        q: "stiff terra romeno com halteres execução correta" },
+      { n: "Agachamento sumô", eq: "Halter montado como kettlebell", s: "3", r: "12–15", d: 75, c: "3-1-1", rpe: "7–8", j: "Série alternada",
+        ele: "Halter de 10 kg com pausa de 2 s embaixo.",
+        ela: "Halter de 8–10 kg.",
+        f: "Sumô sem carga, amplitude menor", p: "Descida de 4 s + 1½ repetição",
+        t: ["Pés além da largura dos ombros, pontas para fora", "Empurre os joelhos para fora", "Tronco alto, halter pendurado entre as pernas"],
+        e: ["Joelhos fechando", "Inclinar demais o tronco à frente"],
+        q: "agachamento sumô com halter execução correta" },
+      { n: "Afundo reverso alternado", eq: "Halteres", s: "3", r: "10 por perna", d: 75, c: "2-1-1", rpe: "8", j: "Série alternada",
+        ele: "2 halteres de 8–10 kg.",
+        ela: "2 halteres de 4–6 kg. Passo um pouco mais longo para trabalhar mais glúteo.",
+        f: "Afundo reverso sem carga, com a mão na parede", p: "Pé da frente sobre uma anilha ou degrau (déficit)",
+        t: ["Passo para trás longo o bastante", "Joelho de trás desce em direção ao chão", "Volte empurrando o calcanhar da frente"],
+        e: ["Tronco desabando para a frente", "Joelho da frente fechando para dentro"],
+        q: "afundo reverso com halteres execução" },
+      { n: "Flexora deslizante no pilates board", eq: "Pilates board (plataforma deslizante) ou toalha em piso liso", s: "3", r: "8–12", d: 60, c: "2-1-3", rpe: "8", j: "Série alternada",
+        ele: "Bilateral; avance para uma perna só.",
+        ela: "Bilateral, mantendo o quadril elevado o tempo todo.",
+        f: "Só a ponte de glúteo, sem deslizar", p: "Uma perna, ou volta lenta de 5 s",
+        t: ["Calcanhares sobre a parte que desliza", "Suba o quadril e mantenha-o alto", "Puxe os calcanhares em direção ao glúteo e estenda devagar"],
+        e: ["Deixar o quadril cair", "Insistir com câimbra: reduza a amplitude e alongue"],
+        q: "pilates board flexora deslizante posterior de coxa", q2: "flexora com toalha deslizante no chão" },
+      { n: "Elevação pélvica unilateral", eq: "Sofá + tapete (halter opcional)", s: "3", r: "10–12 por perna", d: 45, c: "2-2-2", rpe: "8", j: "Lado a lado",
+        ele: "2 séries, sem carga ou com 5 kg.",
+        ela: "3–4 séries, halter de 4–8 kg no quadril.",
+        f: "Ponte de glúteo com as duas pernas, no chão", p: "Com halter + pausa de 3 s no topo",
+        t: ["Perna livre dobrada e elevada", "Quadril nivelado, sem girar", "Contraia o glúteo no topo"],
+        e: ["Subir arqueando a lombar", "Quadril girando para o lado da perna livre"],
+        q: "elevação pélvica unilateral execução" },
+      { n: "Recolhimento de joelhos", eq: "Pilates board (plataforma deslizante) ou toalha", s: "3", r: "10–12", d: 45, c: "2-1-2", rpe: "7–8", j: "Juntos",
+        ele: "Ficou fácil? Faça o pike (quadril alto).",
+        ela: "Recolhimento curto, quadril estável.",
+        f: "Escalador lento no chão", p: "Pike deslizante",
+        t: ["Mãos sob os ombros, prancha firme", "Traga os joelhos ao peito sem subir demais o quadril", "Volte devagar, sem deixar a lombar afundar"],
+        e: ["Lombar afundando na volta", "Ombros passando à frente das mãos"],
+        q: "pilates board recolhimento de joelhos", q2: "abdominal recolhimento de joelhos com toalha deslizante" },
+      { n: "Perdigueiro (bird dog)", eq: "Tapete", s: "3", r: "8 por lado", d: 30, c: "2-2-2", rpe: "6", j: "Juntos",
+        ele: "Elástico leve no pé para mais tensão.",
+        ela: "Sem carga.",
+        f: "Mover só o braço ou só a perna", p: "Encostar cotovelo e joelho embaixo do tronco entre as repetições",
+        t: ["Quatro apoios, coluna neutra", "Estenda braço e perna opostos, como se crescesse", "Quadril não gira; segure 2 s"],
+        e: ["Arquear a lombar para subir a perna", "Fazer com pressa"],
+        q: "perdigueiro bird dog exercício execução" }
+    ],
+    cardio: { t: "Esteira em Zona 2", min: "12–15 min", z: "Zona 2",
+      txt: "Caminhada rápida, sem corrida: as pernas já trabalharam pesado. Revezem com a bike, se preferirem." },
+    vc: { min: "5 min", itens: [
+      "Posterior de coxa em pé, calcanhar no sofá: 30 s por lado",
+      "Adutores sentado (borboleta): 45 s",
+      "Glúteo em figura 4: 30 s por lado",
+      "Lombar: joelhos ao peito, deitado: 45 s",
+      "4 respirações lentas"
+    ]}
+  },
+  {
+    id: "sex", nome: "Sexta", curto: "Sex", foco: "Superiores B", tag: "Superior",
+    sub: "Costas, ombros e braços + core.",
+    dur: "50–55 min", junto: "Bi-set em dupla",
+    aq: { min: "6 min", itens: [
+      "3 min de bike leve",
+      "10 círculos de braço",
+      "12 pull-aparts com elástico",
+      "10 rotações externas por lado",
+      "10 roscas leves + 10 extensões de tríceps leves"
+    ]},
+    ex: [
+      { n: "Remada unilateral apoiada", eq: "Halter + sofá", s: "4", r: "10–12 por lado", d: 60, c: "2-1-3", rpe: "8", j: "Série alternada",
+        ele: "Monte um halter só com mais anilhas: 12–16 kg.",
+        ela: "Halter de 6–8 kg.",
+        f: "Remada com banda leve no board", p: "Pausa de 2 s em cima + descida de 4 s",
+        t: ["Mão e joelho apoiados no sofá, costas retas", "Puxe o cotovelo em direção ao bolso", "Ombro longe da orelha"],
+        e: ["Girar o tronco para subir o peso", "Puxar com o bíceps"],
+        q: "remada unilateral com halter apoiado execução" },
+      { n: "Flexão fechada nos apoios", eq: "Pilates board (apoios)", s: "3", r: "6–12", d: 75, c: "3-0-1", rpe: "8", j: "Série alternada",
+        ele: "Completa; pés elevados se passar de 12.",
+        ela: "Inclinada ou com joelhos.",
+        f: "Na parede, com as mãos próximas", p: "Pés elevados + pausa embaixo",
+        t: ["Mãos na largura dos ombros ou um pouco menos", "Cotovelos rentes ao corpo", "Prancha firme do início ao fim"],
+        e: ["Abrir os cotovelos", "Quadril caindo"],
+        q: "pilates board flexão pegada fechada", q2: "flexão de braço pegada fechada execução" },
+      { n: "Pullover com halter no chão", eq: "Halter + tapete", s: "3", r: "12", d: 60, c: "3-1-2", rpe: "7", j: "Lado a lado",
+        ele: "Halter de 8–10 kg.",
+        ela: "Halter de 4–6 kg.",
+        f: "Halter leve e amplitude curta", p: "Descida de 4 s",
+        t: ["Deitado, joelhos dobrados, lombar apoiada", "Braços quase estendidos; leve o halter atrás da cabeça só até onde o ombro permite", "Traga de volta usando as costas"],
+        e: ["Arquear a lombar", "Passar da amplitude confortável do ombro"],
+        q: "pullover com halter deitado no chão execução" },
+      { n: "Elevação lateral", eq: "Halteres leves ou elástico", s: "3", r: "12–15", d: 45, c: "2-1-3", rpe: "8", j: "Lado a lado",
+        ele: "2 halteres de 4–6 kg.",
+        ela: "2 halteres de 1–3 kg.",
+        f: "Unilateral, segurando em um apoio", p: "Pausa de 1 s no topo + descida de 4 s",
+        t: ["Cotovelos levemente dobrados", "Suba até a linha do ombro, não acima", "Pense em levar as mãos para longe, não para cima"],
+        e: ["Balançar o tronco", "Encolher os ombros"],
+        q: "elevação lateral com halteres execução correta" },
+      { n: "Rosca direta", eq: "Halteres ou barra", s: "3", r: "10–12", d: 60, c: "2-1-3", rpe: "8", j: "Bi-set em dupla: um faz rosca enquanto o outro faz tríceps; depois troquem",
+        ele: "2 halteres de 8–10 kg ou barra de 14–18 kg.",
+        ela: "2 halteres de 3–5 kg.",
+        f: "Rosca com elástico no board", p: "Rosca 21 ou descida de 4 s",
+        t: ["Cotovelos colados ao corpo", "Suba sem balançar o tronco", "Desça até quase estender o braço"],
+        e: ["Jogar o corpo para trás", "Cotovelo indo para a frente"],
+        q: "rosca direta com halteres execução correta" },
+      { n: "Tríceps francês", eq: "Halter", s: "3", r: "10–12", d: 60, c: "3-1-1", rpe: "8", j: "Bi-set em dupla com a rosca",
+        ele: "1 halter de 8–12 kg segurado com as duas mãos.",
+        ela: "1 halter de 3–6 kg.",
+        f: "Extensão de tríceps com elástico do board", p: "Tríceps deitado (testa) com halteres",
+        t: ["Cotovelos apontando para cima, perto da cabeça", "Desça o halter atrás da cabeça com controle", "Abdômen firme, sem arquear a lombar"],
+        e: ["Abrir os cotovelos", "Arquear a lombar"],
+        q: "tríceps francês com halter execução correta" },
+      { n: "Prancha com toque no ombro", eq: "Apoios do pilates board ou tapete", s: "3", r: "10 por lado", d: 30, c: "Lento", rpe: "7", j: "Juntos, de frente um para o outro",
+        ele: "Pés juntos (mais difícil).",
+        ela: "Pés afastados (mais estável).",
+        f: "Com os joelhos no chão", p: "Pés juntos + toque lento de 2 s",
+        t: ["Pés afastados dão mais estabilidade", "Quadril parado, sem balançar", "Toque o ombro oposto devagar"],
+        e: ["Quadril balançando de um lado para o outro", "Prender a respiração"],
+        q: "prancha com toque no ombro execução" }
+    ],
+    cardio: { t: "Bike em Zona 2", min: "12–15 min", z: "Zona 2",
+      txt: "Pedalada contínua em ritmo de conversa. Quem terminar o bi-set primeiro começa a pedalar; o outro usa a esteira." },
+    vc: { min: "5 min", itens: [
+      "Peitoral no batente da porta: 30 s por lado",
+      "Dorsal: mãos no sofá, quadril para trás: 30 s",
+      "Bíceps com a mão na parede: 30 s por lado",
+      "Tríceps acima da cabeça: 30 s por lado",
+      "Pescoço, inclinação lateral suave: 20 s por lado"
+    ]}
+  },
+  {
+    id: "sab", nome: "Sábado", curto: "Sáb", foco: "Circuito em dupla", tag: "Full body",
+    sub: "Corpo todo em intensidade moderada + cardio. Carga leve: ontem foi dia de superiores.",
+    dur: "45–50 min", junto: "Circuito em dupla",
+    aq: { min: "6 min", itens: [
+      "3 min de caminhada na esteira ou bike leve",
+      "10 agachamentos livres",
+      "10 good mornings sem carga",
+      "10 pull-aparts com elástico",
+      "8 flexões inclinadas",
+      "20 s de polichinelo sem salto (passo lateral)"
+    ]},
+    intro: "6 estações, 40 s de trabalho + 20 s para trocar. Pausa de 90 s entre rodadas. Um começa na estação 1 e o outro na 4; avancem juntos. Rodadas: Semana 1: 3 · Semanas 2 e 3: 4 · Semana 4: 2. RPE 6–7.",
+    ex: [
+      { n: "Agachamento com desenvolvimento", eq: "Halteres", s: "3–4 rodadas", r: "40 s", d: 20, c: "Controlada", rpe: "6–7", j: "Circuito em dupla",
+        ele: "2 halteres de 5–6 kg.",
+        ela: "2 halteres de 2–3 kg.",
+        f: "Agachamento com halteres nos ombros, sem empurrar", p: "Halteres mais pesados",
+        t: ["Agache com os halteres apoiados nos ombros", "Use o impulso da subida para empurrar acima da cabeça", "Abdômen firme, sem arquear no topo"],
+        e: ["Arquear a lombar no topo", "Joelhos para dentro"],
+        q: "agachamento com desenvolvimento thruster halteres execução" },
+      { n: "Remada no pilates board", eq: "Pilates board (cabos/bandas)", s: "3–4 rodadas", r: "40 s", d: 20, c: "2-1-2", rpe: "6–7", j: "Circuito em dupla",
+        ele: "Banda forte.",
+        ela: "Banda média.",
+        f: "Banda mais leve", p: "Pausa de 2 s com os cotovelos atrás",
+        t: ["Tronco alto", "Puxe até as costelas", "Volte devagar"],
+        e: ["Jogar o tronco para trás", "Encolher os ombros"],
+        q: "pilates board remada elástico", q2: "remada com elástico execução" },
+      { n: "Swing com halter", eq: "Halter montado como kettlebell", s: "3–4 rodadas", r: "40 s", d: 20, c: "Explosiva no quadril", rpe: "7", j: "Circuito em dupla",
+        ele: "10–12 kg.",
+        ela: "6–8 kg.",
+        f: "Terra romeno com halter, sem balanço", p: "Mais carga ou swing com uma mão",
+        t: ["É um movimento de quadril (dobradiça), não um agachamento", "Os braços só guiam; o glúteo projeta o halter até a altura do peito", "Coluna neutra e glúteo contraído no topo"],
+        e: ["Levantar com os braços e ombros", "Arredondar as costas", "Usar o halter sem conferir as travas das anilhas"],
+        q: "kettlebell swing execução correta iniciante" },
+      { n: "Flexão nos apoios", eq: "Pilates board (apoios)", s: "3–4 rodadas", r: "40 s", d: 20, c: "Ritmo próprio", rpe: "7", j: "Circuito em dupla",
+        ele: "Completa.",
+        ela: "Inclinada ou com joelhos.",
+        f: "Flexão na parede", p: "Pés elevados",
+        t: ["Corpo em linha", "Cotovelos a ~45°", "Pare 2 repetições antes de perder a forma"],
+        e: ["Quadril caindo", "Amplitude curta"],
+        q: "flexão de braço execução correta iniciante" },
+      { n: "Afundo alternado", eq: "Peso corporal ou halteres leves", s: "3–4 rodadas", r: "40 s", d: 20, c: "2-0-1", rpe: "6–7", j: "Circuito em dupla",
+        ele: "2 halteres de 4–6 kg.",
+        ela: "Sem carga ou 2 halteres de 2–3 kg.",
+        f: "Afundo parado com apoio", p: "Afundo com halteres mais pesados",
+        t: ["Passo firme à frente", "Joelho de trás desce em direção ao chão", "Tronco alto"],
+        e: ["Joelho da frente fechando para dentro", "Passo curto demais"],
+        q: "afundo alternado execução correta" },
+      { n: "Escalador lento", eq: "Apoios do pilates board ou tapete", s: "3–4 rodadas", r: "40 s", d: 20, c: "Controlada", rpe: "7", j: "Circuito em dupla",
+        ele: "Ritmo moderado.",
+        ela: "Ritmo lento e controlado.",
+        f: "Com as mãos no sofá (inclinado)", p: "Joelho em direção ao cotovelo oposto",
+        t: ["Mãos sob os ombros", "Quadril na linha do corpo", "Respiração ritmada"],
+        e: ["Quadril alto demais", "Pés batendo forte no chão"],
+        q: "escalador mountain climber execução correta" }
+    ],
+    cardio: { t: "Revezamento esteira e bike", min: "10–12 min", z: "Zona 2–3",
+      txt: "5 min na bike + 5 min na esteira, trocando de aparelho na metade. Termine com 2 min bem leves." },
+    vc: { min: "5 min", itens: [
+      "Flexor do quadril em afundo ajoelhado: 30 s por lado",
+      "Posterior de coxa sentado: 45 s",
+      "Peitoral no batente da porta: 30 s por lado",
+      "Postura da criança: 45 s",
+      "4 respirações lentas"
+    ]}
+  },
+  {
+    id: "dom", nome: "Domingo", curto: "Dom", foco: "Recuperação e check-in", tag: "Leve", rest: true, noLoad: true,
+    sub: "Caminhada leve, mobilidade e registro semanal do progresso.",
+    dur: "30–45 min", junto: "Caminhada juntos",
+    aq: { min: "3 min", itens: ["Comece com 3 min de caminhada bem leve"] },
+    ex: [
+      { n: "Caminhada leve", eq: "Esteira ou rua", s: "1", r: "20–40 min", d: 0, c: "Contínuo", rpe: "3–4", j: "Juntos, na rua ou revezando a esteira",
+        ele: "Zona 1–2.", ela: "Zona 1–2.",
+        f: "15 min", p: "40 min em Zona 2",
+        t: ["Conversa fácil o tempo todo", "Passada natural", "Ao ar livre é ainda melhor para a cabeça"],
+        e: ["Acelerar para compensar a semana", "Ignorar dor nos pés ou joelhos"],
+        q: "caminhada leve recuperação ativa benefícios" },
+      { n: "Mobilidade de tornozelo na parede", eq: "Parede", s: "2", r: "10 por lado", d: 0, c: "Lento", rpe: "2", j: "Juntos",
+        ele: "Pé a um palmo da parede.", ela: "Pé a um palmo da parede.",
+        f: "Pé mais perto da parede", p: "Pé mais longe, calcanhar sempre no chão",
+        t: ["Leve o joelho em direção à parede", "Calcanhar não sai do chão", "Joelho alinhado com o segundo dedo"],
+        e: ["Calcanhar levantando", "Joelho caindo para dentro"],
+        q: "mobilidade de tornozelo joelho na parede" },
+      { n: "Alongamento do flexor do quadril", eq: "Tapete", s: "2", r: "45 s por lado", d: 0, c: "Estático", rpe: "3", j: "Juntos",
+        ele: "Contraia o glúteo da perna de trás.", ela: "Contraia o glúteo da perna de trás.",
+        f: "Amplitude menor", p: "Braço do mesmo lado acima da cabeça",
+        t: ["Joelho de trás no chão, sobre uma almofada", "Encaixe o quadril e contraia o glúteo", "Leve o corpo um pouco à frente"],
+        e: ["Arquear a lombar", "Forçar até doer"],
+        q: "alongamento flexor do quadril ajoelhado" },
+      { n: "Rotação torácica deitado", eq: "Tapete", s: "2", r: "8 por lado", d: 0, c: "Lento", rpe: "2", j: "Juntos",
+        ele: "Segure 2 s no fim do giro.", ela: "Segure 2 s no fim do giro.",
+        f: "Amplitude menor", p: "Segure 5 s respirando",
+        t: ["Joelhos juntos e dobrados", "Gire o tronco com o braço", "Respire fundo no fim"],
+        e: ["Joelhos se separando", "Forçar o ombro"],
+        q: "rotação torácica deitado mobilidade" },
+      { n: "Postura da criança", eq: "Tapete", s: "2", r: "60 s", d: 0, c: "Respiração lenta", rpe: "1", j: "Juntos",
+        ele: "Joelhos afastados se o quadril pedir.", ela: "Joelhos afastados se o quadril pedir.",
+        f: "Almofada sob o quadril", p: "Mãos para um lado e depois para o outro",
+        t: ["Quadril em direção aos calcanhares", "Braços longos à frente", "Respire nas costas"],
+        e: ["Forçar os joelhos", "Prender a respiração"],
+        q: "postura da criança alongamento" }
+    ],
+    cardio: null,
+    vc: null,
+    nota: { t: "Check-in de domingo", txt: "Pesem-se em jejum 3 a 4 vezes na semana e usem a média, não um dia isolado. Meçam a cintura na altura do umbigo. Fotos de frente, lado e costas a cada 2 semanas, com a mesma luz. Deem uma nota de 0 a 10 para sono, energia e dores. Força subindo + cintura caindo = recomposição funcionando, mesmo que a balança mude pouco." }
+  }
+];
+
+/* ===================== ARMAZENAMENTO ===================== */
+var KEY = "treino-casal-v1";
+var state = { week: 1, theme: "auto", done: {}, load: {} };
+var storageOK = true;
+
+function loadState() {
+  try {
+    var raw = window.localStorage.getItem(KEY);
+    if (raw) {
+      var s = JSON.parse(raw);
+      if (s && typeof s === "object") {
+        if ([1, 2, 3, 4].indexOf(s.week) >= 0) state.week = s.week;
+        if (["auto", "light", "dark"].indexOf(s.theme) >= 0) state.theme = s.theme;
+        if (s.done && typeof s.done === "object") state.done = s.done;
+        if (s.load && typeof s.load === "object") state.load = s.load;
+      }
+    }
+    window.localStorage.setItem(KEY + "-test", "1");
+    window.localStorage.removeItem(KEY + "-test");
+  } catch (err) {
+    storageFail();
+  }
+}
+function saveState() {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(state));
+  } catch (err) {
+    storageFail();
+  }
+}
+function storageFail() {
+  storageOK = false;
+  var w = document.getElementById("storageWarn");
+  if (w) w.hidden = false;
+}
+function wk(n) { return "w" + (n || state.week); }
+function doneMap() { if (!state.done[wk()]) state.done[wk()] = {}; return state.done[wk()]; }
+function loadMap(n) { var k = wk(n); if (!state.load[k]) state.load[k] = {}; return state.load[k]; }
+
+/* ===================== UTILIDADES ===================== */
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function yt(q) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); }
+function setsFor(s) {
+  var n = parseInt(s, 10);
+  if (isNaN(n) || String(n) !== String(s).trim()) return { v: s, adj: false };
+  if (state.week === 1 && n >= 4) return { v: String(n - 1), adj: true };
+  if (state.week === 4 && n > 2) return { v: "2", adj: true };
+  return { v: String(n), adj: false };
+}
+function restTxt(d) {
+  if (!d) return "—";
+  if (d >= 60 && d % 60 === 0) return (d / 60) + " min";
+  return d + " s";
+}
+function dayById(id) { for (var i = 0; i < DIAS.length; i++) if (DIAS[i].id === id) return DIAS[i]; return null; }
+function idsForDay(d) {
+  var ids = [d.id + "-aq"];
+  d.ex.forEach(function (_, i) { ids.push(d.id + "-" + (i + 1)); });
+  if (d.cardio) ids.push(d.id + "-cardio");
+  if (d.vc) ids.push(d.id + "-vc");
+  return ids;
+}
+
+/* ===================== RENDERIZAÇÃO ===================== */
+var VIEW = document.getElementById("view");
+var current = null;
+
+function renderNav() {
+  var nav = document.getElementById("daysNav");
+  var dm = doneMap();
+  nav.innerHTML = DIAS.map(function (d) {
+    var ids = idsForDay(d);
+    var all = ids.every(function (k) { return dm[k]; });
+    return '<button type="button" class="day' + (d.rest ? " rest" : "") + (all ? " done" : "") + '" data-view="' + d.id + '" id="nav-' + d.id + '" aria-label="' + esc(d.nome + ": " + d.foco) + '">' +
+      "<b>" + d.curto + "</b><small>" + esc(d.tag) + '</small><span class="dot" aria-hidden="true"></span></button>';
+  }).join("");
+  var wkBtns = document.querySelectorAll(".wk");
+  for (var i = 0; i < wkBtns.length; i++) {
+    wkBtns[i].setAttribute("aria-pressed", String(Number(wkBtns[i].getAttribute("data-week")) === state.week));
+  }
+  markNav();
+}
+function markNav() {
+  var btns = document.querySelectorAll("[data-view]");
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute("data-view") === current) btns[i].setAttribute("aria-current", "page");
+    else btns[i].removeAttribute("aria-current");
+  }
+}
+
+function checkbox(id, label) {
+  var on = !!doneMap()[id];
+  return '<label class="chk"><input type="checkbox" id="c-' + id + '" data-done="' + id + '"' + (on ? " checked" : "") + ' aria-label="' + esc(label) + '"><span></span></label>';
+}
+
+function exCard(d, ex, i) {
+  var id = d.id + "-" + (i + 1);
+  var on = !!doneMap()[id];
+  var sets = setsFor(ex.s);
+  var cur = loadMap();
+  var prev = state.week > 1 ? loadMap(state.week - 1) : {};
+  var h = '<article class="ex' + (on ? " is-done" : "") + '" id="ex-' + id + '">';
+  h += '<div class="exhead">' + checkbox(id, "Concluí " + ex.n) +
+    '<div class="t"><div class="order">' + (d.id === "sab" ? "Estação " : "Exercício ") + (i + 1) + "</div><h3>" + esc(ex.n) + '</h3><p class="eq">' + esc(ex.eq) + "</p></div></div>";
+  h += '<dl class="specs">' +
+    "<div><dt>Séries</dt><dd>" + esc(sets.v) + "</dd></div>" +
+    "<div><dt>Reps</dt><dd>" + esc(ex.r) + "</dd></div>" +
+    "<div><dt>Descanso</dt><dd>" + restTxt(ex.d) + "</dd></div>" +
+    "<div><dt>Cadência</dt><dd>" + esc(ex.c) + "</dd></div>" +
+    "<div><dt>RPE</dt><dd>" + esc(ex.rpe) + "</dd></div></dl>";
+  if (ex.j) h += '<div class="chips"><span class="chip together">Juntos · ' + esc(ex.j) + "</span>" + (sets.adj ? '<span class="chip">Séries ajustadas para a semana ' + state.week + " (original: " + esc(ex.s) + ")</span>" : "") + "</div>";
+  h += '<div class="who"><div class="ele"><b>Ele</b>' + esc(ex.ele) + '</div><div class="ela"><b>Ela</b>' + esc(ex.ela) + "</div></div>";
+  h += '<div class="levels"><div><b>Mais fácil</b>' + esc(ex.f) + "</div><div><b>Mais difícil</b>" + esc(ex.p) + "</div></div>";
+  if (!d.noLoad) {
+    var pe = prev[id + ":ele"], pa = prev[id + ":ela"];
+    h += '<div class="loads">' +
+      '<label class="l-ele" for="l-' + id + '-ele">Carga dele (kg)<input id="l-' + id + '-ele" data-load="' + id + ':ele" inputmode="decimal" autocomplete="off" placeholder="' + esc(pe ? "Sem. " + (state.week - 1) + ": " + pe : "ex.: 8") + '" value="' + esc(cur[id + ":ele"] || "") + '"></label>' +
+      '<label class="l-ela" for="l-' + id + '-ela">Carga dela (kg)<input id="l-' + id + '-ela" data-load="' + id + ':ela" inputmode="decimal" autocomplete="off" placeholder="' + esc(pa ? "Sem. " + (state.week - 1) + ": " + pa : "ex.: 5") + '" value="' + esc(cur[id + ":ela"] || "") + '"></label></div>';
+  }
+  h += '<div class="actions">';
+  if (ex.d) h += '<button type="button" class="btn primary" data-rest="' + ex.d + '" data-label="' + esc(ex.n) + '">Descansar ' + restTxt(ex.d) + "</button>";
+  h += '<a class="btn video" href="' + yt(ex.q) + '" target="_blank" rel="noopener noreferrer">Ver vídeo</a>';
+  if (ex.q2) h += '<a class="btn video" href="' + yt(ex.q2) + '" target="_blank" rel="noopener noreferrer">Equivalente com elástico</a>';
+  h += "</div>";
+  h += '<details class="tech"><summary>Execução: 3 pontos-chave e erros comuns</summary><div class="cols">' +
+    "<div><h4>Pontos-chave</h4><ol>" + ex.t.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" +
+    '<div><h4>Evite</h4><ul class="bad">' + ex.e.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></div></details>";
+  h += "</article>";
+  return h;
+}
+
+function listBlock(id, title, min, itens, open) {
+  return '<details class="block" ' + (open ? "open" : "") + ' id="blk-' + id + '"><summary>' + checkbox(id, "Concluí " + title) +
+    '<div class="bt"><h3>' + esc(title) + "</h3><small>" + esc(min) + '</small></div><span class="caret" aria-hidden="true">▼</span></summary>' +
+    '<div class="bbody"><ol>' + itens.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div></details>";
+}
+
+function renderDay(d) {
+  var s = SEMANAS[state.week];
+  var h = '<section class="dayhead"><div class="eyebrow">' + d.nome + " · Semana " + state.week + " · " + s.nome + "</div>" +
+    "<h2>" + esc(d.foco) + "</h2><p>" + esc(d.sub) + "</p>" +
+    '<div class="chips"><span class="chip num">' + esc(d.dur) + '</span><span class="chip together">Juntos · ' + esc(d.junto) + "</span></div>" +
+    '<div class="progress"><div class="bar" role="progressbar" aria-label="Progresso do dia" id="pbar"><i id="pfill"></i></div><span id="ptxt">0/0</span></div></section>';
+  h += '<div class="weeknote"><b>Semana ' + state.week + " · " + s.nome + ".</b> " + esc(s.txt) + "</div>";
+  if (d.nota && d.id === "qua") h += '<div class="note"><h3>' + esc(d.nota.t) + "</h3>" + esc(d.nota.txt) + "</div>";
+  h += listBlock(d.id + "-aq", "Aquecimento", d.aq.min, d.aq.itens, true);
+  if (d.intro) h += '<div class="note"><h3>Como funciona o circuito</h3>' + esc(d.intro) + "</div>";
+  h += '<div class="exlist">' + d.ex.map(function (ex, i) { return exCard(d, ex, i); }).join("") + "</div>";
+  if (d.cardio) {
+    var cid = d.id + "-cardio";
+    h += '<div class="block cardio"><div class="bhead">' + checkbox(cid, "Concluí o cardio") +
+      '<div class="bt"><h3>' + esc(d.cardio.t) + "</h3><small>" + esc(d.cardio.min) + '</small></div><span class="zone-pill">' + esc(d.cardio.z) + "</span></div>" +
+      '<div class="bbody"><p style="margin:0">' + esc(d.cardio.txt) + '</p><div class="actions"><button type="button" class="btn" data-sw="1">Abrir cronômetro</button></div></div></div>';
+  }
+  if (d.vc) h += listBlock(d.id + "-vc", "Volta à calma", d.vc.min, d.vc.itens, false);
+  if (d.nota && d.id !== "qua") h += '<div class="note"><h3>' + esc(d.nota.t) + "</h3>" + esc(d.nota.txt) + "</div>";
+  h += '<button type="button" class="btn resetbtn" id="resetDay">Desmarcar este dia</button>';
+  VIEW.innerHTML = h;
+  updateProgress(d);
+}
+
+function updateProgress(d) {
+  var ids = idsForDay(d), dm = doneMap();
+  var n = ids.filter(function (k) { return dm[k]; }).length;
+  var pct = ids.length ? Math.round(n / ids.length * 100) : 0;
+  var f = document.getElementById("pfill"), t = document.getElementById("ptxt"), b = document.getElementById("pbar");
+  if (f) f.style.width = pct + "%";
+  if (t) t.textContent = n + "/" + ids.length;
+  if (b) { b.setAttribute("aria-valuenow", String(pct)); b.setAttribute("aria-valuemin", "0"); b.setAttribute("aria-valuemax", "100"); }
+}
+
+/* ---------- Páginas de informação ---------- */
+var PAGES = {};
+PAGES.guia = function () {
+  return '<section class="page">' +
+  '<div><div class="eyebrow">Como usar</div><h2>Guia da rotina</h2></div>' +
+  '<p class="lead">Escolha a semana do ciclo no topo, abra o dia e marque cada bloco ao terminar. As cargas ficam salvas por semana, e a carga da semana anterior aparece dentro do campo como referência.</p>' +
+  '<div class="panel warn"><h3>Hipóteses assumidas</h3><ul>' +
+  "<li>Os dois são iniciantes ou intermediários, sem lesões nem restrições médicas.</li>" +
+  "<li>Sessões de 45–60 min, no horário que for melhor para vocês.</li>" +
+  "<li>Kit de halteres com 20 kg no total: dá para montar 2 halteres de até ~10 kg cada, 1 halter de até ~16 kg ou uma barra de até ~20 kg.</li>" +
+  "<li>Há tapete ou piso confortável. Se não houver, use um cobertor dobrado nos exercícios de chão.</li>" +
+  "<li>Se alguma dessas hipóteses não valer para vocês, ajuste cargas e exercícios (ou peça uma nova versão).</li></ul></div>" +
+  '<div class="panel"><h3>A semana em uma tabela</h3><div class="tablewrap"><table><thead><tr><th>Dia</th><th>Foco</th><th>Grupos</th><th>Intensidade</th><th>Juntos</th></tr></thead><tbody>' +
+  "<tr><td><b>Seg</b></td><td>Inferiores A</td><td>Quadríceps, glúteos, panturrilha, core</td><td>Alta</td><td>Série alternada</td></tr>" +
+  "<tr><td><b>Ter</b></td><td>Superiores A</td><td>Peito, costas, ombros, core + HIIT</td><td>Alta</td><td>Série alternada</td></tr>" +
+  "<tr><td><b>Qua</b></td><td>Recuperação ativa</td><td>Cardio Zona 2 + mobilidade</td><td>Leve</td><td>Revezamento</td></tr>" +
+  "<tr><td><b>Qui</b></td><td>Inferiores B</td><td>Posterior de coxa, glúteos, core</td><td>Alta</td><td>Série alternada</td></tr>" +
+  "<tr><td><b>Sex</b></td><td>Superiores B</td><td>Costas, ombros, braços, core</td><td>Alta</td><td>Bi-set em dupla</td></tr>" +
+  "<tr><td><b>Sáb</b></td><td>Circuito</td><td>Corpo todo + cardio</td><td>Moderada</td><td>Circuito em dupla</td></tr>" +
+  "<tr><td><b>Dom</b></td><td>Recuperação + check-in</td><td>Caminhada e mobilidade</td><td>Leve</td><td>Lado a lado</td></tr>" +
+  "</tbody></table></div><p>Cada grupo muscular recebe estímulo forte 2 vezes por semana, sempre com pelo menos 1 dia de intervalo entre os dias pesados do mesmo grupo. O sábado usa cargas leves e serve como estímulo extra e gasto calórico.</p></div>" +
+  '<div class="grid2">' +
+  '<div class="panel"><h3>Como ler o cartão</h3><ul>' +
+  "<li><b>Séries × Reps:</b> 4 × 10–12 = 4 séries de 10 a 12 repetições.</li>" +
+  "<li><b>Cadência 3-1-1:</b> 3 s descendo, 1 s de pausa, 1 s subindo. Descer devagar compensa a carga limitada.</li>" +
+  "<li><b>Descanso:</b> toque no botão verde para iniciar o temporizador.</li>" +
+  "<li><b>Ele / Ela:</b> carga e foco sugeridos para cada um.</li></ul></div>" +
+  '<div class="panel"><h3>RPE: esforço de 1 a 10</h3><ul>' +
+  "<li><b>RPE 6:</b> sobrariam 4 repetições.</li>" +
+  "<li><b>RPE 7:</b> sobrariam 3 repetições.</li>" +
+  "<li><b>RPE 8:</b> sobrariam 2. Esse é o alvo da maioria das séries.</li>" +
+  "<li><b>RPE 9:</b> sobraria 1. Use só na última série, na semana 3.</li>" +
+  "<li><b>RPE 10:</b> falha total. Não é necessário nesta rotina.</li></ul></div></div>" +
+  '<div class="panel"><h3>Zonas de cardio em linguagem simples</h3><div class="tablewrap"><table><thead><tr><th>Zona</th><th>Como se sente</th><th>Teste da fala</th><th>Esforço</th><th>Para quê</th></tr></thead><tbody>' +
+  "<tr><td><b>Zona 1</b></td><td>Muito leve</td><td>Fala e até canta</td><td>2–3/10</td><td>Aquecimento e recuperação</td></tr>" +
+  "<tr><td><b>Zona 2</b></td><td>Leve a moderado, sustentável</td><td>Conversa em frases completas</td><td>4–5/10</td><td>Base aeróbica, gasto de gordura, recuperação</td></tr>" +
+  "<tr><td><b>Zona 3</b></td><td>Moderado, respiração acelerada</td><td>Frases curtas</td><td>6–7/10</td><td>Condicionamento</td></tr>" +
+  "<tr><td><b>Zona 4</b></td><td>Forte</td><td>Só poucas palavras</td><td>8–9/10</td><td>Tiros curtos de 20–30 s</td></tr>" +
+  "</tbody></table></div><p>Quem usa relógio pode estimar: frequência cardíaca máxima ≈ 208 − 0,7 × idade. A Zona 2 fica em torno de 60–70% desse valor. É uma estimativa; o teste da fala funciona bem.</p></div>" +
+  '<div class="grid2">' +
+  '<div class="panel"><h3>Modos de treinar juntos</h3><ul>' +
+  "<li><b>Série alternada:</b> um executa enquanto o outro descansa e observa a técnica. O descanso vira o tempo da série do outro.</li>" +
+  "<li><b>Lado a lado:</b> os dois fazem ao mesmo tempo, cada um com sua carga.</li>" +
+  "<li><b>Bi-set em dupla:</b> um faz o exercício A enquanto o outro faz o B; depois trocam.</li>" +
+  "<li><b>Circuito em dupla:</b> cada um começa numa estação e avançam juntos.</li>" +
+  "<li><b>Revezamento:</b> um na esteira, outro na bike, trocando na metade.</li></ul></div>" +
+  '<div class="panel"><h3>Cuidados com os equipamentos</h3><ul>' +
+  "<li>Confira as travas das anilhas antes de cada exercício, principalmente no swing e acima da cabeça.</li>" +
+  "<li>Esteira portátil: respeite o limite de peso do fabricante, use o clipe de segurança, deixe 2 m livres atrás e prefira caminhada rápida a corrida.</li>" +
+  "<li>Use a bike para os tiros fortes: o impacto nas articulações é menor.</li>" +
+  "<li>Elásticos: verifique rachaduras antes de usar e prenda bem as alças no pilates board.</li>" +
+  "<li>Use tênis na esteira e nos exercícios em pé com carga.</li></ul></div></div>" +
+  '<div class="panel"><h3>Sobre os vídeos</h3><p>Os botões “Ver vídeo” abrem uma busca no YouTube com termos em português para cada exercício. Não há vídeos incorporados porque os links não foram verificados um a um. Prefira resultados de canais de profissionais de educação física ou fisioterapia. Nos exercícios do pilates board, o segundo botão busca o equivalente com elástico, que é mais fácil de encontrar.</p></div>' +
+  "</section>";
+};
+
+PAGES.progressao = function () {
+  function card(n, nome, cls, series, rpe, reps, cardio, foco) {
+    return '<div class="wkcard ' + cls + '"><div class="n">' + n + "</div><h3>" + nome + "</h3><dl>" +
+      "<dt>Séries</dt><dd>" + series + "</dd><dt>Esforço</dt><dd>" + rpe + "</dd><dt>Repetições</dt><dd>" + reps + "</dd><dt>Cardio</dt><dd>" + cardio + "</dd><dt>Foco</dt><dd>" + foco + "</dd></dl></div>";
+  }
+  return '<section class="page">' +
+  '<div><div class="eyebrow">Ciclo de 4 semanas</div><h2>Progressão</h2></div>' +
+  '<p class="lead">O objetivo é progredir um pouco por semana sem perder técnica. Ao trocar a semana no topo, a página ajusta automaticamente o número de séries e mostra a orientação do período.</p>' +
+  '<div class="wkcards">' +
+  card(1, "Adaptação", "", "1 a menos nos exercícios de 4 séries", "RPE 6–7", "Faixa inferior, técnica perfeita", "HIIT com 4 tiros; Zona 2 no restante", "Aprender os movimentos e as cadências") +
+  card(2, "Acúmulo", "", "Todas as séries", "RPE 7–8", "Buscar o topo da faixa", "HIIT com 6 tiros", "Volume completo") +
+  card(3, "Intensificação", "", "Todas as séries", "RPE 8, até 9 na última", "Topo da faixa → subir carga ou técnica", "HIIT com 8 tiros", "Dupla progressão") +
+  card(4, "Deload", "deload", "Máximo de 2 por exercício", "RPE 6", "Faixa do meio", "Só Zona 2", "Recuperar e medir") +
+  "</div>" +
+  '<div class="panel"><h3>Dupla progressão: a regra principal</h3><p>Cada exercício tem uma faixa de repetições, por exemplo 10–12. Comece com uma carga que permita 10 repetições com RPE 7–8. Quando conseguir 12 repetições em todas as séries, com a cadência certa, suba a carga no próximo treino e volte para 10.</p>' +
+  '<p><b>Exemplo:</b> agachamento goblet 4 × 10–12 com 8 kg. Fez 12-12-12-12 com RPE 8? Próximo treino: 9–10 kg, buscando 10 repetições. Os incrementos dependem das anilhas do kit (normalmente 1–2,5 kg por lado).</p></div>' +
+  '<div class="panel"><h3>Quando o kit de 20 kg ficar leve</h3><p>Isso vai acontecer primeiro nas pernas dele. Use estas técnicas, uma de cada vez, nesta ordem:</p><ol>' +
+  "<li><b>Descida mais lenta:</b> 4–5 s na fase de descida.</li>" +
+  "<li><b>Pausas:</b> 2–3 s na posição mais difícil (fundo do agachamento, cotovelo atrás na remada).</li>" +
+  "<li><b>1½ repetição:</b> desce, sobe até a metade, desce de novo, sobe tudo. Conta como 1.</li>" +
+  "<li><b>Unilateral:</b> troque a versão com as duas pernas ou braços por uma (búlgaro, terra romeno unilateral, elevação pélvica unilateral).</li>" +
+  "<li><b>Mais repetições:</b> suba a faixa para 15–20 mantendo RPE 8.</li>" +
+  "<li><b>Descanso menor:</b> reduza 15 s por semana, até 45–60 s.</li>" +
+  "<li><b>Série com pausa curta (rest-pause):</b> só na última série. Faça até RPE 9, descanse 15 s e faça mais 3–5 repetições.</li></ol></div>" +
+  '<div class="grid2"><div class="panel"><h3>Depois da semana 4</h3><p>Recomece na semana 1 usando as cargas da semana 3 como ponto de partida. A cada ciclo, troque 1 ou 2 exercícios por uma variação mais difícil (por exemplo, flexão inclinada → flexão no chão; goblet → búlgaro com pausa).</p></div>' +
+  '<div class="panel"><h3>Como saber se está funcionando</h3><ul><li>Cargas ou repetições subindo a cada 1–2 semanas.</li><li>Cintura diminuindo 0,5–1 cm por mês.</li><li>Peso médio caindo 0,5–1% por semana, ou estável com a cintura caindo.</li><li>Sono e energia bons. Se pioram por 2 semanas, reduza o volume ou o déficit calórico.</li></ul></div></div>' +
+  "</section>";
+};
+
+PAGES.alimentacao = function () {
+  return '<section class="page">' +
+  '<div><div class="eyebrow">Recomposição corporal</div><h2>Alimentação, hidratação e sono</h2></div>' +
+  '<p class="lead">Orientações gerais para perder gordura e ganhar músculo ao mesmo tempo. Não é dieta. Para um plano individual, procurem um nutricionista.</p>' +
+  '<div class="grid2">' +
+  '<div class="panel"><h3>Proteína</h3><ul>' +
+  "<li>Meta: 1,6 a 2,2 g por kg de peso por dia.</li>" +
+  "<li>Exemplo: 80 kg → 130–175 g/dia; 60 kg → 95–130 g/dia.</li>" +
+  "<li>Divida em 3 a 5 refeições com 25–40 g cada, incluindo uma refeição com proteína depois do treino.</li>" +
+  "<li>Fontes: ovos, frango, peixe, carne magra, iogurte natural, queijos brancos, leite, feijão, lentilha, grão-de-bico, tofu.</li></ul></div>" +
+  '<div class="panel"><h3>Déficit calórico moderado</h3><ul>' +
+  "<li>Coma cerca de 300 a 500 kcal a menos do que gasta por dia (10–20% abaixo da manutenção).</li>" +
+  "<li>Ritmo saudável: perder 0,5 a 1% do peso por semana.</li>" +
+  "<li>Déficit grande demais derruba força, sono e humor, e faz perder músculo.</li>" +
+  "<li>Monte o prato com metade de vegetais, um quarto de proteína e um quarto de carboidrato (arroz, batata, mandioca, aveia, frutas).</li>" +
+  "<li>Deixe uma parte dos carboidratos para antes ou depois do treino.</li></ul></div>" +
+  '<div class="panel"><h3>Hidratação</h3><ul>' +
+  "<li>Base: cerca de 35 ml por kg por dia (70 kg ≈ 2,5 L), ajustando ao calor e ao suor.</li>" +
+  "<li>Mais 400–600 ml por hora de treino, em goles.</li>" +
+  "<li>Sinal prático: urina amarelo-clara.</li>" +
+  "<li>Deixem uma garrafa para cada um ao lado da área de treino.</li></ul></div>" +
+  '<div class="panel"><h3>Sono e recuperação</h3><ul>' +
+  "<li>7 a 9 horas por noite. Dormir mal aumenta a fome e reduz o ganho de massa.</li>" +
+  "<li>Horários regulares para deitar e acordar ajudam mais do que dormir muito no fim de semana.</li>" +
+  "<li>Álcool atrapalha o sono e a recuperação muscular. Quanto menos, melhor.</li>" +
+  "<li>Se treinarem à noite, terminem o cardio intenso pelo menos 2 h antes de dormir.</li></ul></div></div>" +
+  '<div class="panel warn"><h3>Procurem um nutricionista</h3><p>Cada um tem necessidades diferentes de calorias, proteína e micronutrientes. Um nutricionista ajusta o plano à rotina, aos gostos e à saúde de vocês. Suplementos como whey e creatina são bem estudados, mas o uso deve ser orientado por nutricionista ou médico, principalmente em caso de doença renal, gestação ou uso de medicamentos.</p></div>' +
+  "</section>";
+};
+
+PAGES.seguranca = function () {
+  return '<section class="page">' +
+  '<div><div class="eyebrow">Fisioterapia e prevenção</div><h2>Segurança</h2></div>' +
+  '<div class="panel danger"><h3>Pare o treino e procure atendimento médico se sentir</h3><ul>' +
+  "<li>Dor, aperto ou pressão no peito, que pode irradiar para braço, mandíbula ou costas.</li>" +
+  "<li>Falta de ar desproporcional ao esforço, que não melhora ao parar.</li>" +
+  "<li>Tontura forte, visão turva, confusão ou sensação de desmaio.</li>" +
+  "<li>Palpitações ou batimento irregular.</li>" +
+  "<li>Dor de cabeça súbita e muito forte.</li>" +
+  "<li>Formigamento, dormência ou fraqueza súbita em um lado do corpo.</li>" +
+  "<li>Dor articular aguda em pontada, estalo seguido de dor ou inchaço na articulação.</li>" +
+  "<li>Náusea intensa ou suor frio fora do normal.</li></ul><p>Em emergência, ligue 192 (SAMU).</p></div>" +
+  '<div class="grid2">' +
+  '<div class="panel"><h3>Regra da dor (0 a 10)</h3><ul>' +
+  "<li><b>Normal:</b> ardência no músculo durante a série e dor muscular tardia por 24–72 h.</li>" +
+  "<li><b>Atenção (até 3/10):</b> desconforto articular leve que não piora. Reduza a carga ou a amplitude.</li>" +
+  "<li><b>Pare o exercício (acima de 3/10):</b> dor articular que aumenta durante a série ou persiste no dia seguinte. Troque pela versão mais fácil e, se continuar, procure um fisioterapeuta.</li></ul></div>" +
+  '<div class="panel"><h3>Antes de começar</h3><ul>' +
+  "<li>Façam uma avaliação médica, principalmente se houver pressão alta, diabetes, doença cardíaca, histórico familiar de morte súbita, tabagismo, uso de medicamentos contínuos ou mais de 40 anos com vida sedentária.</li>" +
+  "<li>Em caso de gestação, suspeita de gestação ou pós-parto, não sigam esta rotina sem liberação do obstetra e orientação de fisioterapeuta pélvico.</li>" +
+  "<li>Lesões ou cirurgias anteriores pedem adaptação individual.</li></ul></div>" +
+  '<div class="panel"><h3>Técnica e ambiente</h3><ul>' +
+  "<li>Aquecimento nunca é opcional.</li>" +
+  "<li>Expire na fase de esforço. Não prenda a respiração por várias repetições.</li>" +
+  "<li>Área livre de tapetes soltos, brinquedos e animais.</li>" +
+  "<li>Sem pressa entre séries: o temporizador ajuda a manter o ritmo.</li></ul></div>" +
+  '<div class="panel"><h3>Sinais de excesso de treino</h3><ul>' +
+  "<li>Cansaço que não passa, sono ruim e irritação por mais de 1 semana.</li>" +
+  "<li>Força caindo por 2 semanas seguidas.</li>" +
+  "<li>Frequência cardíaca de repouso mais alta que o normal ao acordar.</li>" +
+  "<li>O que fazer: troque os próximos 2–3 dias por recuperação ativa e reveja sono e alimentação.</li></ul></div></div>" +
+  '<div class="panel warn"><h3>Aviso</h3><p>Esta rotina tem caráter educativo e não substitui avaliação médica nem acompanhamento presencial de profissionais de educação física, fisioterapia e nutrição.</p></div>' +
+  "</section>";
+};
+
+function show(view) {
+  if (!PAGES[view] && !dayById(view)) view = todayId();
+  current = view;
+  var d = dayById(view);
+  if (d) renderDay(d);
+  else VIEW.innerHTML = PAGES[view]();
+  markNav();
+  try { if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view); } catch (e) { /* ignorar */ }
+}
+function todayId() { return ["dom", "seg", "ter", "qua", "qui", "sex", "sab"][new Date().getDay()]; }
+
+/* ===================== TEMA ===================== */
+function applyTheme() {
+  var root = document.documentElement;
+  if (state.theme === "auto") root.removeAttribute("data-theme");
+  else root.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = "Tema: " + ({ auto: "auto", light: "claro", dark: "escuro" })[state.theme];
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+  state.theme = ({ auto: "light", light: "dark", dark: "auto" })[state.theme];
+  applyTheme(); saveState();
+});
+
+/* ===================== EVENTOS ===================== */
+document.querySelector(".top").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-view]");
+  if (b) { show(b.getAttribute("data-view")); window.scrollTo(0, 0); return; }
+  var w = e.target.closest("[data-week]");
+  if (w) {
+    state.week = Number(w.getAttribute("data-week"));
+    saveState(); renderNav(); show(current);
+  }
+});
+
+VIEW.addEventListener("change", function (e) {
+  var t = e.target;
+  if (t.matches("[data-done]")) {
+    var id = t.getAttribute("data-done");
+    var dm = doneMap();
+    if (t.checked) dm[id] = true; else delete dm[id];
+    saveState();
+    var card = document.getElementById("ex-" + id);
+    if (card) card.classList.toggle("is-done", t.checked);
+    var d = dayById(current);
+    if (d) updateProgress(d);
+    renderNav();
+  }
+});
+VIEW.addEventListener("input", function (e) {
+  var t = e.target;
+  if (t.matches("[data-load]")) {
+    var k = t.getAttribute("data-load");
+    var v = t.value.trim().slice(0, 12);
+    var m = loadMap();
+    if (v) m[k] = v; else delete m[k];
+    saveState();
+  }
+});
+var resetArmed = null;
+VIEW.addEventListener("click", function (e) {
+  var r = e.target.closest("[data-rest]");
+  if (r) { setMode("rest"); startRest(Number(r.getAttribute("data-rest")), r.getAttribute("data-label")); return; }
+  if (e.target.closest("[data-sw]")) { setMode("sw"); return; }
+  var reset = e.target.closest("#resetDay");
+  if (reset) {
+    var d = dayById(current);
+    if (!d) return;
+    if (resetArmed) {
+      clearTimeout(resetArmed); resetArmed = null;
+      var dm = doneMap();
+      idsForDay(d).forEach(function (k) { delete dm[k]; });
+      saveState(); renderNav(); renderDay(d);
+    } else {
+      reset.textContent = "Toque de novo para confirmar";
+      resetArmed = setTimeout(function () { resetArmed = null; var b = document.getElementById("resetDay"); if (b) b.textContent = "Desmarcar este dia"; }, 3500);
+    }
+  }
+});
+
+window.addEventListener("hashchange", function () {
+  var h = location.hash.replace("#", "");
+  if (h && h !== current) show(h);
+});
+
+/* ===================== TEMPORIZADOR E CRONÔMETRO ===================== */
+var disp = document.getElementById("tdisp");
+var tlabel = document.getElementById("tlabel");
+var mode = "rest";
+var restEnd = 0, restTimer = null;
+var swStart = 0, swAcc = 0, swRunning = false, swTimer = null;
+var audioCtx = null, wakeLock = null;
+
+function fmt(ms) {
+  var s = Math.max(0, Math.round(ms / 1000));
+  var m = Math.floor(s / 60);
+  var r = s % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+}
+function fmtSw(ms) {
+  var s = Math.floor(ms / 1000);
+  var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  var base = (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  return h ? h + ":" + base : base;
+}
+function ensureAudio() {
+  try {
+    if (!audioCtx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  } catch (e) { audioCtx = null; }
+}
+function beep() {
+  try {
+    if (!audioCtx) return;
+    [0, 0.25, 0.5].forEach(function (t, i) {
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = i === 2 ? 1175 : 880;
+      g.gain.setValueAtTime(0.0001, audioCtx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.3, audioCtx.currentTime + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + t + 0.2);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + 0.22);
+    });
+  } catch (e) { /* sem som */ }
+  try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) { /* sem vibração */ }
+}
+function keepAwake() {
+  try {
+    if ("wakeLock" in navigator && !wakeLock) {
+      navigator.wakeLock.request("screen").then(function (l) { wakeLock = l; l.addEventListener("release", function () { wakeLock = null; }); }).catch(function () {});
+    }
+  } catch (e) { /* ignorar */ }
+}
+function startRest(sec, label) {
+  ensureAudio(); keepAwake();
+  restEnd = Date.now() + sec * 1000;
+  disp.classList.remove("alarm"); disp.classList.add("running");
+  tlabel.textContent = label ? "Descanso · " + label : "Descanso";
+  clearInterval(restTimer);
+  tickRest();
+  restTimer = setInterval(tickRest, 250);
+}
+function tickRest() {
+  if (mode !== "rest") return;
+  var left = restEnd - Date.now();
+  if (left <= 0) {
+    clearInterval(restTimer); restTimer = null;
+    disp.textContent = "00:00";
+    disp.classList.remove("running"); disp.classList.add("alarm");
+    tlabel.textContent = "Hora da próxima série";
+    beep();
+    return;
+  }
+  disp.textContent = fmt(left);
+}
+function stopRest() {
+  clearInterval(restTimer); restTimer = null; restEnd = 0;
+  disp.textContent = "00:00"; disp.classList.remove("running", "alarm"); tlabel.textContent = "";
+}
+function tickSw() {
+  var ms = swAcc + (swRunning ? Date.now() - swStart : 0);
+  if (mode === "sw") disp.textContent = fmtSw(ms);
+}
+function setMode(m) {
+  mode = m;
+  document.getElementById("modeRest").setAttribute("aria-pressed", String(m === "rest"));
+  document.getElementById("modeSw").setAttribute("aria-pressed", String(m === "sw"));
+  document.getElementById("ctlRest").hidden = m !== "rest";
+  document.getElementById("ctlSw").hidden = m !== "sw";
+  disp.classList.remove("alarm");
+  if (m === "rest") {
+    if (restTimer) { disp.classList.add("running"); tickRest(); }
+    else { disp.classList.remove("running"); disp.textContent = "00:00"; tlabel.textContent = ""; }
+  } else {
+    disp.classList.toggle("running", swRunning);
+    tlabel.textContent = swRunning ? "Cronômetro rodando" : (swAcc ? "Cronômetro pausado" : "Cronômetro");
+    tickSw();
+  }
+}
+document.getElementById("modeRest").addEventListener("click", function () { setMode("rest"); });
+document.getElementById("modeSw").addEventListener("click", function () { setMode("sw"); });
+document.getElementById("ctlRest").addEventListener("click", function (e) {
+  var p = e.target.closest("[data-preset]");
+  if (p) { startRest(Number(p.getAttribute("data-preset"))); return; }
+  if (e.target.closest("#tPlus")) {
+    if (restTimer) restEnd += 15000; else startRest(15);
+    tickRest(); return;
+  }
+  if (e.target.closest("#tStop")) stopRest();
+});
+document.getElementById("swGo").addEventListener("click", function () {
+  ensureAudio();
+  if (swRunning) {
+    swAcc += Date.now() - swStart; swRunning = false;
+    clearInterval(swTimer); swTimer = null;
+    this.textContent = "Continuar";
+    tlabel.textContent = "Cronômetro pausado";
+    disp.classList.remove("running");
+  } else {
+    keepAwake();
+    swStart = Date.now(); swRunning = true;
+    swTimer = setInterval(tickSw, 250);
+    this.textContent = "Pausar";
+    tlabel.textContent = "Cronômetro rodando";
+    disp.classList.add("running");
+  }
+  tickSw();
+});
+document.getElementById("swReset").addEventListener("click", function () {
+  swRunning = false; swAcc = 0; clearInterval(swTimer); swTimer = null;
+  document.getElementById("swGo").textContent = "Iniciar";
+  disp.classList.remove("running");
+  tlabel.textContent = "Cronômetro";
+  tickSw();
+});
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible" && (restTimer || swRunning)) { wakeLock = null; keepAwake(); }
+});
+
+/* ===================== INÍCIO ===================== */
+loadState();
+applyTheme();
+var startView = location.hash.replace("#", "");
+current = (PAGES[startView] || dayById(startView)) ? startView : todayId();
+renderNav();
+show(current);
+})();
+</script>
+</body>
+</html>
