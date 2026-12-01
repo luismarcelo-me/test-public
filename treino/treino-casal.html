@@ -120,7 +120,7 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; li
 .vidslot { display: grid; gap: 6px; }
 .media { display: grid; gap: 4px; }
 .media img, .media video { display: block; width: 100%; max-width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; background: #FFFFFF; }
-.media video { background: #000000; }
+.media video { background: #FFFFFF; aspect-ratio: 1 / 1; height: auto; pointer-events: none; }
 .media .mcap { margin: 0; font-size: .74rem; color: var(--muted); }
 .media .mph { padding: 14px; border-radius: 12px; background: var(--surface-2); color: var(--muted); font-size: .82rem; text-align: center; }
 .mctl { display: contents; }
@@ -381,7 +381,7 @@ footer p { margin: 0; max-width: 70ch; }
 </header>
 
 <div class="wrap">
-  <div class="banner" id="embedWarn" hidden>Você está vendo a página dentro do Claude, que bloqueia GIFs e vídeos de outros sites. Para ver as demonstrações dentro da página, abra a versão publicada fora do Claude.</div>
+  <div class="banner" id="embedWarn" hidden>Você está vendo a página dentro do Claude, que bloqueia imagens de outros sites. Para ver as animações dos exercícios, abra a versão publicada fora do Claude.</div>
   <div class="banner" id="storageWarn" hidden>O navegador não permitiu salvar dados. Você pode treinar normalmente, mas as marcações e cargas serão perdidas ao fechar a página. Tente abrir fora da janela anônima.</div>
   <main id="view" aria-live="polite"></main>
   <footer>
@@ -451,77 +451,67 @@ var DIAS = [
         ela: "Halter de 8–10 kg. Quando dominar a técnica, faça sem a caixa, descendo até a coxa paralela.",
         f: "Sentar e levantar da cadeira, sem carga", p: "Sem caixa, com pausa de 3 s embaixo + 1½ repetição",
         t: ["Quadril vai para trás e para baixo, como quem senta", "Joelhos acompanham a direção dos pés", "Halter colado ao peito, tronco alto e abdômen firme"],
-        e: ["Joelhos caindo para dentro", "Despencar em cima do sofá", "Arredondar a lombar no fundo"],
-        q: "agachamento goblet na caixa com halter execução" },
+        e: ["Joelhos caindo para dentro", "Despencar em cima do sofá", "Arredondar a lombar no fundo"] },
       { n: "Agachamento búlgaro", eq: "Halteres + sofá ou cadeira firme", s: "3", r: "8–10 por perna", d: 75, c: "3-0-1", rpe: "8", j: "Série alternada",
         ele: "Semanas 1–2: troque por subida em degrau baixo (15–20 cm), sem carga. Depois, afundo parado com amplitude curta (joelho de trás só até a metade), 2 halteres de 4–6 kg.",
         eleC: "Afundos alongam o adutor e o posterior da perna de trás. Se a virilha ou o joelho doerem acima de 3/10, volte ao degrau.",
         ela: "2 halteres de 5–8 kg. Tronco levemente inclinado à frente para trabalhar mais glúteo.",
         f: "Afundo parado com a mão apoiada na parede, sem carga", p: "Descida de 4 s + pausa de 2 s embaixo",
         t: ["O pé de trás só se apoia; quem trabalha é a perna da frente", "Desça em linha reta, com o quadril entre os pés", "Joelho da frente alinhado com o segundo dedo do pé"],
-        e: ["Passo curto demais (o calcanhar da frente levanta)", "Empurrar com a perna de trás", "Usar apoio instável, como cadeira que desliza"],
-        q: "agachamento búlgaro com halteres em casa execução", eleN: "Subida no degrau baixo ou afundo curto", eleQ: "subida no degrau step up execução correta" },
+        e: ["Passo curto demais (o calcanhar da frente levanta)", "Empurrar com a perna de trás", "Usar apoio instável, como cadeira que desliza"], eleN: "Subida no degrau baixo ou afundo curto" },
       { n: "Elevação pélvica", eq: "Barra montada + sofá + toalha dobrada no quadril", s: "4", r: "12–15", d: 75, c: "2-2-2", rpe: "8", j: "Lado a lado, no mesmo sofá, se houver espaço",
         ele: "Semanas 1–2: barra de 10–12 kg. Depois, 16–20 kg. Um dos melhores exercícios para você: muito glúteo com pouca carga no joelho, na coluna e no tendão posterior.",
         eleC: "Cicatriz da hérnia: apoie a barra sobre os ossos do quadril, não sobre a virilha, com toalha grossa. Se pressionar a cicatriz, segure um halter com as duas mãos sobre o quadril. Solte o ar na subida e não arqueie a lombar no topo.",
         ela: "Barra de 20 kg (kit todo). Prioridade do dia: na última série, termine com 10 repetições parciais no topo.",
         f: "Ponte de glúteo no chão, sem carga", p: "Elevação pélvica unilateral com halter no quadril",
         t: ["Escápulas apoiadas na borda do sofá", "Queixo levemente em direção ao peito, olhar para a frente", "Suba até o quadril alinhar com o tronco e contraia o glúteo por 2 s"],
-        e: ["Hiperestender a lombar no topo", "Pés longe demais (a posterior de coxa assume o trabalho)", "Barra direto sobre o osso do quadril, sem proteção"],
-        q: "elevação pélvica hip thrust com barra em casa execução" },
+        e: ["Hiperestender a lombar no topo", "Pés longe demais (a posterior de coxa assume o trabalho)", "Barra direto sobre o osso do quadril, sem proteção"] },
       { n: "Caminhada lateral com elástico", eq: "Mini band ou elástico do kit", s: "3", r: "12–15 passos por lado", d: 45, c: "Controlada", rpe: "7–8", j: "Lado a lado",
         ele: "Elástico acima dos joelhos (mais leve para o joelho).",
         ela: "Elástico nos tornozelos. Fortalece o glúteo médio, que costuma estar fraco em quem sente dor no quadril.",
         f: "Sem elástico, ou elástico acima dos joelhos", p: "Elástico mais forte nos pés + agachamento mais baixo",
         t: ["Semi-agachamento, tronco alto", "Passos curtos, sem deixar os pés se juntarem", "Joelhos apontando para a frente"],
-        e: ["Balançar o tronco de um lado para o outro", "Joelhos caindo para dentro"],
-        q: "caminhada lateral com mini band glúteo médio execução" },
+        e: ["Balançar o tronco de um lado para o outro", "Joelhos caindo para dentro"] },
       { n: "Coice de glúteo com elástico", eq: "Pilates board (cabo/banda) ou elástico", s: "3", r: "15 por perna", d: 45, c: "2-1-2", rpe: "7–8", j: "Lado a lado",
         ele: "2 séries bastam.",
         eleC: "Lombar: não suba a perna acima da linha do quadril.",
         ela: "3–4 séries, segurando 1 s no topo.",
         f: "Coice sem elástico, joelho dobrado", p: "Banda mais forte + pausa de 2 s no topo",
         t: ["Quatro apoios: mãos sob os ombros, joelhos sob o quadril", "Empurre o calcanhar para trás e para cima", "Abdômen firme e quadril parado"],
-        e: ["Arquear a lombar para subir mais", "Girar o quadril", "Fazer rápido, sem controle"],
-        q: "coice de glúteo com elástico quatro apoios execução" },
+        e: ["Arquear a lombar para subir mais", "Girar o quadril", "Fazer rápido, sem controle"] },
       { n: "Agachamento isométrico na parede", eq: "Parede", s: "3", r: "30–45 s", d: 60, c: "Isometria", rpe: "7", j: "Juntos, lado a lado na parede",
         ele: "Pés na largura do quadril, joelho dobrado a ~60° (meia altura), sem descer a 90°. Exercícios parados como este costumam aliviar a dor no joelho e fortalecer o quadríceps.",
         eleC: "Se doer acima de 3/10, suba mais (menos dobra).",
         ela: "Coxas paralelas ao chão (90°). Para progredir, segure um halter no colo.",
         f: "Meia altura, 20 s", p: "90° com halter no colo, ou com uma perna estendida",
         t: ["Costas inteiras apoiadas na parede", "Joelhos sobre os tornozelos", "Respiração normal"],
-        e: ["Joelhos passando à frente dos pés", "Prender o ar"],
-        q: "agachamento isométrico na parede wall sit execução" },
+        e: ["Joelhos passando à frente dos pés", "Prender o ar"] },
       { n: "Adução isométrica com almofada", eq: "Almofada firme ou bola entre os joelhos + tapete", s: "4", r: "30–45 s", d: 30, c: "Isometria", rpe: "5–7", j: "Lado a lado",
         ele: "Aperte com 50–70% da força nas semanas 1–2, subindo até 80%. É a base do tratamento da tendinopatia dos adutores e costuma reduzir a dor na virilha.",
         eleC: "Dor na virilha até 2/10 durante o aperto. Respire o tempo todo, sem prender o ar.",
         ela: "2 séries de 30 s. Ajuda a estabilidade do quadril.",
         f: "Aperto bem leve, 20 s", p: "Copenhagen com o joelho apoiado no sofá",
         t: ["Deitado de costas, joelhos dobrados, almofada entre os joelhos", "Aperte aos poucos até a força combinada e segure", "Respiração normal do começo ao fim"],
-        e: ["Apertar com força máxima desde o início", "Prender a respiração"],
-        q: "isometria de adutores com bola entre os joelhos fisioterapia" },
+        e: ["Apertar com força máxima desde o início", "Prender a respiração"] },
       { n: "Panturrilha unilateral em pé", eq: "Halter + degrau (ou anilha no chão)", s: "3", r: "15–20 por perna", d: 45, c: "2-2-2", rpe: "8", j: "Lado a lado",
         ele: "Halter de 8–10 kg na mão do mesmo lado.",
         ela: "Halter de 6–8 kg.",
         f: "Bilateral, sem carga, segurando na parede", p: "Pausa de 3 s com a panturrilha alongada embaixo",
         t: ["Ponta do pé na borda do degrau", "Suba o máximo e segure 2 s", "Desça devagar até sentir alongar"],
-        e: ["Quicar no fundo", "Dobrar o joelho para ajudar"],
-        q: "panturrilha unilateral em pé no degrau com halter" },
+        e: ["Quicar no fundo", "Dobrar o joelho para ajudar"] },
       { n: "Prancha frontal", eq: "Apoios do pilates board ou tapete", s: "3", r: "30–45 s", d: 30, c: "Isometria", rpe: "7", j: "Juntos ao mesmo tempo, de frente um para o outro",
         ele: "30–45 s com glúteo contraído.",
         eleC: "Se sentir a lombar, encurte para 20 s e aperte mais o glúteo. Respire durante toda a prancha: prender o ar aumenta a pressão na região da cirurgia.",
         ela: "30–45 s, com qualidade antes de tempo.",
         f: "Prancha com os joelhos no chão", p: "Prancha alta nos apoios com toque no ombro",
         t: ["Cotovelos embaixo dos ombros", "Glúteo e abdômen contraídos", "Respiração contínua, sem prender o ar"],
-        e: ["Quadril caindo (lombar afunda)", "Quadril alto demais"],
-        q: "prancha abdominal execução correta" },
+        e: ["Quadril caindo (lombar afunda)", "Quadril alto demais"] },
       { n: "Dead bug (inseto morto)", eq: "Tapete", s: "3", r: "8 por lado", d: 30, c: "3-1-3", rpe: "6–7", j: "Juntos",
         ele: "Sem carga nas semanas 1–2; depois, 1 halter de 3–4 kg com os braços estendidos.",
         ela: "Sem carga; depois, halter de 2–3 kg.",
         f: "Mover só as pernas", p: "Com halter + descida de 4 s",
         t: ["Lombar colada no chão o tempo todo", "Braço e perna opostos se afastam devagar", "Solte o ar ao estender"],
-        e: ["Lombar desgrudando do chão", "Fazer com pressa"],
-        q: "dead bug exercício abdominal execução" }
+        e: ["Lombar desgrudando do chão", "Fazer com pressa"] }
     ],
     cardio: { t: "Bike em Zona 2", min: "12–15 min", z: "Zona 2",
       txt: "Ritmo de conversa. Ele: sempre na bike, que poupa o joelho. Ela: bike ou caminhada rápida na esteira (5,5–6,5 km/h)." },
@@ -554,60 +544,52 @@ var DIAS = [
         ela: "Flexão inclinada (mãos no sofá) ou com joelhos. Meta: 3 × 8 completas no chão em 4–8 semanas.",
         f: "Flexão na parede ou inclinada", p: "Pés elevados ou pausa de 2 s embaixo",
         t: ["Mãos um pouco além da largura dos ombros", "Corpo em linha da cabeça ao calcanhar", "Cotovelos a cerca de 45° do tronco"],
-        e: ["Quadril caindo", "Cotovelos abertos a 90° (sobrecarrega o ombro)", "Amplitude pela metade"],
-        q: "flexão de braço execução correta iniciante" },
+        e: ["Quadril caindo", "Cotovelos abertos a 90° (sobrecarrega o ombro)", "Amplitude pela metade"] },
       { n: "Remada com halteres", eq: "Halteres + sofá", s: "4", r: "10–12", d: 90, c: "2-1-3", rpe: "7–8", j: "Série alternada",
         ele: "Remada unilateral com mão e joelho apoiados no sofá, halter de 10–12 kg.",
         eleC: "Lombar: não faça a remada curvada sem apoio. O apoio tira a carga da coluna.",
         ela: "Remada curvada com 2 halteres de 5–6 kg, tronco a 45°. Com a lombar sensível, use a versão apoiada.",
         f: "Remada unilateral apoiada com halter leve", p: "Pausa de 2 s com os cotovelos atrás + descida de 4 s",
         t: ["Coluna neutra do início ao fim", "Puxe os cotovelos em direção ao quadril", "Aproxime as escápulas no final"],
-        e: ["Arredondar as costas", "Usar impulso do tronco", "Encolher os ombros"],
-        q: "remada curvada com halteres execução correta", eleN: "Remada unilateral apoiada", eleQ: "remada unilateral com halter apoiado execução" },
+        e: ["Arredondar as costas", "Usar impulso do tronco", "Encolher os ombros"], eleN: "Remada unilateral apoiada" },
       { n: "Supino no chão, pegada neutra", eq: "Halteres + tapete", s: "3", r: "10–12", d: 75, c: "3-1-1", rpe: "7–8", j: "Lado a lado",
         ele: "2 halteres de 8–10 kg, palmas viradas uma para a outra.",
         eleC: "O chão limita a descida e protege o ombro. Pare se o ombro direito doer.",
         ela: "2 halteres de 4–6 kg.",
         f: "Um halter segurado com as duas mãos", p: "Descida de 4 s + pausa de 2 s no chão",
         t: ["Joelhos dobrados, pés no chão", "Cotovelos a ~45° do tronco", "Toque leve do tríceps no chão, sem quicar"],
-        e: ["Cotovelos abertos a 90°", "Bater um halter no outro em cima", "Arquear a lombar"],
-        q: "supino no chão com halteres floor press execução" },
+        e: ["Cotovelos abertos a 90°", "Bater um halter no outro em cima", "Arquear a lombar"] },
       { n: "Remada sentada no pilates board", eq: "Pilates board (cabos/bandas)", s: "3", r: "12–15", d: 60, c: "2-1-2", rpe: "7–8", j: "Série alternada",
         ele: "Banda forte. Se a lombar reclamar sentado, faça ajoelhado.",
         ela: "Banda média.",
         f: "Banda mais leve e amplitude menor", p: "Pausa de 3 s com os cotovelos atrás",
         t: ["Sente alto, com os joelhos levemente dobrados", "Puxe as alças até a linha das costelas", "Volte devagar, deixando as escápulas se afastarem"],
-        e: ["Jogar o tronco para trás para puxar", "Ombros subindo em direção às orelhas"],
-        q: "remada sentada com elástico execução" },
+        e: ["Jogar o tronco para trás para puxar", "Ombros subindo em direção às orelhas"] },
       { n: "Desenvolvimento com pegada neutra", eq: "Halteres + cadeira com encosto", s: "3", r: "10–12", d: 75, c: "2-1-2", rpe: "7", j: "Série alternada",
         ele: "2 halteres de 5–7 kg, palmas viradas uma para a outra, empurrando um pouco à frente da cabeça.",
         eleC: "Histórico de bursite: só a amplitude sem dor. Se o ombro direito doer acima de 3/10, troque por 3 séries de flexão inclinada.",
         ela: "2 halteres de 3–5 kg, sentada com as costas apoiadas para proteger a lombar.",
         f: "Alternado, um braço por vez", p: "Em pé, com descida de 3 s",
         t: ["Halteres na linha das orelhas, levemente à frente", "Suba sem travar o cotovelo", "Abdômen firme, costas no encosto"],
-        e: ["Arquear as costas para empurrar", "Forçar amplitude com dor"],
-        q: "desenvolvimento de ombro com halteres pegada neutra sentado" },
+        e: ["Arquear as costas para empurrar", "Forçar amplitude com dor"] },
       { n: "Crucifixo invertido", eq: "Halteres leves ou elástico", s: "3", r: "15", d: 45, c: "2-1-2", rpe: "7", j: "Lado a lado",
         ele: "2 halteres de 3–4 kg, com o peito apoiado num encosto inclinado ou sentado com o tronco sobre as coxas (poupa a lombar).",
         ela: "2 halteres de 1–2 kg ou elástico leve.",
         f: "Pull-apart com elástico em pé", p: "Pausa de 2 s no topo",
         t: ["Coluna neutra", "Braços levemente dobrados e fixos", "Abra os braços para os lados, como se afastasse as mãos"],
-        e: ["Usar carga pesada e balançar", "Encolher os ombros"],
-        q: "crucifixo invertido com halteres execução" },
+        e: ["Usar carga pesada e balançar", "Encolher os ombros"] },
       { n: "Rotação externa de ombro", eq: "Elástico preso na altura do cotovelo, ou halter leve deitado de lado", s: "3", r: "15 por lado", d: 30, c: "2-1-2", rpe: "6–7", j: "Lado a lado",
         ele: "Prioridade para o ombro direito: 3 séries, halter de 1–2 kg deitado de lado ou elástico leve.",
         ela: "2 séries com elástico leve.",
         f: "Sem carga, deitado de lado", p: "Elástico mais forte + pausa de 2 s",
         t: ["Cotovelo colado ao corpo (toalha enrolada entre braço e tronco)", "Gire o antebraço para fora, devagar", "Ombro longe da orelha"],
-        e: ["Afastar o cotovelo do corpo", "Usar carga pesada"],
-        q: "rotação externa de ombro com elástico execução fisioterapia" },
+        e: ["Afastar o cotovelo do corpo", "Usar carga pesada"] },
       { n: "Prancha lateral", eq: "Tapete", s: "3", r: "20–40 s por lado", d: 30, c: "Isometria", rpe: "7", j: "Juntos",
         ele: "Até 45 s. Ótima para a lombar porque trabalha o abdômen sem dobrar a coluna.",
         ela: "20–40 s. Também fortalece o glúteo médio, que ajuda no quadril.",
         f: "Prancha lateral com os joelhos apoiados", p: "Elevar a perna de cima",
         t: ["Cotovelo embaixo do ombro", "Corpo alinhado e quadril alto", "Pescoço neutro"],
-        e: ["Quadril caindo", "Tronco girando para a frente"],
-        q: "prancha lateral execução correta" }
+        e: ["Quadril caindo", "Tronco girando para a frente"] }
     ],
     cardio: { t: "Bike: intervalado moderado", min: "12–16 min", z: "Zona 4 nos tiros",
       txt: "3 min leve, depois tiros de 30 s forte (Zona 4, só dá para falar poucas palavras) com 60 s leve entre eles, e 3 min leve no fim. Semana 1: 4 tiros · Semana 2: 6 · Semana 3: 8 · Semana 4: troque por 12 min em Zona 2. Ele faz os tiros só na bike. Ela pode usar a bike ou subir a velocidade da caminhada na esteira. Façam um depois do outro, ou um na bike e outro na esteira." },
@@ -633,44 +615,37 @@ var DIAS = [
         ela: "Caminhada rápida a 5,5–6,5 km/h ou bike.",
         f: "25 min", p: "Ele: 45 min de bike. Ela: alternar 3 min de caminhada rápida e 1 min de trote leve",
         t: ["Você precisa conseguir conversar em frases completas", "Na bike, ajuste o banco: joelho quase estendido embaixo", "Na esteira portátil, passadas leves, sem pisadas pesadas"],
-        e: ["Transformar o dia leve em treino intenso", "Banco da bike baixo demais (força o joelho)"],
-        q: "como regular altura do banco da bicicleta ergométrica joelho" },
+        e: ["Transformar o dia leve em treino intenso", "Banco da bike baixo demais (força o joelho)"] },
       { n: "Abertura torácica (open book)", eq: "Tapete", s: "2", r: "8 por lado", d: 0, c: "Lento", rpe: "2–3", j: "Juntos",
         ele: "Segure 2 s no fim de cada giro. Movimente o ombro direito só até onde for confortável.", ela: "Segure 2 s no fim de cada giro.",
         f: "Amplitude menor, com almofada sob a cabeça", p: "Segure 5 s e respire no fim do giro",
         t: ["Deitado de lado, joelhos dobrados a 90°", "Abra o braço de cima acompanhando com o olhar", "Joelhos colados no chão"],
-        e: ["Joelhos se separando", "Forçar o ombro além do conforto"],
-        q: "mobilidade torácica open book execução" },
+        e: ["Joelhos se separando", "Forçar o ombro além do conforto"] },
       { n: "Mobilidade de quadril 90/90", eq: "Tapete", s: "2", r: "6 por lado", d: 0, c: "Lento", rpe: "3", j: "Juntos",
         ele: "Amplitude pequena, mãos no chão. Se puxar a virilha esquerda ou o joelho reclamar, troque por rotação de quadril deitado: joelhos dobrados, balançando de um lado para o outro.", ela: "Ótimo para a dor no quadril. Segure 10 s em cada lado.",
         f: "Com as mãos apoiadas atrás do corpo", p: "Sem as mãos, tronco alto",
         t: ["Sente com as duas pernas dobradas", "Gire os joelhos de um lado para o outro", "Tronco alto, sem pressa"],
-        e: ["Forçar o joelho com dor", "Prender a respiração"],
-        q: "mobilidade de quadril 90 90 execução" },
+        e: ["Forçar o joelho com dor", "Prender a respiração"] },
       { n: "Gato-camelo", eq: "Tapete", s: "2", r: "10", d: 0, c: "Lento", rpe: "2", j: "Juntos",
         ele: "Movimento pequeno e sem dor. Serve para soltar a coluna, não para alongar.", ela: "Movimento vértebra por vértebra.",
         f: "Amplitude menor", p: "Pausa de 3 s em cada extremo",
         t: ["Quatro apoios, mãos sob os ombros", "Arredonde e depois estenda a coluna devagar", "Solte o ar ao arredondar"],
-        e: ["Movimento só do pescoço", "Forçar os extremos"],
-        q: "gato camelo mobilidade coluna" },
+        e: ["Movimento só do pescoço", "Forçar os extremos"] },
       { n: "Alongamento do flexor do quadril", eq: "Tapete + almofada", s: "2", r: "45 s por lado", d: 0, c: "Estático", rpe: "3", j: "Juntos",
         ele: "Almofada grossa sob o joelho de trás.", ela: "Importante para quem passa o dia em pé e inclinada sobre clientes.",
         f: "Amplitude menor", p: "Braço do mesmo lado acima da cabeça",
         t: ["Joelho de trás no chão, sobre uma almofada", "Encaixe o quadril e contraia o glúteo de trás", "Leve o corpo um pouco à frente, sem arquear"],
-        e: ["Arquear a lombar", "Forçar até doer"],
-        q: "alongamento flexor do quadril ajoelhado" },
+        e: ["Arquear a lombar", "Forçar até doer"] },
       { n: "Alongamento de posterior com elástico", eq: "Elástico do pilates board ou toalha", s: "2", r: "30–45 s por perna", d: 0, c: "Estático", rpe: "3", j: "Juntos",
         ele: "Não faça: troque por ponte isométrica, 3 × 30 s.", eleC: "Alongar o posterior até o limite comprime o tendão irritado da perna esquerda. Na tendinopatia, fortalecer funciona melhor que alongar.", ela: "Perna de baixo estendida no chão.",
         f: "Perna de baixo dobrada", p: "Leve a perna para o lado depois do alongamento frontal",
         t: ["Deitado, elástico na sola do pé", "Joelho estendido sem travar", "Sinta alongar, sem dor"],
-        e: ["Puxar até doer", "Tirar o quadril do chão"],
-        q: "alongamento posterior de coxa deitado com elástico", eleN: "Ponte isométrica (no lugar do alongamento)", eleQ: "ponte isométrica posterior de coxa tendinopatia isquiotibiais" },
+        e: ["Puxar até doer", "Tirar o quadril do chão"], eleN: "Ponte isométrica (no lugar do alongamento)" },
       { n: "Respiração 90/90", eq: "Tapete + sofá", s: "1", r: "3 min", d: 0, c: "4 s inspira, 6 s expira", rpe: "1", j: "Juntos",
         ele: "Pés apoiados no sofá, joelhos e quadril a 90°. Posição de alívio para a lombar.", ela: "Pés apoiados no sofá, joelhos e quadril a 90°.",
         f: "Sentado com apoio nas costas", p: "Expiração de 8 s",
         t: ["Mão no abdômen: ele sobe ao inspirar", "Costelas descem ao soltar o ar", "Ombros relaxados"],
-        e: ["Respirar só com o peito", "Acelerar o ritmo"],
-        q: "respiração diafragmática 90 90 deitado" }
+        e: ["Respirar só com o peito", "Acelerar o ritmo"] }
     ],
     cardio: null,
     vc: null,
@@ -696,77 +671,67 @@ var DIAS = [
         ela: "Barra de 16–20 kg. Ensina a dobrar o quadril sem curvar a coluna, o que ajuda no dia a dia do trabalho.",
         f: "Dobradiça com cabo de vassoura nas costas, sem carga", p: "Terra romeno unilateral com halteres",
         t: ["Joelhos levemente dobrados e fixos", "Leve o quadril para trás, com a carga rente às coxas", "Pare quando sentir a posterior alongar ou a coluna querer curvar"],
-        e: ["Arredondar as costas", "Dobrar demais os joelhos (vira agachamento)", "Descer além da sua mobilidade"],
-        q: "stiff terra romeno com halteres execução correta" },
+        e: ["Arredondar as costas", "Dobrar demais os joelhos (vira agachamento)", "Descer além da sua mobilidade"] },
       { n: "Ponte isométrica para posterior de coxa", eq: "Tapete", s: "4", r: "30–45 s", d: 45, c: "Isometria", rpe: "6–7", j: "Lado a lado",
         ele: "4 séries. Base da recuperação do tendão posterior esquerdo: carrega o tendão sem comprimi-lo. Pode repetir nos dias leves.",
         eleC: "Se der câimbra ou dor acima de 3/10 no osso de sentar, aproxime os pés do quadril.",
         ela: "2 séries de 30 s; depois, com uma perna só.",
         f: "Ponte comum segurando 15 s", p: "Unilateral, depois com os pés mais longe do quadril",
         t: ["Pés um pouco mais longe do quadril que na ponte de glúteo", "Suba o quadril e empurre os calcanhares para baixo e em direção ao glúteo", "Segure respirando normalmente"],
-        e: ["Arquear a lombar", "Prender o ar"],
-        q: "ponte isométrica posterior de coxa tendinopatia isquiotibiais" },
+        e: ["Arquear a lombar", "Prender o ar"] },
       { n: "Agachamento sumô na caixa", eq: "Halter (modo kettlebell) + sofá ou cadeira", s: "3", r: "12–15", d: 75, c: "3-1-1", rpe: "7–8", j: "Série alternada",
         ele: "Troque por agachamento goblet na caixa com base estreita (pés na largura do quadril), halter de 6–8 kg.",
         eleC: "A base larga do sumô estica e carrega os adutores, onde está a tendinopatia que causa a dor na virilha.",
         ela: "Halter de 10 kg, sem a caixa, com pausa de 2 s embaixo.",
         f: "Sumô sem carga, amplitude menor", p: "Descida de 4 s + 1½ repetição",
         t: ["Pés além da largura dos ombros, pontas para fora", "Empurre os joelhos para fora", "Tronco alto, halter pendurado entre as pernas"],
-        e: ["Joelhos fechando", "Inclinar demais o tronco à frente"],
-        q: "agachamento sumô com halter execução correta", eleN: "Agachamento goblet na caixa, base estreita", eleQ: "agachamento goblet na caixa com halter execução" },
+        e: ["Joelhos fechando", "Inclinar demais o tronco à frente"], eleN: "Agachamento goblet na caixa, base estreita" },
       { n: "Afundo reverso alternado", eq: "Halteres", s: "3", r: "10 por perna", d: 75, c: "2-1-1", rpe: "7–8", j: "Série alternada",
         ele: "Sem carga ou 2 halteres de 4–6 kg, amplitude curta. O afundo para trás costuma incomodar menos o joelho que o para a frente.",
         eleC: "Semanas 1–2: troque por subida em degrau baixo. Depois, se a virilha ou o joelho doerem, volte ao degrau.",
         ela: "2 halteres de 6–8 kg. Passo um pouco mais longo para trabalhar mais glúteo.",
         f: "Afundo reverso sem carga, com a mão na parede", p: "Pé da frente sobre uma anilha ou degrau (déficit)",
         t: ["Passo para trás longo o bastante", "Joelho de trás desce em direção ao chão", "Volte empurrando o calcanhar da frente"],
-        e: ["Tronco desabando para a frente", "Joelho da frente fechando para dentro"],
-        q: "afundo reverso com halteres execução" },
+        e: ["Tronco desabando para a frente", "Joelho da frente fechando para dentro"] },
       { n: "Flexora deslizante no pilates board", eq: "Pilates board (plataforma deslizante) ou toalha em piso liso", s: "3", r: "8–12", d: 60, c: "2-1-3", rpe: "8", j: "Série alternada",
         ele: "Semanas 1–2: troque por mais 3 séries de ponte isométrica. Semana 3: bilateral, amplitude curta, sem estender totalmente os joelhos.",
         eleC: "Estender os joelhos com carga alonga o tendão posterior irritado. Aumente a amplitude só sem dor.",
         ela: "Bilateral, mantendo o quadril elevado o tempo todo. Depois, uma perna só.",
         f: "Só a ponte de glúteo, sem deslizar", p: "Uma perna, ou volta lenta de 5 s",
         t: ["Calcanhares sobre a parte que desliza", "Suba o quadril e mantenha-o alto", "Puxe os calcanhares em direção ao glúteo e estenda devagar"],
-        e: ["Deixar o quadril cair", "Insistir com câimbra: reduza a amplitude e alongue"],
-        q: "flexora com toalha deslizante no chão" },
+        e: ["Deixar o quadril cair", "Insistir com câimbra: reduza a amplitude e alongue"] },
       { n: "Elevação pélvica unilateral", eq: "Sofá + tapete (halter opcional)", s: "3", r: "10–12 por perna", d: 45, c: "2-2-2", rpe: "8", j: "Lado a lado",
         ele: "Semanas 1–2: com as duas pernas. Depois, unilateral sem carga; na perna esquerda, só se o posterior não doer.",
         ela: "3–4 séries, halter de 6–10 kg no quadril.",
         f: "Ponte de glúteo com as duas pernas, no chão", p: "Com halter + pausa de 3 s no topo",
         t: ["Perna livre dobrada e elevada", "Quadril nivelado, sem girar", "Contraia o glúteo no topo"],
-        e: ["Subir arqueando a lombar", "Quadril girando para o lado da perna livre"],
-        q: "elevação pélvica unilateral execução" },
+        e: ["Subir arqueando a lombar", "Quadril girando para o lado da perna livre"] },
       { n: "Copenhagen com joelho apoiado", eq: "Sofá ou cadeira firme + tapete", s: "3", r: "10–20 s por lado", d: 45, c: "Isometria", rpe: "6–7", j: "Lado a lado",
         ele: "A partir da semana 2, se a adução com almofada não doer acima de 2/10. Comece com 10 s por lado, sempre com o joelho apoiado. Antes disso, faça mais 3 séries de adução com almofada.",
         eleC: "Fortalece os adutores de forma progressiva. Se a virilha esquerda doer acima de 3/10, volte para a adução com almofada.",
         ela: "3 × 15–20 s por lado. Ótimo para o quadril.",
         f: "Adução isométrica com almofada", p: "Pé apoiado no sofá em vez do joelho (alavanca longa)",
         t: ["Deitado de lado, joelho de cima apoiado no sofá", "Levante o quadril até alinhar o corpo; a perna de baixo acompanha", "Cotovelo embaixo do ombro, respirando"],
-        e: ["Quadril caindo", "Passar para a alavanca longa cedo demais"],
-        q: "copenhagen adutor progressão joelho apoiado" },
+        e: ["Quadril caindo", "Passar para a alavanca longa cedo demais"] },
       { n: "Ostra com elástico", eq: "Mini band acima dos joelhos + tapete", s: "3", r: "15 por lado", d: 30, c: "2-1-2", rpe: "7–8", j: "Lado a lado",
         ele: "2 séries.",
         ela: "3–4 séries. Fortalece o glúteo médio, que costuma aliviar dores musculares no quadril.",
         f: "Sem elástico", p: "Elástico forte + quadril elevado (ostra em prancha lateral)",
         t: ["Deitado de lado, quadril e joelhos dobrados a ~45°", "Pés juntos; abra o joelho de cima sem girar o quadril para trás", "Pausa de 1 s no topo"],
-        e: ["Rolar o quadril para trás", "Fazer rápido"],
-        q: "ostra clamshell com elástico glúteo médio execução" },
+        e: ["Rolar o quadril para trás", "Fazer rápido"] },
       { n: "Pallof press com elástico", eq: "Elástico preso em um móvel pesado ou na porta, na altura do peito", s: "3", r: "10 por lado", d: 30, c: "2-2-2", rpe: "7", j: "Série alternada",
         ele: "Ótimo para a lombar: treina o abdômen a resistir à rotação sem mexer a coluna.",
         ela: "Ajoelhada nas semanas 1–2, depois em pé.",
         f: "Ajoelhado, elástico leve", p: "Em pé, mais longe do ponto de apoio",
         t: ["Elástico na lateral do corpo, mãos no peito", "Empurre as mãos à frente sem deixar o tronco girar", "Segure 2 s e volte devagar"],
-        e: ["Girar o tronco", "Arquear a lombar"],
-        q: "pallof press com elástico execução" },
+        e: ["Girar o tronco", "Arquear a lombar"] },
       { n: "Recolhimento de joelhos", eq: "Pilates board (plataforma deslizante) ou toalha", s: "3", r: "10–12", d: 45, c: "2-1-2", rpe: "7–8", j: "Juntos",
         ele: "Recolhimento curto e controlado.",
         eleC: "Se a lombar afundar ou doer, troque por escalador lento.",
         ela: "Recolhimento completo, quadril estável.",
         f: "Escalador lento no chão", p: "Pike deslizante (quadril alto)",
         t: ["Mãos sob os ombros, prancha firme", "Traga os joelhos ao peito sem subir demais o quadril", "Volte devagar, sem deixar a lombar afundar"],
-        e: ["Lombar afundando na volta", "Ombros passando à frente das mãos"],
-        q: "abdominal recolhimento de joelhos com toalha deslizante" }
+        e: ["Lombar afundando na volta", "Ombros passando à frente das mãos"] }
     ],
     cardio: { t: "Bike ou esteira em Zona 2", min: "12–15 min", z: "Zona 2",
       txt: "Ele na bike. Ela em caminhada rápida na esteira, sem corrida: as pernas já trabalharam pesado." },
@@ -797,61 +762,53 @@ var DIAS = [
         ela: "Halter de 6–8 kg.",
         f: "Remada com banda leve no board", p: "Pausa de 2 s em cima + descida de 4 s",
         t: ["Mão e joelho apoiados no sofá, costas retas", "Puxe o cotovelo em direção ao bolso", "Ombro longe da orelha"],
-        e: ["Girar o tronco para subir o peso", "Puxar com o bíceps"],
-        q: "remada unilateral com halter apoiado execução" },
+        e: ["Girar o tronco para subir o peso", "Puxar com o bíceps"] },
       { n: "Flexão fechada nos apoios", eq: "Pilates board (apoios)", s: "3", r: "6–12", d: 75, c: "3-0-1", rpe: "8", j: "Série alternada",
         ele: "Completa; pés elevados se passar de 12.",
         eleC: "Ombro direito: se doer, faça inclinada (mãos no sofá).",
         ela: "Inclinada ou com joelhos.",
         f: "Na parede, com as mãos próximas", p: "Pés elevados + pausa embaixo",
         t: ["Mãos na largura dos ombros ou um pouco menos", "Cotovelos rentes ao corpo", "Prancha firme do início ao fim"],
-        e: ["Abrir os cotovelos", "Quadril caindo"],
-        q: "flexão de braço pegada fechada execução" },
+        e: ["Abrir os cotovelos", "Quadril caindo"] },
       { n: "Pullover com halter no chão", eq: "Halter + tapete", s: "3", r: "12", d: 60, c: "3-1-2", rpe: "7", j: "Lado a lado",
         ele: "Troque por remada no pilates board com pegada neutra, 3 × 12–15.",
         eleC: "O pullover leva o ombro acima da cabeça com carga, posição que costuma irritar quem já teve bursite.",
         ela: "Halter de 5–7 kg.",
         f: "Halter leve e amplitude curta", p: "Descida de 4 s",
         t: ["Deitada, joelhos dobrados, lombar apoiada", "Braços quase estendidos; leve o halter atrás da cabeça só até onde o ombro permite", "Traga de volta usando as costas"],
-        e: ["Arquear a lombar", "Passar da amplitude confortável do ombro"],
-        q: "pullover com halter deitado no chão execução", eleN: "Remada no pilates board, pegada neutra", eleQ: "remada sentada com elástico execução" },
+        e: ["Arquear a lombar", "Passar da amplitude confortável do ombro"], eleN: "Remada no pilates board, pegada neutra" },
       { n: "Elevação lateral no plano da escápula", eq: "Halteres leves ou elástico", s: "3", r: "12–15", d: 45, c: "2-1-3", rpe: "8", j: "Lado a lado",
         ele: "2 halteres de 3–5 kg, braços ~30° à frente do corpo, subindo só até 70–80°, polegar levemente para cima.",
         eleC: "Pare abaixo da linha do ombro se o ombro direito doer. Nunca faça remada alta.",
         ela: "2 halteres de 2–4 kg.",
         f: "Unilateral, segurando em um apoio", p: "Pausa de 1 s no topo + descida de 4 s",
         t: ["Cotovelos levemente dobrados", "Suba até perto da linha do ombro, não acima", "Pense em levar as mãos para longe, não para cima"],
-        e: ["Balançar o tronco", "Encolher os ombros"],
-        q: "elevação lateral no plano da escápula com halteres execução" },
+        e: ["Balançar o tronco", "Encolher os ombros"] },
       { n: "Rosca direta", eq: "Halteres ou barra", s: "3", r: "10–12", d: 60, c: "2-1-3", rpe: "8", j: "Bi-set em dupla: um faz rosca enquanto o outro faz tríceps; depois troquem",
         ele: "2 halteres de 8–10 kg. Com barra, use pegada confortável para o ombro.",
         ela: "2 halteres de 4–6 kg.",
         f: "Rosca com elástico no board", p: "Rosca 21 ou descida de 4 s",
         t: ["Cotovelos colados ao corpo", "Suba sem balançar o tronco", "Desça até quase estender o braço"],
-        e: ["Jogar o corpo para trás (sobrecarrega a lombar)", "Cotovelo indo para a frente"],
-        q: "rosca direta com halteres execução correta" },
+        e: ["Jogar o corpo para trás (sobrecarrega a lombar)", "Cotovelo indo para a frente"] },
       { n: "Tríceps francês", eq: "Halter", s: "3", r: "10–12", d: 60, c: "3-1-1", rpe: "8", j: "Bi-set em dupla com a rosca",
         ele: "Troque por tríceps testa deitado no chão com 2 halteres de 5–7 kg, pegada neutra.",
         eleC: "Evita levar o ombro acima da cabeça com carga.",
         ela: "1 halter de 4–6 kg, sentada com as costas apoiadas.",
         f: "Extensão de tríceps com elástico do board", p: "Descida de 4 s",
         t: ["Cotovelos apontando para cima, perto da cabeça", "Desça o halter de forma controlada", "Abdômen firme, sem arquear a lombar"],
-        e: ["Abrir os cotovelos", "Arquear a lombar"],
-        q: "tríceps francês com halter execução correta", eleN: "Tríceps testa no chão com halteres", eleQ: "tríceps testa com halteres deitado no chão" },
+        e: ["Abrir os cotovelos", "Arquear a lombar"], eleN: "Tríceps testa no chão com halteres" },
       { n: "Pull-apart com elástico", eq: "Elástico do kit", s: "3", r: "15–20", d: 30, c: "2-1-2", rpe: "7", j: "Lado a lado",
         ele: "Elástico leve, braços na altura do peito. Bom para a postura e para o ombro.",
         ela: "Elástico leve.",
         f: "Elástico mais fraco, amplitude menor", p: "Pausa de 2 s com os braços abertos",
         t: ["Braços estendidos à frente, na altura do peito", "Abra o elástico aproximando as escápulas", "Volte devagar"],
-        e: ["Encolher os ombros", "Arquear a lombar"],
-        q: "pull apart com elástico execução" },
+        e: ["Encolher os ombros", "Arquear a lombar"] },
       { n: "Prancha com toque no ombro", eq: "Apoios do pilates board ou tapete", s: "3", r: "10 por lado", d: 30, c: "Lento", rpe: "7", j: "Juntos, de frente um para o outro",
         ele: "Pés afastados (mais estável).",
         ela: "Pés afastados; aproxime os pés quando ficar fácil.",
         f: "Com os joelhos no chão", p: "Pés juntos + toque lento de 2 s",
         t: ["Pés afastados dão mais estabilidade", "Quadril parado, sem balançar", "Toque o ombro oposto devagar"],
-        e: ["Quadril balançando de um lado para o outro", "Prender a respiração"],
-        q: "prancha com toque no ombro execução" }
+        e: ["Quadril balançando de um lado para o outro", "Prender a respiração"] }
     ],
     cardio: { t: "Bike em Zona 2", min: "15 min", z: "Zona 2",
       txt: "Pedalada contínua em ritmo de conversa. Quem terminar o bi-set primeiro começa a pedalar; o outro usa a esteira ou espera a vez." },
@@ -884,44 +841,38 @@ var DIAS = [
         ela: "2 halteres de 3–4 kg.",
         f: "Agachamento com halteres nos ombros, sem empurrar", p: "Halteres mais pesados",
         t: ["Agache com os halteres apoiados nos ombros", "Use o impulso da subida para empurrar acima da cabeça", "Abdômen firme, sem arquear no topo"],
-        e: ["Arquear a lombar no topo", "Joelhos para dentro"],
-        q: "agachamento com desenvolvimento thruster halteres execução", eleN: "Agachamento goblet na caixa", eleQ: "agachamento goblet na caixa com halter execução" },
+        e: ["Arquear a lombar no topo", "Joelhos para dentro"], eleN: "Agachamento goblet na caixa" },
       { n: "Remada no pilates board", eq: "Pilates board (cabos/bandas)", s: "3–4 rodadas", r: "40 s", d: 20, c: "2-1-2", rpe: "6–7", j: "Circuito em dupla",
         ele: "Banda forte.",
         ela: "Banda média.",
         f: "Banda mais leve", p: "Pausa de 2 s com os cotovelos atrás",
         t: ["Tronco alto", "Puxe até as costelas", "Volte devagar"],
-        e: ["Jogar o tronco para trás", "Encolher os ombros"],
-        q: "remada com elástico execução" },
+        e: ["Jogar o tronco para trás", "Encolher os ombros"] },
       { n: "Swing com halter", eq: "Halter montado como kettlebell", s: "3–4 rodadas", r: "40 s", d: 20, c: "Explosiva no quadril", rpe: "7", j: "Circuito em dupla",
         ele: "Troque por elevação pélvica com halter de 10 kg no quadril.",
         eleC: "Movimentos balísticos de quadril não são indicados para quem já teve travamentos lombares.",
         ela: "Halter de 8–10 kg. Só depois de dominar o terra romeno; antes disso, faça terra romeno leve nesta estação.",
         f: "Terra romeno com halter, sem balanço", p: "Swing com uma mão",
         t: ["É um movimento de quadril (dobradiça), não um agachamento", "Os braços só guiam; o glúteo projeta o halter até a altura do peito", "Coluna neutra e glúteo contraído no topo"],
-        e: ["Levantar com os braços e ombros", "Arredondar as costas", "Usar o halter sem conferir as travas das anilhas"],
-        q: "kettlebell swing execução correta iniciante", eleN: "Elevação pélvica com halter", eleQ: "elevação pélvica com halter no chão execução" },
+        e: ["Levantar com os braços e ombros", "Arredondar as costas", "Usar o halter sem conferir as travas das anilhas"], eleN: "Elevação pélvica com halter" },
       { n: "Flexão nos apoios", eq: "Pilates board (apoios)", s: "3–4 rodadas", r: "40 s", d: 20, c: "Ritmo próprio", rpe: "7", j: "Circuito em dupla",
         ele: "Completa, parando 2 repetições antes de perder a forma.",
         ela: "Inclinada ou com joelhos.",
         f: "Flexão na parede", p: "Pés elevados",
         t: ["Corpo em linha", "Cotovelos a ~45°", "Pare 2 repetições antes de perder a forma"],
-        e: ["Quadril caindo", "Amplitude curta"],
-        q: "flexão de braço execução correta iniciante" },
+        e: ["Quadril caindo", "Amplitude curta"] },
       { n: "Afundo reverso alternado", eq: "Peso corporal ou halteres leves", s: "3–4 rodadas", r: "40 s", d: 20, c: "2-0-1", rpe: "6–7", j: "Circuito em dupla",
         ele: "Semanas 1–2: ponte de glúteo nesta estação. Depois, afundo reverso sem carga e amplitude curta, se a virilha e o joelho permitirem.",
         ela: "2 halteres de 3–4 kg.",
         f: "Afundo reverso com apoio na parede", p: "Halteres mais pesados",
         t: ["Passo firme para trás", "Joelho de trás desce em direção ao chão", "Tronco alto"],
-        e: ["Joelho da frente fechando para dentro", "Passo curto demais"],
-        q: "afundo reverso alternado execução correta" },
+        e: ["Joelho da frente fechando para dentro", "Passo curto demais"] },
       { n: "Escalador lento", eq: "Apoios do pilates board ou tapete", s: "3–4 rodadas", r: "40 s", d: 20, c: "Controlada", rpe: "7", j: "Circuito em dupla",
         ele: "Ritmo lento, quadril firme. Se puxar a virilha, troque por prancha alta parada.",
         ela: "Ritmo moderado.",
         f: "Com as mãos no sofá (inclinado)", p: "Joelho em direção ao cotovelo oposto",
         t: ["Mãos sob os ombros", "Quadril na linha do corpo", "Respiração ritmada"],
-        e: ["Quadril alto demais", "Lombar afundando"],
-        q: "escalador mountain climber execução correta" }
+        e: ["Quadril alto demais", "Lombar afundando"] }
     ],
     cardio: { t: "Cardio lado a lado", min: "15 min", z: "Zona 2–3",
       txt: "Ele na bike; ela na esteira (caminhada rápida, ou trote leve se estiver confortável). 5 min em Zona 2, 7 min em Zona 3, 3 min leves." },
@@ -943,32 +894,27 @@ var DIAS = [
         ele: "Terreno plano, tênis com bom amortecimento. Se o joelho incomodar, troque por bike.", ela: "Zona 1–2.",
         f: "20 min", p: "45 min em Zona 2",
         t: ["Conversa fácil o tempo todo", "Passada natural", "Ao ar livre é ainda melhor para a cabeça"],
-        e: ["Acelerar para compensar a semana", "Ignorar dor nos pés ou joelhos"],
-        q: "caminhada leve recuperação ativa benefícios" },
+        e: ["Acelerar para compensar a semana", "Ignorar dor nos pés ou joelhos"] },
       { n: "Mobilidade de tornozelo na parede", eq: "Parede", s: "2", r: "10 por lado", d: 0, c: "Lento", rpe: "2", j: "Juntos",
         ele: "Tornozelo com boa mobilidade tira carga do joelho no agachamento.", ela: "Pé a um palmo da parede.",
         f: "Pé mais perto da parede", p: "Pé mais longe, calcanhar sempre no chão",
         t: ["Leve o joelho em direção à parede", "Calcanhar não sai do chão", "Joelho alinhado com o segundo dedo"],
-        e: ["Calcanhar levantando", "Joelho caindo para dentro"],
-        q: "mobilidade de tornozelo joelho na parede" },
+        e: ["Calcanhar levantando", "Joelho caindo para dentro"] },
       { n: "Alongamento do flexor do quadril", eq: "Tapete + almofada", s: "2", r: "45 s por lado", d: 0, c: "Estático", rpe: "3", j: "Juntos",
         ele: "Almofada grossa sob o joelho de trás.", ela: "Contraia o glúteo da perna de trás.",
         f: "Amplitude menor", p: "Braço do mesmo lado acima da cabeça",
         t: ["Joelho de trás no chão, sobre uma almofada", "Encaixe o quadril e contraia o glúteo", "Leve o corpo um pouco à frente"],
-        e: ["Arquear a lombar", "Forçar até doer"],
-        q: "alongamento flexor do quadril ajoelhado" },
+        e: ["Arquear a lombar", "Forçar até doer"] },
       { n: "Rotação torácica deitado", eq: "Tapete", s: "2", r: "8 por lado", d: 0, c: "Lento", rpe: "2", j: "Juntos",
         ele: "Giro curto e sem dor; a lombar não deve torcer.", ela: "Segure 2 s no fim do giro.",
         f: "Amplitude menor", p: "Segure 5 s respirando",
         t: ["Joelhos juntos e dobrados", "Gire o tronco com o braço", "Respire fundo no fim"],
-        e: ["Joelhos se separando", "Forçar o ombro"],
-        q: "rotação torácica deitado mobilidade" },
+        e: ["Joelhos se separando", "Forçar o ombro"] },
       { n: "Postura da criança", eq: "Tapete", s: "2", r: "60 s", d: 0, c: "Respiração lenta", rpe: "1", j: "Juntos",
         ele: "Almofada sob o quadril se os joelhos reclamarem.", ela: "Joelhos afastados se o quadril pedir.",
         f: "Almofada sob o quadril", p: "Mãos para um lado e depois para o outro",
         t: ["Quadril em direção aos calcanhares", "Braços longos à frente", "Respire nas costas"],
-        e: ["Forçar os joelhos", "Prender a respiração"],
-        q: "postura da criança alongamento" }
+        e: ["Forçar os joelhos", "Prender a respiração"] }
     ],
     cardio: null,
     vc: null,
@@ -976,340 +922,61 @@ var DIAS = [
   }
 ];
 
-/* ===================== VÍDEOS (verificados no YouTube) ===================== */
-var VIDEOS = {
-"abdominal recolhimento de joelhos com toalha deslizante": [
-"4w_4OZesHKc",
-"How To: Sliding Knee Tucks",
-"Live Lean TV Daily Exercises"
-],
-"afundo reverso alternado execução correta": [
-"p6S75W3TkDA",
-"AFUNDO REVERSO",
-"Equipe Fun Sports"
-],
-"afundo reverso com halteres execução": [
-"p6S75W3TkDA",
-"AFUNDO REVERSO",
-"Equipe Fun Sports"
-],
-"agachamento búlgaro com halteres em casa execução": [
-"IGf9fR4Y7Iw",
-"Como fazer agachamento búlgaro",
-"Leandro Twin"
-],
-"agachamento com desenvolvimento thruster halteres execução": [
-"Msuc04NpyFU",
-"Dumbbell Thrusters (Squat to Press)",
-"Renato Nanay Jr"
-],
-"agachamento goblet na caixa com halter execução": [
-"9MPeeeXIKLE",
-"Como fazer: Agachamento Goblet Box",
-"Core Blend Training"
-],
-"agachamento isométrico na parede wall sit execução": [
-"sHxPFpaB6W4",
-"Agachamento isométrico na parede",
-"Make You Fit O Seu Personal Trainer Online"
-],
-"agachamento sumô com halter execução correta": [
-"SozaXNWVZxA",
-"Como fazer agachamento SUMÔ ativando mais o GLÚTEO",
-"Tay Training"
-],
-"alongamento flexor do quadril ajoelhado": [
-"Vv2Y37U7eqI",
-"Alongamento - Iliopsoas Ajoelhado / Studio Fitness O2",
-"Studio Fitness O2"
-],
-"alongamento posterior de coxa deitado com elástico": [
-"r4Z87K5eIUQ",
-"Alongamento Posterior de coxa c/ elástico",
-"Coach Minutti"
-],
-"caminhada lateral com mini band glúteo médio execução": [
-"2z5sw4TbeMA",
-"Caminhada lateral com elástico",
-"Alessandra Dianin"
-],
-"caminhada leve recuperação ativa benefícios": [
-"I4Rvzr-TJuM",
-"CAMINHADA E SEUS BENEFÍCIOS",
-"Marcio Atalla"
-],
-"coice de glúteo com elástico quatro apoios execução": [
-"W_BJEOBIBbw",
-"Coice em Quatro Apoios com Elástico",
-"Mariana Jorge | Treino & Nutrição"
-],
-"como regular altura do banco da bicicleta ergométrica joelho": [
-"JF7P6b94bDs",
-"Como Regular a Bike Ergométrica: Evite Dores no Joelho e Coluna",
-"Thalita Toniatti"
-],
-"copenhagen adutor progressão joelho apoiado": [
-"DVIPuxT0ZaE",
-"Você NÃO precisa da máquina ADUTORA - Como fazer o COPENHAGEN",
-"Henrique Noal"
-],
-"crucifixo invertido com halteres execução": [
-"r1efeCcUW-8",
-"CRUCIFIXO INVERSO - 3 DICAS PARA FAZER CERTO",
-"Fit Nerdz"
-],
-"dead bug exercício abdominal execução": [
-"uQfzuKBMJeE",
-"💡 Sabe como é que o exercício Dead Bug pode fortalecer o seu core e melhorar a estabilidade?",
-"Clínica das Conchas"
-],
-"desenvolvimento de ombro com halteres pegada neutra sentado": [
-"c2ZwgNWd21k",
-"DESENVOLVIMENTO COM A PEGADA NEUTRA COM HALTERES SENTADO (exercício para ombro)",
-"Dr Rafael Gaioso de Almeida"
-],
-"elevação lateral no plano da escápula com halteres execução": [
-"lTvpFyzjHJ0",
-"Elevação lateral (plano da escapula)",
-"Gabriel Rodrigues Treinador"
-],
-"elevação pélvica com halter no chão execução": [
-"LUlcIkIsdrQ",
-"ELEVAÇÃO PÉLVICA NO SOLO COM PESO - O JEITO CERTO DE FAZER",
-"Miqueias Alves Personal"
-],
-"elevação pélvica hip thrust com barra em casa execução": [
-"ptK0azwOXwM",
-"Como fazer elevação pélvica",
-"Leandro Twin"
-],
-"elevação pélvica unilateral execução": [
-"4AeXJJRhkMw",
-"COMO REALIZAR ELEVAÇÃO PÉLVICA UNILATERAL - Fisioprev",
-"Guilherme Stellbrink I FisioPrev "
-],
-"escalador mountain climber execução correta": [
-"9wdmQlRzaO8",
-"ESCALADOR - EXECUÇÃO CORRETA (MOUNTAIN CLIMBER)",
-"Felipe Augusto"
-],
-"flexora com toalha deslizante no chão": [
-"kFLQnSYALCc",
-"Exercício em casa: Flexora com Toalha para posteriores | Home Exercise: Towel Flexor for Hamstrings",
-"Titanium TV - Titanium Gym | Body & Mind"
-],
-"flexão de braço execução correta iniciante": [
-"9ozLIq3Nmkw",
-"O melhor jeito de fazer FLEXÃO DE BRAÇO - Da iniciante a avançada",
-"Tay Training"
-],
-"flexão de braço pegada fechada execução": [
-"HM9DUyI4d-g",
-"Como fazer flexão de braço fechada",
-"Leandro Twin"
-],
-"gato camelo mobilidade coluna": [
-"SNMh1hf30Ng",
-"MOBILIDADE “GATO / CAMELO”",
-"Personal Thais Oliveira"
-],
-"isometria de adutores com bola entre os joelhos fisioterapia": [
-"moGLBpCt3No",
-"Isometria para adutores de quadril com bola",
-"Rodrigo Marcondes - Fisioterapeuta, PhD."
-],
-"kettlebell swing execução correta iniciante": [
-"MB87gQFA_y0",
-"Tutorial do Hamoy: como executar o Kettlebell Swing com perfeição",
-"Iridium Labs"
-],
-"mobilidade de quadril 90 90 execução": [
-"fmc0mIj6Ewc",
-"Mobilidade de Quadril 90/90 | Exercício de Mobilidade",
-"Ricardo Fisiologista"
-],
-"mobilidade de tornozelo joelho na parede": [
-"I53HmrTOE0Q",
-"Mobilidade de tornozelo - joelho na parede",
-"Bruno Leal Online"
-],
-"mobilidade torácica open book execução": [
-"jCPhtoVcNR0",
-"Open Book - mobilidade torácica",
-"Lya Reis Pilates"
-],
-"ostra clamshell com elástico glúteo médio execução": [
-"XgKzdYhJp1w",
-"Exercício ostra com mini band",
-"Mais leve com a Jaque 🍃"
-],
-"pallof press com elástico execução": [
-"y1fOBVtANdM",
-"Como fazer um Pallof Press com Faixa em Pé",
-"TurnFit - Vancouver Personal Trainers"
-],
-"panturrilha unilateral em pé no degrau com halter": [
-"P21ap3jlKWM",
-"PANTURRILHA UNILATERAL NO DEGRAU  - EXECUÇÃO CORRETA",
-"Jr Vieira - Treinamento e Nutrição"
-],
-"ponte isométrica posterior de coxa tendinopatia isquiotibiais": [
-"d-cel22Phps",
-"Ponte de glúteos com perna dupla - isométricos para isquiotibiais",
-"The Physio Fix"
-],
-"postura da criança alongamento": [
-"bUibpFGSSnI",
-"Postura da criança | Utthita Balasana e Balasana – Tutorial - Pri Leite",
-"Pri Leite Yoga"
-],
-"prancha abdominal execução correta": [
-"qNRqGqESAWU",
-"Como fazer abdominal prancha",
-"Leandro Twin"
-],
-"prancha com toque no ombro execução": [
-"Vhxyz6dSwTs",
-"Abdominal Toque no Ombro - COMO EXECUTAR E ERROS COMUNS",
-"Pedro Almeida - Treinador de força & Powerlifting"
-],
-"prancha lateral execução correta": [
-"zt7PjySXWCw",
-"COMO FAZER PRANCHA LATERAL - Fisioprev",
-"Guilherme Stellbrink I FisioPrev "
-],
-"pull apart com elástico execução": [
-"osRimvxXlKQ",
-"Band Pull Apart Series - Exercícios para alívio da dor no ombro",
-"Physical Therapy 101"
-],
-"pullover com halter deitado no chão execução": [
-"-KaMXMMIVrU",
-"Como fazer pull over",
-"Leandro Twin"
-],
-"remada com elástico execução": [
-"nbeUmDlFwe4",
-"Remada com elástico | EXERCÍCIO PARA COSTAS",
-"Personal Fábio Silva"
-],
-"remada curvada com halteres execução correta": [
-"T0cMo0KJXvs",
-"REMADA CURVADA COM HALTERES - COMO FAZER",
-"Miqueias Alves Personal"
-],
-"remada sentada com elástico execução": [
-"zxndd6x_NL8",
-"REMADA SENTADA COM ELÁSTICO",
-"Rodrigo Peralta"
-],
-"remada unilateral com halter apoiado execução": [
-"m4h4jT9patY",
-"Como fazer remada halteres unilateral",
-"Leandro Twin"
-],
-"respiração diafragmática 90 90 deitado": [
-"HQJ_k7qTHoA",
-"Respiração em 90 90",
-"Vida Clinic"
-],
-"rosca direta com halteres execução correta": [
-"c__3LAiXYOk",
-"ROSCA DIRETA HALTERES - O JEITO CERTO DE FAZER",
-"Miqueias Alves Personal"
-],
-"rotação externa de ombro com elástico execução fisioterapia": [
-"lWDHTERu7eY",
-"Rotação externa de ombro com elástico",
-"Suporte Saúde"
-],
-"rotação torácica deitado mobilidade": [
-"rRLxzBXquwo",
-"Rotação torácica",
-"Bruno Matoso Fisioterapia e Biomecânica "
-],
-"stiff terra romeno com halteres execução correta": [
-"3RmD9VyZZjY",
-"Levantamento Terra Romeno: O jeito certo de fazer!",
-"TREINADOR KAKÁ"
-],
-"subida no degrau step up execução correta": [
-"9LBlAgBjDKM",
-"Subida no Banco (Step Up): Aumente seu GLÚTEO com este exercício!",
-"Treinador Morin"
-],
-"supino no chão com halteres floor press execução": [
-"Z9XHtisxP3A",
-"Supino no Chão (Floor Press)",
-"DOMUS FORTITUDO"
-],
-"tríceps francês com halter execução correta": [
-"gB-QMYMlHLs",
-"Tríceps Francês com Halter Bilateral",
-"FISIculturismo.com.br"
-],
-"tríceps testa com halteres deitado no chão": [
-"VakpIeaaeXA",
-"Como fazer o  Tríceps Testa com Halteres (Aprenda em 1 Minuto)",
-"Laércio Refundini - Aulas"
-]
-};
-
-/* GIFs: gifdotreino.com · Vídeos: inshapeapp.com.br (endereços conferidos) */
-var MEDIA = {"seg-1":{"g":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20Goblet%20com%20Haltere.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/AGACHAMENTO-TACA-COM-HALTER.MP4","Agachamento taça com halter"]},
-"seg-2":{"g":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20B%C3%BAlgaro%20com%20Halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/BULGARO-COM-2-HALTERES-2.MP4","Búlgaro com 2 halteres"],"eg":null,"ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/STEP-UP-PESO-CORPORAL.MP4","Step up com peso corporal"]},
-"seg-3":{"g":"https://gifdotreino.com/Exercicios/Gl%C3%BAteos/Eleva%C3%A7%C3%A3o%20P%C3%A9lvica%20Com%20Barra.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-COM-TRONCO-APOIADO-NO-BANCO.MP4","Elevação pélvica com tronco apoiado no banco"]},
-"seg-4":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Caminhada%20Lateral%20com%20Faixa%20de%20Resist%C3%AAncia.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/DESLOCAMENTO-LATERAL-COM-BAND.MP4","Deslocamento lateral com miniband"]},
-"seg-5":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Gl%C3%BAteos%20Coice%20com%20Faixa%20El%C3%A1stica.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/GLUTEO-4-APOIOS-COM-BAND.MP4","4 Apoios com miniband"]},
-"seg-6":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Wall%20Sit.gif","i":null},
-"seg-7":{"g":null,"i":null},
-"seg-8":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Eleva%C3%A7%C3%A3o%20de%20Panturrilha%20em%20Uma%20Perna.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/PANTURRILHA/PANTURRILHA-UNILATERAL-NO-DEGRAU.MP4","Panturrilha unilateral no degrau"]},
-"seg-9":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ABDOMEN-SUPRA/PRANCHA-RETA-2.MP4","Prancha reta"]},
-"seg-10":{"g":null,"i":null},
-"ter-1":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Flex%C3%A3o%20inclinada.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/PEITO/FLEXAO-DE-BRACOS.MP4","Flexão de braços"],"eg":null},
-"ter-2":{"g":"https://gifdotreino.com/Exercicios/Costas/Remada%20curvada%20com%20halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/COSTAS/REMADA-CURVADA-COM-HALTERES.MP4","Remada curvada com halteres"],"eg":"https://gifdotreino.com/Exercicios/Costas/Serrote.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/COSTAS/SERROTE.MP4","Serrote"]},
-"ter-3":{"g":"https://gifdotreino.com/Exercicios/Peitoral/Supino%20com%20kettlebell%20no%20ch%C3%A3o.gif","i":null},
-"ter-4":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Remada%20sentada%20com%20faixa.gif","i":null},
-"ter-5":{"g":"https://gifdotreino.com/Exercicios/Ombros/Desenvolvimento%20de%20ombros%20com%20halteres%20em%20p%C3%A9%20com%20pegada%20neutra.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/DELTOIDE-ANTERIOR/DESENVOLVIMENTO-COM-HALTER-BANCO-90.MP4","Desenvolvimento com halter banco 90"]},
-"ter-6":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/DELTOIDE-POSTERIOR/CRUCIFIXO-INVERTIDO-COM-HALTER-SENTADO-2.MP4","Crucifixo invertido com halter sentado"]},
-"ter-7":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Rota%C3%A7%C3%A3o%20externa%20de%20ombro%20com%20faixa%20el%C3%A1stica.gif","i":null,"eg":"https://gifdotreino.com/Exercicios/Mobilidade/Rota%C3%A7%C3%A3o%20externa%20do%20ombro%20deitado%20com%20haltere.gif"},
-"ter-8":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ABDOMEN-OBLIQUO/PRANCHA-LATERAL-2.MP4","Prancha lateral"]},
-"qua-1":{"g":"https://gifdotreino.com/Exercicios/Cardio/Bike.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/CARDIO/BIKE-ERGOMETRICA.MP4","Bike ergométrica"]},
-"qua-2":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Rota%C3%A7%C3%A3o%20do%20corpo%20superior%20deitado.gif","i":null},
-"qua-3":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Alongamento%20de%20quadril%2090-90.gif","i":null},
-"qua-4":{"g":null,"i":null},
-"qua-5":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Alongamento%20dos%20flexores%20de%20quadril%20ajoelhado.gif","i":null},
-"qua-6":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Alongamento%20de%20Isquiotibiais%20deitado.gif","i":null,"eg":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Ponte%20de%20Gl%C3%BAteos.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-PESO-CORPORAL.MP4","Elevação pélvica peso corporal"]},
-"qua-7":{"g":null,"i":null},
-"qui-1":{"g":"https://gifdotreino.com/Exercicios/Pernas/Levantamento%20terra%20romeno%20com%20halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ISQUIOTIBIAIS-POSTERIOR/STIFF-COM-HALTER.MP4","Stiff com halter"]},
-"qui-2":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Ponte%20de%20Gl%C3%BAteos.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-PESO-CORPORAL.MP4","Elevação pélvica peso corporal"]},
-"qui-3":{"g":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20Sum%C3%B4%20com%20Halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ADUTOR/AGACHAMENTO-SUMO-COM-HALTER.MP4","Agachamento sumô com halter"],"eg":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20Goblet%20com%20Haltere.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/AGACHAMENTO-TACA-COM-HALTER.MP4","Agachamento taça com halter"]},
-"qui-4":{"g":"https://gifdotreino.com/Exercicios/Pernas/Avan%C3%A7o%20com%20Halteres%20para%20Tr%C3%A1s.gif","i":null},
-"qui-5":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Flex%C3%A3o%20de%20pernas%20com%20toalha.gif","i":null},
-"qui-6":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Ponte%20Unilateral%20Com%20Uma%20Perna%20Levantada.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-UNILATERAL-PESO-CORPORAL.MP4","Elevação pélvica unilateral peso corporal"]},
-"qui-7":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ADUTOR/COPENHAGEM-2.MP4","Copenhagem"]},
-"qui-8":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/GLUTEO-OSTRA-MINIBAND.MP4","Glúteo ostra com miniband"]},
-"qui-9":{"g":null,"i":null},
-"qui-10":{"g":null,"i":null},
-"sex-1":{"g":"https://gifdotreino.com/Exercicios/Costas/Serrote.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/COSTAS/SERROTE.MP4","Serrote"]},
-"sex-2":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Flex%C3%A3o%20de%20Bra%C3%A7os%20com%20Apoio%20dos%20Joelhos%20Fechada.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/PEITO/FLEXAO-DE-BRACOS-DIAMANTE.MP4","Flexão de braços diamante"],"eg":null},
-"sex-3":{"g":"https://gifdotreino.com/Exercicios/Peitoral/Pullover%20com%20haltere.gif","i":null,"eg":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Remada%20sentada%20com%20faixa.gif","ei":null},
-"sex-4":{"g":"https://gifdotreino.com/Exercicios/Ombros/Eleva%C3%A7%C3%A3o%20lateral%20de%20bra%C3%A7os%20com%20halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/DELTOIDE-LATERAL/ELEVACAO-LATERAL-COM-HALTER-EM-PE-2.MP4","Elevação lateral com halter em pé"]},
-"sex-5":{"g":"https://gifdotreino.com/Exercicios/B%C3%ADceps/Rosca%20b%C3%ADceps%20com%20halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/BICEPS/ROSCA-DIRETA-COM-HALTERES.MP4","Rosca direta com halteres"]},
-"sex-6":{"g":"https://gifdotreino.com/Exercicios/Tr%C3%ADceps/Tr%C3%ADceps%20Franc%C3%AAs%20com%20Halter%20Bilateral.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/TRICEPS/TRICEPS-FRANCES-COM-HALTER-NO-BANCO-90-2.MP4","Tríceps francês com halter no banco 90"],"eg":"https://gifdotreino.com/Exercicios/Tr%C3%ADceps/Tr%C3%ADceps%20testa%20pegada%20neutra%20com%20halteres.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/TRICEPS/TRICEPS-TESTA-COM-HALTER-NO-BANCO-RETO-2.MP4","Tríceps testa com halter no banco reto"]},
-"sex-7":{"g":null,"i":null},
-"sex-8":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/CARDIO/PRANCHA-TOCANDO-OS-OMBROS.MP4","Prancha tocando os ombros"]},
-"sab-1":{"g":null,"i":null,"eg":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20Goblet%20com%20Haltere.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/AGACHAMENTO-TACA-COM-HALTER.MP4","Agachamento taça com halter"]},
-"sab-2":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Remada%20sentada%20com%20faixa.gif","i":null},
-"sab-3":{"g":"https://gifdotreino.com/Exercicios/Crossfit/Swing%20de%20kettlebell.gif","i":null,"eg":"https://gifdotreino.com/Exercicios/Gl%C3%BAteos/Ponte%20com%20Halteres.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-COM-TRONCO-APOIADO-NO-BANCO.MP4","Elevação pélvica com tronco apoiado no banco"]},
-"sab-4":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Flex%C3%A3o%20inclinada.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/PEITO/FLEXAO-DE-BRACOS.MP4","Flexão de braços"],"eg":null},
-"sab-5":{"g":"https://gifdotreino.com/Exercicios/Pernas/Avan%C3%A7o%20Invertido.gif","i":null},
-"sab-6":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Escalador%20de%20Montanha.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/CARDIO/MOUNTAIN-CLIMBER-2.MP4","Mountain climber"]},
-"dom-1":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Caminhada%20R%C3%A1pida.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/CARDIO/ESTEIRA.MP4","Esteira"]},
-"dom-2":{"g":null,"i":null},
-"dom-3":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Alongamento%20dos%20flexores%20de%20quadril%20ajoelhado.gif","i":null},
-"dom-4":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Rota%C3%A7%C3%A3o%20espinhal%20deitado.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/MOBILIDADE/TORCAO-COLUNA-SOLO-2.mp4","Torção coluna solo"]},
-"dom-5":{"g":null,"i":null}};
+/* Animações: BeFit (appbefit.com); reserva: Gif do Treino (gifdotreino.com). Endereços conferidos. */
+var MEDIA = {"seg-1":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/17601201_Dumbbell_Goblet_Squat_Thighs_FIX_51e48301c8.mp4","Agachamento Goblet com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_17601201_Dumbbell_Goblet_Squat_Thighs_FIX_0142d2d5ee.png"]},
+"seg-2":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/22901201_Dumbbell_Bulgarian_Split_Squat_female_Thighs_02892e32e8.mp4","Agachamento Búlgaro com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_22901201_Dumbbell_Bulgarian_Split_Squat_female_Thighs_e833f9999a.png"],"eb":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/45791201_Bodyweight_Step_up_on_Stepbox_Thighs_f50413a8a5.mp4","Subida no Step","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_45791201_Bodyweight_Step_up_on_Stepbox_Thighs_7734f82bb9.png"]},
+"seg-3":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/10601201_Barbell_Hip_Thrust_Hips_FIX_09dd563dd4.mp4","Elevação Pélvica com Barra","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_10601201_Barbell_Hip_Thrust_Hips_FIX_e01ea535e6.png"]},
+"seg-4":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Caminhada%20Lateral%20com%20Faixa%20de%20Resist%C3%AAncia.gif"},
+"seg-5":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Gl%C3%BAteos%20Coice%20com%20Faixa%20El%C3%A1stica.gif"},
+"seg-6":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Wall%20Sit.gif"},
+"seg-7":{},
+"seg-8":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Eleva%C3%A7%C3%A3o%20de%20Panturrilha%20em%20Uma%20Perna.gif"},
+"seg-9":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/f3e04e1706a3aa57732deae007fc8d0f.mp4","Prancha Frontal","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_6a08aebc6d78d58447fbb478105f6eb1.png"]},
+"seg-10":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/02761201_Dead_Bug_Waist_914867f301.mp4","Abdominal Dead Bug","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_02761201_Dead_Bug_Waist_c3501c7bed.png"]},
+"ter-1":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/06621201_Push_up_m_Chest_dc269ade12.mp4","Flexão de Braço","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_06621201_Push_up_m_Chest_adb061dc64.png"]},
+"ter-2":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/02931201_Dumbbell_Bent_Over_Row_Back_FIX_0a5d76c0d7.mp4","Remada Curvada com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_02931201_Dumbbell_Bent_Over_Row_Back_FIX_745affd422.png"],"eb":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/12361201_Dumbbell_One_Arm_Row_rack_support_Back_03b877adc6.mp4","Remada Serrote","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_12361201_Dumbbell_One_Arm_Row_rack_support_Back_ddeeb07b1c.png"]},
+"ter-3":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/36681201_Dumbbell_Lying_on_Floor_Chest_Press_Chest_2cc47f9fe9.mp4","Supino Reto com Halteres no Solo","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_36681201_Dumbbell_Lying_on_Floor_Chest_Press_Chest_7995134ede.png"]},
+"ter-4":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/38961201_Band_seated_row_male_Back_4ae8f13e95.mp4","Remada Sentada com Elástico","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_38961201_Band_seated_row_male_Back_e21cab0329.png"]},
+"ter-5":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/04041201_Dumbbell_Seated_Shoulder_Press_parallel_grip_Sho_8a6cc3208e.mp4","Desenvolvimento Sentado com Halteres (Pegada Neutra)","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_04041201_Dumbbell_Seated_Shoulder_Press_parallel_grip_Sho_375682cb03.png"]},
+"ter-6":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/03801201_Dumbbell_Rear_Lateral_Raise_Shoulders_FIX_6ec972f3f4.mp4","Crucifixo Inverso Curvado com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_03801201_Dumbbell_Rear_Lateral_Raise_Shoulders_FIX_e0647a985e.png"],"eb":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/a6793c7b5fce8e119f6656e5395be7ce.mp4","Crucifixo Inverso Sentado com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_1a6da1ecc18b45ea9e544ad9c910c3b6.png"]},
+"ter-7":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/02351201_Cable_Standing_Shoulder_External_Rotation_Back_FIX_e318cd6b5b.mp4","Rotação Externa de Ombro na Polia","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_02351201_Cable_Standing_Shoulder_External_Rotation_Back_FIX_6e0884d8be.png"]},
+"ter-8":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/c666522b65e2ce00ce37b4d3d0132be2.mp4","Prancha Lateral","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_7059270fa52afef08cd298d841f9d0a5.png"]},
+"qua-1":{"g":"https://gifdotreino.com/Exercicios/Cardio/Bike.gif"},
+"qua-2":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Rota%C3%A7%C3%A3o%20do%20corpo%20superior%20deitado.gif"},
+"qua-3":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/70736600541894bc9be9ddfa46f6d795.mp4","90-90 de Quadril","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_03e634996ab702895f1a067cc38a44f3.png"]},
+"qua-4":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/45801201_Cat_Cow_Stretch_Stretching_e01653df4d.mp4","Gato e Vaca","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_45801201_Cat_Cow_Stretch_Stretching_245ab7b90d.png"]},
+"qua-5":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/10531201_Kneeling_Hip_Flexor_Stretch_Hips_5f14d44702.mp4","Alongamento de Flexores de Quadril Ajoelhado","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_10531201_Kneeling_Hip_Flexor_Stretch_Hips_14ff442d5d.png"]},
+"qua-6":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/15111201_Hamstring_Stretch_Thighs_8adff617b8.mp4","Alongamento de Posterior de Coxa Deitado","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_15111201_Hamstring_Stretch_Thighs_6f6a1dd6d1.png"],"eb":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/20721201_Hip_Thrusts_Hips_c769378d07.mp4","Elevação Pélvica com Peso Corporal","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_20721201_Hip_Thrusts_Hips_9a0090c0e5.png"]},
+"qua-7":{},
+"qui-1":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/04321201_Dumbbell_Stiff_Leg_Deadlift_Waist_db187e08a4.mp4","Stiff com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_04321201_Dumbbell_Stiff_Leg_Deadlift_Waist_7eb6af4282.png"]},
+"qui-2":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/20721201_Hip_Thrusts_Hips_c769378d07.mp4","Elevação Pélvica com Peso Corporal","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_20721201_Hip_Thrusts_Hips_9a0090c0e5.png"]},
+"qui-3":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/14fde29d25159286fc4df17860c7e327.mp4","Agachamento Sumô com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_b57a4083eb07c86a6fb710ec7e5e7a9a.png"],"eb":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/17601201_Dumbbell_Goblet_Squat_Thighs_FIX_51e48301c8.mp4","Agachamento Goblet com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_17601201_Dumbbell_Goblet_Squat_Thighs_FIX_0142d2d5ee.png"]},
+"qui-4":{"g":"https://gifdotreino.com/Exercicios/Pernas/Avan%C3%A7o%20com%20Halteres%20para%20Tr%C3%A1s.gif"},
+"qui-5":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Flex%C3%A3o%20de%20pernas%20com%20toalha.gif"},
+"qui-6":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/42911201_Dumbbell_Single_Leg_Glute_Bridge_Hip_01cf4b480b.mp4","Elevação Pélvica no Solo com Halter (Unilateral)","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_42911201_Dumbbell_Single_Leg_Glute_Bridge_Hip_481e70592b.png"]},
+"qui-7":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/34601201_Side_Plank_Hip_Adduction_bent_knee_Hips_aa67903380.mp4","Prancha Lateral com Adução de Quadril (Joelho Flexionado)","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_34601201_Side_Plank_Hip_Adduction_bent_knee_Hips_658efbcf05.png"]},
+"qui-8":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/21501201_Resistance_Band_Clam_Hips_bb864c337f.mp4","Ostra","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_21501201_Resistance_Band_Clam_Hips_953e562c40.png"]},
+"qui-9":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/12021201_Cable_horizontal_Pallof_Press_waist_477d83959d.mp4","Pallof Press","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_12021201_Cable_horizontal_Pallof_Press_waist_8e8009fdff.png"]},
+"qui-10":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/06501201_Pull_In_on_stability_ball_waist_abda9ce0a4.mp4","Knee Tuck na Bola Suíça","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_06501201_Pull_In_on_stability_ball_waist_59fe6e2a4f.png"]},
+"sex-1":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/12361201_Dumbbell_One_Arm_Row_rack_support_Back_03b877adc6.mp4","Remada Serrote","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_12361201_Dumbbell_One_Arm_Row_rack_support_Back_ddeeb07b1c.png"]},
+"sex-2":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/02591201_Close_Grip_Push_up_Upper_Arms_FIX_c9758a684a.mp4","Flexão de Braço Fechada","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_02591201_Close_Grip_Push_up_Upper_Arms_FIX_c87f424f75.png"]},
+"sex-3":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/03751201_Dumbbell_Pullover_Chest_a25904c822.mp4","Pullover com Halter","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_03751201_Dumbbell_Pullover_Chest_da63961495.png"],"eb":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/38961201_Band_seated_row_male_Back_4ae8f13e95.mp4","Remada Sentada com Elástico","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_38961201_Band_seated_row_male_Back_e21cab0329.png"]},
+"sex-4":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/03341201_Dumbbell_Lateral_Raise_shoulder_FIX_c018d7ed4e.mp4","Elevação Lateral com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_03341201_Dumbbell_Lateral_Raise_shoulder_FIX_bc04dc9b86.png"]},
+"sex-5":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/02941201_Dumbbell_Biceps_Curl_Upper_Arms_69aee1fec5.mp4","Rosca Bíceps com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_02941201_Dumbbell_Biceps_Curl_Upper_Arms_b96c094510.png"]},
+"sex-6":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/03891201_Dumbbell_Seated_Bench_Extension_Upper_Arms_bed80569c5.mp4","Tríceps Francês Sentado com Halter","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_03891201_Dumbbell_Seated_Bench_Extension_Upper_Arms_1647d80b52.png"],"eb":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/03511201_Dumbbell_Lying_Triceps_Extension_Upper_Arms_FIX_1ec6497e23.mp4","Tríceps Testa com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_03511201_Dumbbell_Lying_Triceps_Extension_Upper_Arms_FIX_b8f6c4fd7c.png"]},
+"sex-7":{},
+"sex-8":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/52731201_Plank_Shoulder_Tap_Waist_5561a96414.mp4","Prancha com Toque nos Ombros","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_52731201_Plank_Shoulder_Tap_Waist_e00b6bf6c4.png"]},
+"sab-1":{"eb":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/17601201_Dumbbell_Goblet_Squat_Thighs_FIX_51e48301c8.mp4","Agachamento Goblet com Halteres","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_17601201_Dumbbell_Goblet_Squat_Thighs_FIX_0142d2d5ee.png"]},
+"sab-2":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/38961201_Band_seated_row_male_Back_4ae8f13e95.mp4","Remada Sentada com Elástico","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_38961201_Band_seated_row_male_Back_e21cab0329.png"]},
+"sab-3":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/05491201_Kettlebell_Swing_Hips_FIX_2_e5bd68994e.mp4","Kettlebell Swing","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_05491201_Kettlebell_Swing_Hips_FIX_2_46b7dff7a2.png"],"eb":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/33351201_Dumbbell_Glute_Bridge_Hip_3bb5344016.mp4","Elevação Pélvica com Halter no Chão","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_33351201_Dumbbell_Glute_Bridge_Hip_c16be9b87e.png"]},
+"sab-4":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/06621201_Push_up_m_Chest_dc269ade12.mp4","Flexão de Braço","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_06621201_Push_up_m_Chest_adb061dc64.png"]},
+"sab-5":{"g":"https://gifdotreino.com/Exercicios/Pernas/Avan%C3%A7o%20Invertido.gif"},
+"sab-6":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Escalador%20de%20Montanha.gif"},
+"dom-1":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Caminhada%20R%C3%A1pida.gif"},
+"dom-2":{},
+"dom-3":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/10531201_Kneeling_Hip_Flexor_Stretch_Hips_5f14d44702.mp4","Alongamento de Flexores de Quadril Ajoelhado","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/thumbnail_10531201_Kneeling_Hip_Flexor_Stretch_Hips_14ff442d5d.png"]},
+"dom-4":{"b":["https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/36391201_Bent_knee_Lying_Twist_male_Waist_FIX_6020bac620.mp4","Rotação de Tronco Deitado com Joelhos Flexionados","https://befit.nyc3.cdn.digitaloceanspaces.com/uploads/Novos%20Assets/Male/thumbnail_36391201_Bent_knee_Lying_Twist_male_Waist_FIX_8c058d4f64.png"]},
+"dom-5":{}};
 
 /* ===================== ARMAZENAMENTO ===================== */
 var KEY = "treino-casal-v4";
@@ -1365,7 +1032,6 @@ function esc(s) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
 }
-function yt(q) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); }
 function setsFor(s) {
   var n = parseInt(s, 10);
   if (isNaN(n) || String(n) !== String(s).trim()) return { v: s, adj: false };
@@ -1428,12 +1094,6 @@ function checkbox(id, label) {
   return '<label class="chk"><input type="checkbox" id="c-' + id + '" data-done="' + id + '"' + (on ? " checked" : "") + ' aria-label="' + esc(label) + '"><span></span></label>';
 }
 
-function vidBtn(q, label, id, k) {
-  var v = VIDEOS[q];
-  if (!v) return "";
-  return '<button type="button" class="btn video" data-vid="' + v[0] + '" data-slot="vs-' + id + '" data-k="' + k + '" aria-expanded="false">' + label + "</button>";
-}
-
 function exCard(d, ex, i) {
   var id = d.id + "-" + (i + 1);
   var who = state.who;
@@ -1448,8 +1108,8 @@ function exCard(d, ex, i) {
     ((who === "ele" && ex.eleN) ? '<p class="eq">No lugar de: ' + esc(ex.n) + "</p>" : '<p class="eq">' + esc(ex.eq) + "</p>") +
     ((who === "juntos" && ex.eleN) ? '<p class="swap">Ele faz: ' + esc(ex.eleN) + "</p>" : "") + "</div></div>";
   var mp = who === "ele" ? "ele" : "main";
-  var mr = mediaInner(id, mp, null);
-  h += '<div class="media" id="md-' + id + '" data-p="' + mp + '" data-v="' + mr.view + '"' + (mr.html ? "" : " hidden") + ">" + mr.html + "</div>";
+  var mh = mediaInner(id, mp);
+  h += '<div class="media" id="md-' + id + '" data-p="' + mp + '"' + (mh ? "" : " hidden") + ">" + mh + "</div>";
   h += '<dl class="specs">' +
     "<div><dt>Séries</dt><dd>" + esc(sets.v) + "</dd></div>" +
     "<div><dt>Reps</dt><dd>" + esc(ex.r) + "</dd></div>" +
@@ -1472,9 +1132,8 @@ function exCard(d, ex, i) {
   }
   h += '<div class="actions">';
   if (ex.d) h += '<button type="button" class="btn primary" data-rest="' + ex.d + '" data-label="' + esc(name) + '">Descansar ' + restTxt(ex.d) + "</button>";
-  h += '<span class="mctl" id="mc-' + id + '">' + mediaCtl(id, mp, mr.view) + "</span>";
-  if (ex.q2 && !(who === "ele" && ex.eleQ)) h += vidBtn(ex.q2, "Vídeo: equivalente com elástico", id, "x");
-  h += '</div><div class="vidslot" id="vs-' + id + '" hidden></div>';
+  h += '<span class="mctl" id="mc-' + id + '">' + mediaCtl(id, mp) + "</span>";
+  h += "</div>";
   h += '<details class="tech"><summary>Execução: 3 pontos-chave e erros comuns</summary><div class="cols">' +
     "<div><h4>Pontos-chave</h4><ol>" + ex.t.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" +
     '<div><h4>Evite</h4><ul class="bad">' + ex.e.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></div></details>";
@@ -1482,59 +1141,44 @@ function exCard(d, ex, i) {
   return h;
 }
 
-/* GIF (padrão) e vídeo do inShape dentro do cartão */
+/* Animação do exercício (sem som, em loop, como um GIF) */
 function exById(id) {
   var parts = id.split("-"), d = dayById(parts[0]);
   return d ? d.ex[Number(parts[1]) - 1] : null;
 }
 function mediaFor(id, p) {
   var m = MEDIA[id] || {};
-  if (p === "ele") return { gif: ("eg" in m) ? m.eg : m.g, mp4: ("ei" in m) ? m.ei : m.i };
-  return { gif: m.g || null, mp4: m.i || null };
+  var b = (p === "ele" && ("eb" in m)) ? m.eb : (m.b || null);
+  return { anim: b, gif: (p === "ele" && ("eb" in m)) ? null : (m.g || null) };
 }
-function hasEleVariant(id, ex) {
-  var m = MEDIA[id] || {};
-  return ("eg" in m) || ("ei" in m) || !!(ex && ex.eleQ);
-}
-function mediaInner(id, p, view) {
-  var M = mediaFor(id, p);
-  if (!M.gif && !M.mp4) return { html: "", view: "" };
-  if (!view) view = M.gif ? "gif" : "mp4";
-  if (view === "gif" && !M.gif) view = "mp4";
-  if (view === "mp4" && !M.mp4) view = "gif";
+function hasEleVariant(id) { return "eb" in (MEDIA[id] || {}); }
+function mediaInner(id, p) {
+  var M = mediaFor(id, p), ex = exById(id);
+  if (!M.anim && !M.gif) return "";
   var tag = (state.who === "juntos" && p === "ele") ? "Versão dele · " : "";
-  if (IN_CLAUDE) return { html: '<div class="mph">' + (view === "gif" ? "O GIF" : "O vídeo") + " deste exercício aparece na versão publicada da página (o Claude bloqueia imagens e vídeos de outros sites).</div>", view: view };
-  if (view === "gif") {
-    var ex = exById(id);
-    return { view: view, html: '<img src="' + esc(M.gif) + '" alt="' + esc("Demonstração: " + (p === "ele" && ex && ex.eleN ? ex.eleN : ex ? ex.n : "")) + '" loading="lazy" decoding="async">' +
-      '<p class="mcap">' + tag + "GIF: Gif do Treino (gifdotreino.com)</p>" };
+  var nome = (p === "ele" && ex && ex.eleN) ? ex.eleN : (ex ? ex.n : "");
+  if (IN_CLAUDE) return '<div class="mph">A animação deste exercício aparece na versão publicada da página (o Claude bloqueia imagens de outros sites).</div>';
+  if (M.anim) {
+    return '<video data-src="' + esc(M.anim[0]) + '"' + (M.anim[2] ? ' poster="' + esc(M.anim[2]) + '"' : "") +
+      ' muted loop playsinline autoplay preload="none" disablepictureinpicture disableremoteplayback aria-label="' + esc("Demonstração: " + nome) + '"></video>' +
+      '<p class="mcap">' + tag + "Animação: BeFit (appbefit.com) · " + esc(M.anim[1]) + "</p>";
   }
-  return { view: view, html: '<video data-src="' + esc(M.mp4[0]) + '" muted loop playsinline controls preload="none" aria-label="' + esc(M.mp4[1]) + '"></video>' +
-    '<p class="mcap">' + tag + "Vídeo: inShape · " + esc(M.mp4[1]) + "</p>" };
+  return '<img src="' + esc(M.gif) + '" alt="' + esc("Demonstração: " + nome) + '" loading="lazy" decoding="async">' +
+    '<p class="mcap">' + tag + "GIF: Gif do Treino (gifdotreino.com)</p>";
 }
-function mediaCtl(id, p, view) {
-  var ex = exById(id), M = mediaFor(id, p), h = "";
-  if (M.gif && M.mp4) h += '<button type="button" class="btn video" data-mtoggle="' + id + '">' + (view === "mp4" ? "Ver GIF" : "Ver vídeo") + "</button>";
-  if (!M.mp4 && ex) {
-    var q = (p === "ele" && ex.eleQ) ? ex.eleQ : ex.q;
-    h += vidBtn(q, M.gif ? "Ver vídeo" : "Ver vídeo", id, p === "ele" ? "e" : "m");
-  }
-  if (state.who === "juntos" && hasEleVariant(id, ex)) h += '<button type="button" class="btn" data-mperson="' + id + '">' + (p === "ele" ? "Ver versão principal" : "Ver versão dele") + "</button>";
-  return h;
+function mediaCtl(id, p) {
+  if (state.who !== "juntos" || !hasEleVariant(id)) return "";
+  return '<button type="button" class="btn" data-mperson="' + id + '">' + (p === "ele" ? "Ver versão principal" : "Ver versão dele") + "</button>";
 }
-function renderMedia(id, p, view) {
+function renderMedia(id, p) {
   var box = document.getElementById("md-" + id), ctl = document.getElementById("mc-" + id);
   if (!box || !ctl) return;
-  closeVideos(null);
-  var r = mediaInner(id, p, view);
-  box.innerHTML = r.html; box.hidden = !r.html;
-  box.setAttribute("data-p", p); box.setAttribute("data-v", r.view);
-  ctl.innerHTML = mediaCtl(id, p, r.view);
+  var html = mediaInner(id, p);
+  box.innerHTML = html; box.hidden = !html;
+  box.setAttribute("data-p", p);
+  ctl.innerHTML = mediaCtl(id, p);
   var v = box.querySelector("video[data-src]");
-  if (v && !v.getAttribute("src")) {
-    v.src = v.getAttribute("data-src");
-    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
-  }
+  if (v) { v.src = v.getAttribute("data-src"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
   setupMedia(box);
 }
 var mediaIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
@@ -1552,38 +1196,6 @@ function setupMedia(root) {
     if (mediaIO) mediaIO.observe(vs[i]);
     else if (!vs[i].getAttribute("src")) vs[i].src = vs[i].getAttribute("data-src");
   }
-}
-
-/* Player de vídeo dentro do cartão: um por vez, criado só ao tocar */
-function closeVideos(exceptSlot) {
-  var slots = document.querySelectorAll(".vidslot");
-  for (var i = 0; i < slots.length; i++) {
-    if (slots[i].id === exceptSlot) continue;
-    slots[i].innerHTML = ""; slots[i].hidden = true;
-  }
-  var btns = document.querySelectorAll(".btn.video");
-  for (var j = 0; j < btns.length; j++) {
-    if (btns[j].getAttribute("data-slot") !== exceptSlot) btns[j].setAttribute("aria-expanded", "false");
-  }
-}
-function toggleVideo(btn) {
-  var slotId = btn.getAttribute("data-slot"), vid = btn.getAttribute("data-vid");
-  var slot = document.getElementById(slotId);
-  if (!slot) return;
-  if (btn.getAttribute("aria-expanded") === "true") { closeVideos(null); return; }
-  closeVideos(slotId);
-  var sib = slot.parentNode.querySelectorAll('.btn.video[data-slot="' + slotId + '"]');
-  for (var i = 0; i < sib.length; i++) sib[i].setAttribute("aria-expanded", "false");
-  btn.setAttribute("aria-expanded", "true");
-  var meta = null;
-  for (var q in VIDEOS) { if (VIDEOS[q][0] === vid) { meta = VIDEOS[q]; break; } }
-  var src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(vid) + "?rel=0&playsinline=1&modestbranding=1&autoplay=1";
-  var h = '<div class="player"><iframe src="' + src + '" title="' + esc(meta ? meta[1] : "Vídeo do exercício") + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
-  h += '<p class="vcap"><span>' + esc(meta ? meta[1] + " · " + meta[2] : "") + '</span><button type="button" data-close-video="1">Fechar vídeo</button></p>';
-  if (IN_CLAUDE) h += '<p class="vnote">Dentro do Claude o vídeo não carrega. Abra a página publicada fora do Claude para assistir aqui.</p>';
-  else if (FROM_FILE) h += '<p class="vnote">Aberto direto do arquivo, o YouTube pode recusar o vídeo (erro 153). Abra a página pelo endereço publicado.</p>';
-  slot.innerHTML = h;
-  slot.hidden = false;
 }
 
 function listBlock(id, title, min, itens, open) {
@@ -1694,7 +1306,7 @@ PAGES.guia = function () {
   "<li>Esteira portátil: respeite o limite de peso do fabricante, use o clipe de segurança e deixe 2 m livres atrás.</li>" +
   "<li>Elásticos: verifique rachaduras antes de usar e prenda bem as alças no pilates board e nos móveis.</li>" +
   "<li>Use tênis na esteira e nos exercícios em pé com carga.</li></ul></div></div>" +
-  '<div class="panel"><h3>Sobre os GIFs e vídeos</h3><p><b>Padrão:</b> cada cartão abre com o GIF do exercício, do site Gif do Treino (gifdotreino.com). <b>Ver vídeo</b> troca para o vídeo de execução do inShape (inshapeapp.com.br). Quando um dos dois não tem o exercício, o cartão mostra o que existir; quando nenhum tem, o vídeo vem do YouTube (canais em português de educação física e fisioterapia). No modo Juntos, <b>Ver versão dele</b> mostra a variação que ele faz.</p><p>Os GIFs e vídeos são carregados dos sites originais (não foram copiados) e todos os endereços foram conferidos. Para funcionarem, a página precisa ser aberta por um endereço na internet: dentro do visualizador do Claude eles são bloqueados.</p></div>' +
+  '<div class="panel"><h3>Sobre as animações</h3><p>Cada cartão mostra a animação do exercício em loop, sem som, como um GIF. A fonte principal é a biblioteca da BeFit (appbefit.com). Quando a BeFit não tem o exercício (cardio, agachamento na parede, glúteo em 4 apoios, afundo reverso, flexora com toalha, escalador e abertura torácica), a animação vem do Gif do Treino (gifdotreino.com). Alguns exercícios de mobilidade e respiração não têm animação em nenhuma das duas. No modo Juntos, <b>Ver versão dele</b> mostra a variação que ele faz.</p><p>As animações são carregadas dos sites originais, e todos os endereços foram conferidos. Elas não aparecem dentro do visualizador do Claude, só na página publicada.</p></div>' +
   "</section>";
 };
 
@@ -1881,21 +1493,12 @@ VIEW.addEventListener("click", function (e) {
   var r = e.target.closest("[data-rest]");
   if (r) { setMode("rest"); startRest(Number(r.getAttribute("data-rest")), r.getAttribute("data-label")); return; }
   if (e.target.closest("[data-sw]")) { setMode("sw"); return; }
-  var mt = e.target.closest("[data-mtoggle]");
-  if (mt) {
-    var mid = mt.getAttribute("data-mtoggle"), mbox = document.getElementById("md-" + mid);
-    renderMedia(mid, mbox.getAttribute("data-p"), mbox.getAttribute("data-v") === "mp4" ? "gif" : "mp4");
-    return;
-  }
   var mpb = e.target.closest("[data-mperson]");
   if (mpb) {
     var pid = mpb.getAttribute("data-mperson"), pbox = document.getElementById("md-" + pid);
-    renderMedia(pid, pbox.getAttribute("data-p") === "ele" ? "main" : "ele", null);
+    renderMedia(pid, pbox.getAttribute("data-p") === "ele" ? "main" : "ele");
     return;
   }
-  var vb = e.target.closest("[data-vid]");
-  if (vb) { toggleVideo(vb); return; }
-  if (e.target.closest("[data-close-video]")) { closeVideos(null); return; }
   var reset = e.target.closest("#resetDay");
   if (reset) {
     var d = dayById(current);
