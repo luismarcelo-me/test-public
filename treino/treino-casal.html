@@ -209,6 +209,10 @@ main { padding-block: 18px; display: grid; gap: 16px; }
 .who b { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px; }
 .who .ele b { color: var(--ele); }
 .who .ela b { color: var(--ela); }
+.who .careful { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); color: var(--warn); font-weight: 500; }
+.who .careful strong { font-weight: 700; }
+.panel h3.ele-t { color: var(--ele); }
+.panel h3.ela-t { color: var(--ela); }
 .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .86rem; }
 .levels > div { border: 1px dashed var(--line); border-radius: 10px; padding: 8px 11px; min-width: 0; }
 .levels b { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
@@ -389,201 +393,242 @@ document.documentElement.lang = "pt-BR";
 
 /* ===================== DADOS ===================== */
 var SEMANAS = {
-  1: { nome: "Adaptação", txt: "Use uma série a menos nos exercícios de 4 séries. RPE 6–7 (sobram 3–4 repetições). Foco total em técnica e cadência. HIIT de terça: 4 tiros." },
+  1: { nome: "Adaptação", txt: "Use uma série a menos nos exercícios de 4 séries. RPE 6–7 (sobram 3–4 repetições). Foco total em técnica e cadência. Ele: use a menor carga sugerida em tudo e observe joelho, lombar e ombro no dia seguinte. HIIT de terça: 4 tiros." },
   2: { nome: "Acúmulo", txt: "Séries completas. RPE 7–8. Tente chegar ao topo da faixa de repetições em todas as séries. HIIT: 6 tiros." },
   3: { nome: "Intensificação", txt: "Dupla progressão: bateu o topo da faixa em todas as séries? Aumente a carga ou use uma técnica (descida de 4 s, pausa, 1½ repetição, unilateral). RPE 8, até 9 na última série. HIIT: 8 tiros." },
   4: { nome: "Deload", txt: "Semana leve para recuperar: no máximo 2 séries por exercício, mesma carga ou 10% menos, RPE 6. Cardio só em Zona 2 (sem tiros). Refaça medidas no domingo." }
 };
 
+var MCGILL = "Bloco de coluna (McGill), 4 min: curl-up modificado 5 × 10 s · prancha lateral 3 × 10 s por lado · perdigueiro 5 × 10 s por lado";
+
 var DIAS = [
   {
     id: "seg", nome: "Segunda", curto: "Seg", foco: "Inferiores A", tag: "Pernas",
-    sub: "Quadríceps e glúteos + core. Dia pesado de pernas.",
-    dur: "55–60 min", junto: "Série alternada",
-    aq: { min: "6–7 min", itens: [
-      "3 min de bike leve (Zona 1–2)",
-      "10 agachamentos livres com pausa de 2 s embaixo",
-      "8 gato-camelo (mobilidade da coluna)",
-      "6 rotações de quadril 90/90 por lado",
+    sub: "Quadríceps e glúteos + glúteo médio e core. Versão protegida para o joelho dele.",
+    dur: "65–75 min", junto: "Série alternada",
+    aq: { min: "10 min", itens: [
+      "5 min de bike leve (Zona 1–2): aquece e lubrifica o joelho",
+      "8 gato-camelo lentos",
+      MCGILL,
+      "15 extensões terminais de joelho com elástico por perna (principalmente ele)",
       "10 pontes de glúteo com 2 s de contração no topo",
       "1 série leve do 1º exercício (metade da carga, 8 repetições)"
     ]},
     ex: [
-      { n: "Agachamento goblet", eq: "Halter montado como kettlebell", s: "4", r: "10–12", d: 90, c: "3-1-1", rpe: "7–8", j: "Série alternada: um executa, o outro descansa e observa a técnica",
-        ele: "Halter de 8–10 kg. Se 10 kg ficar fácil antes da semana 3, use 1½ repetição.",
-        ela: "Halter de 6–8 kg. Desça até a coxa paralela ao chão ou abaixo, se não houver dor.",
-        f: "Sentar e levantar da cadeira com os braços à frente", p: "Goblet com pausa de 3 s embaixo + 1½ repetição",
-        t: ["Pés na largura dos ombros, pontas levemente para fora", "Joelhos acompanham a direção dos pés", "Halter colado ao peito, tronco alto e abdômen firme"],
-        e: ["Joelhos caindo para dentro", "Calcanhar saindo do chão", "Arredondar a lombar no fundo"],
-        q: "agachamento goblet com halter execução correta" },
+      { n: "Agachamento goblet na caixa", eq: "Halter (modo kettlebell) + sofá ou cadeira firme como alvo", s: "4", r: "10–12", d: 90, c: "3-1-1", rpe: "7–8", j: "Série alternada: um executa, o outro descansa e observa a técnica",
+        ele: "Halter de 8–10 kg. Encoste de leve no sofá ou cadeira (altura do joelho) e levante sem relaxar em cima.",
+        eleC: "Joelho: use só a amplitude sem dor (até 3/10 e sem piorar no dia seguinte). Se doer, suba o alvo com uma almofada.",
+        ela: "Halter de 8–10 kg. Quando dominar a técnica, faça sem a caixa, descendo até a coxa paralela.",
+        f: "Sentar e levantar da cadeira, sem carga", p: "Sem caixa, com pausa de 3 s embaixo + 1½ repetição",
+        t: ["Quadril vai para trás e para baixo, como quem senta", "Joelhos acompanham a direção dos pés", "Halter colado ao peito, tronco alto e abdômen firme"],
+        e: ["Joelhos caindo para dentro", "Despencar em cima do sofá", "Arredondar a lombar no fundo"],
+        q: "agachamento goblet na caixa com halter execução" },
       { n: "Agachamento búlgaro", eq: "Halteres + sofá ou cadeira firme", s: "3", r: "8–10 por perna", d: 75, c: "3-0-1", rpe: "8", j: "Série alternada",
-        ele: "2 halteres de 6–8 kg.",
-        ela: "2 halteres de 3–5 kg. Incline o tronco levemente à frente para trabalhar mais glúteo.",
+        ele: "Troque por afundo parado (split squat) com amplitude curta: o joelho de trás desce só até a metade. 2 halteres de 6–8 kg.",
+        eleC: "Se o joelho da frente doer acima de 3/10, troque por subida em degrau baixo (15–20 cm).",
+        ela: "2 halteres de 5–8 kg. Tronco levemente inclinado à frente para trabalhar mais glúteo.",
         f: "Afundo parado com a mão apoiada na parede, sem carga", p: "Descida de 4 s + pausa de 2 s embaixo",
         t: ["O pé de trás só se apoia; quem trabalha é a perna da frente", "Desça em linha reta, com o quadril entre os pés", "Joelho da frente alinhado com o segundo dedo do pé"],
         e: ["Passo curto demais (o calcanhar da frente levanta)", "Empurrar com a perna de trás", "Usar apoio instável, como cadeira que desliza"],
         q: "agachamento búlgaro com halteres em casa execução" },
       { n: "Elevação pélvica", eq: "Barra montada + sofá + toalha dobrada no quadril", s: "4", r: "12–15", d: 75, c: "2-2-2", rpe: "8", j: "Lado a lado, no mesmo sofá, se houver espaço",
-        ele: "Barra de 14–20 kg.",
-        ela: "Barra de 14–20 kg. Prioridade do dia: na última série, termine com 10 repetições parciais no topo.",
+        ele: "Barra de 16–20 kg. Um dos melhores exercícios para você: muito glúteo com pouca carga no joelho e na coluna.",
+        eleC: "Suba só até alinhar quadril e tronco. Arquear a lombar no topo é o erro que mais incomoda a coluna.",
+        ela: "Barra de 20 kg (kit todo). Prioridade do dia: na última série, termine com 10 repetições parciais no topo.",
         f: "Ponte de glúteo no chão, sem carga", p: "Elevação pélvica unilateral com halter no quadril",
         t: ["Escápulas apoiadas na borda do sofá", "Queixo levemente em direção ao peito, olhar para a frente", "Suba até o quadril alinhar com o tronco e contraia o glúteo por 2 s"],
         e: ["Hiperestender a lombar no topo", "Pés longe demais (a posterior de coxa assume o trabalho)", "Barra direto sobre o osso do quadril, sem proteção"],
         q: "elevação pélvica hip thrust com barra em casa execução" },
+      { n: "Caminhada lateral com elástico", eq: "Mini band ou elástico do kit", s: "3", r: "12–15 passos por lado", d: 45, c: "Controlada", rpe: "7–8", j: "Lado a lado",
+        ele: "Elástico acima dos joelhos (mais leve para o joelho).",
+        ela: "Elástico nos tornozelos. Fortalece o glúteo médio, que costuma estar fraco em quem sente dor no quadril.",
+        f: "Sem elástico, ou elástico acima dos joelhos", p: "Elástico mais forte nos pés + agachamento mais baixo",
+        t: ["Semi-agachamento, tronco alto", "Passos curtos, sem deixar os pés se juntarem", "Joelhos apontando para a frente"],
+        e: ["Balançar o tronco de um lado para o outro", "Joelhos caindo para dentro"],
+        q: "caminhada lateral com mini band glúteo médio execução" },
       { n: "Coice de glúteo com elástico", eq: "Pilates board (cabo/banda) ou elástico", s: "3", r: "15 por perna", d: 45, c: "2-1-2", rpe: "7–8", j: "Lado a lado",
         ele: "2 séries bastam.",
-        ela: "3–4 séries. Foco no glúteo: segure 1 s no topo.",
+        eleC: "Lombar: não suba a perna acima da linha do quadril.",
+        ela: "3–4 séries, segurando 1 s no topo.",
         f: "Coice sem elástico, joelho dobrado", p: "Banda mais forte + pausa de 2 s no topo",
         t: ["Quatro apoios: mãos sob os ombros, joelhos sob o quadril", "Empurre o calcanhar para trás e para cima", "Abdômen firme e quadril parado"],
         e: ["Arquear a lombar para subir mais", "Girar o quadril", "Fazer rápido, sem controle"],
         q: "pilates board coice de glúteo", q2: "coice de glúteo com elástico quatro apoios execução" },
+      { n: "Agachamento isométrico na parede", eq: "Parede", s: "3", r: "30–45 s", d: 60, c: "Isometria", rpe: "7", j: "Juntos, lado a lado na parede",
+        ele: "Joelho dobrado a ~60° (meia altura), sem descer a 90°. Exercícios parados como este costumam aliviar a dor no joelho e fortalecer o quadríceps.",
+        eleC: "Se doer acima de 3/10, suba mais (menos dobra).",
+        ela: "Coxas paralelas ao chão (90°). Para progredir, segure um halter no colo.",
+        f: "Meia altura, 20 s", p: "90° com halter no colo, ou com uma perna estendida",
+        t: ["Costas inteiras apoiadas na parede", "Joelhos sobre os tornozelos", "Respiração normal"],
+        e: ["Joelhos passando à frente dos pés", "Prender o ar"],
+        q: "agachamento isométrico na parede wall sit execução" },
       { n: "Panturrilha unilateral em pé", eq: "Halter + degrau (ou anilha no chão)", s: "3", r: "15–20 por perna", d: 45, c: "2-2-2", rpe: "8", j: "Lado a lado",
         ele: "Halter de 8–10 kg na mão do mesmo lado.",
-        ela: "Halter de 4–6 kg.",
+        ela: "Halter de 6–8 kg.",
         f: "Bilateral, sem carga, segurando na parede", p: "Pausa de 3 s com a panturrilha alongada embaixo",
         t: ["Ponta do pé na borda do degrau", "Suba o máximo e segure 2 s", "Desça devagar até sentir alongar"],
         e: ["Quicar no fundo", "Dobrar o joelho para ajudar"],
         q: "panturrilha unilateral em pé no degrau com halter" },
       { n: "Prancha frontal", eq: "Apoios do pilates board ou tapete", s: "3", r: "30–45 s", d: 30, c: "Isometria", rpe: "7", j: "Juntos ao mesmo tempo, de frente um para o outro",
-        ele: "Avance até 60 s ou faça elevação alternada dos pés.",
+        ele: "30–45 s com glúteo contraído.",
+        eleC: "Se sentir a lombar, encurte para 20 s e aperte mais o glúteo.",
         ela: "30–45 s, com qualidade antes de tempo.",
         f: "Prancha com os joelhos no chão", p: "Prancha alta nos apoios com toque no ombro",
         t: ["Cotovelos embaixo dos ombros", "Glúteo e abdômen contraídos", "Respiração contínua, sem prender o ar"],
         e: ["Quadril caindo (lombar afunda)", "Quadril alto demais"],
         q: "prancha abdominal execução correta" },
       { n: "Dead bug (inseto morto)", eq: "Tapete", s: "3", r: "8 por lado", d: 30, c: "3-1-3", rpe: "6–7", j: "Juntos",
-        ele: "Segure 1 halter de 3–4 kg com os braços estendidos.",
-        ela: "Sem carga.",
+        ele: "Sem carga nas semanas 1–2; depois, 1 halter de 3–4 kg com os braços estendidos.",
+        ela: "Sem carga; depois, halter de 2–3 kg.",
         f: "Mover só as pernas", p: "Com halter + descida de 4 s",
         t: ["Lombar colada no chão o tempo todo", "Braço e perna opostos se afastam devagar", "Solte o ar ao estender"],
         e: ["Lombar desgrudando do chão", "Fazer com pressa"],
         q: "dead bug exercício abdominal execução" }
     ],
-    cardio: { t: "Bike ou esteira em Zona 2", min: "10–12 min", z: "Zona 2",
-      txt: "Ritmo de conversa: você fala frases completas. Revezem: um na bike, o outro em caminhada rápida na esteira (5,5–6,5 km/h). Se o tempo apertar, este bloco é o primeiro a sair." },
-    vc: { min: "5 min", itens: [
-      "Flexor do quadril em afundo ajoelhado: 30 s por lado",
+    cardio: { t: "Bike em Zona 2", min: "12–15 min", z: "Zona 2",
+      txt: "Ritmo de conversa. Ele: sempre na bike, que poupa o joelho. Ela: bike ou caminhada rápida na esteira (5,5–6,5 km/h)." },
+    vc: { min: "6–8 min", itens: [
+      "Flexor do quadril em afundo ajoelhado (almofada sob o joelho): 45 s por lado",
       "Quadríceps deitado de lado: 30 s por lado",
-      "Glúteo em figura 4, deitado: 30 s por lado",
+      "Glúteo em figura 4, deitado: 45 s por lado",
       "Panturrilha na parede: 30 s por lado",
+      "Joelhos ao peito, deitado, balançando suave: 45 s",
       "4 respirações lentas: inspire em 4 s, solte em 6 s"
     ]}
   },
   {
     id: "ter", nome: "Terça", curto: "Ter", foco: "Superiores A", tag: "Superior",
-    sub: "Peito, costas e ombros + core. Termina com intervalado na bike.",
-    dur: "55–60 min", junto: "Série alternada",
-    aq: { min: "6 min", itens: [
-      "3 min de bike leve",
-      "10 círculos de braço para frente e 10 para trás",
+    sub: "Peito, costas e ombros + core. Versão sem posições que irritam o ombro direito dele.",
+    dur: "65–70 min", junto: "Série alternada",
+    aq: { min: "10 min", itens: [
+      "4 min de bike leve",
+      MCGILL,
+      "10 círculos de braço, sem dor",
       "12 afastamentos de elástico (pull-apart)",
-      "10 rotações externas de ombro com elástico por lado",
+      "12 rotações externas de ombro com elástico por lado",
       "8 flexões inclinadas (mãos no sofá)",
       "8 deslizamentos de braço na parede (wall slide)"
     ]},
     ex: [
       { n: "Flexão de braço nos apoios", eq: "Pilates board (apoios de flexão)", s: "4", r: "6–15", d: 90, c: "3-1-1", rpe: "8", j: "Série alternada",
-        ele: "Flexão completa. Passou de 15 repetições? Eleve os pés no sofá.",
+        ele: "Flexão completa nos apoios. A pegada neutra dos apoios costuma poupar o ombro. Passou de 15? Eleve os pés.",
+        eleC: "Ombro direito: cotovelos a 45° e sem descer abaixo da linha do tronco se doer.",
         ela: "Flexão inclinada (mãos no sofá) ou com joelhos. Meta: 3 × 8 completas no chão em 4–8 semanas.",
         f: "Flexão na parede ou inclinada", p: "Pés elevados ou pausa de 2 s embaixo",
         t: ["Mãos um pouco além da largura dos ombros", "Corpo em linha da cabeça ao calcanhar", "Cotovelos a cerca de 45° do tronco"],
         e: ["Quadril caindo", "Cotovelos abertos a 90° (sobrecarrega o ombro)", "Amplitude pela metade"],
         q: "pilates board flexão de braço apoios", q2: "flexão de braço execução correta iniciante" },
-      { n: "Remada curvada com halteres", eq: "Halteres ou barra", s: "4", r: "10–12", d: 90, c: "2-1-3", rpe: "7–8", j: "Série alternada",
-        ele: "2 halteres de 8–10 kg ou barra de 16–20 kg.",
-        ela: "2 halteres de 4–6 kg.",
-        f: "Remada unilateral com a mão apoiada no sofá", p: "Pausa de 2 s com os cotovelos atrás + descida de 4 s",
-        t: ["Quadril para trás, tronco a ~45°, coluna neutra", "Puxe os cotovelos em direção ao quadril", "Aproxime as escápulas no final"],
+      { n: "Remada com halteres", eq: "Halteres + sofá", s: "4", r: "10–12", d: 90, c: "2-1-3", rpe: "7–8", j: "Série alternada",
+        ele: "Remada unilateral com mão e joelho apoiados no sofá, halter de 10–12 kg.",
+        eleC: "Lombar: não faça a remada curvada sem apoio. O apoio tira a carga da coluna.",
+        ela: "Remada curvada com 2 halteres de 5–6 kg, tronco a 45°. Com a lombar sensível, use a versão apoiada.",
+        f: "Remada unilateral apoiada com halter leve", p: "Pausa de 2 s com os cotovelos atrás + descida de 4 s",
+        t: ["Coluna neutra do início ao fim", "Puxe os cotovelos em direção ao quadril", "Aproxime as escápulas no final"],
         e: ["Arredondar as costas", "Usar impulso do tronco", "Encolher os ombros"],
-        q: "remada curvada com halteres execução correta" },
-      { n: "Supino no chão com halteres", eq: "Halteres + tapete", s: "3", r: "10–12", d: 75, c: "3-1-1", rpe: "7–8", j: "Lado a lado",
-        ele: "2 halteres de 8–10 kg, pausa de 1 s com o tríceps no chão.",
-        ela: "2 halteres de 3–5 kg.",
+        q: "remada unilateral com halter apoiado execução", q2: "remada curvada com halteres execução correta" },
+      { n: "Supino no chão, pegada neutra", eq: "Halteres + tapete", s: "3", r: "10–12", d: 75, c: "3-1-1", rpe: "7–8", j: "Lado a lado",
+        ele: "2 halteres de 8–10 kg, palmas viradas uma para a outra.",
+        eleC: "O chão limita a descida e protege o ombro. Pare se o ombro direito doer.",
+        ela: "2 halteres de 4–6 kg.",
         f: "Um halter segurado com as duas mãos", p: "Descida de 4 s + pausa de 2 s no chão",
         t: ["Joelhos dobrados, pés no chão", "Cotovelos a ~45° do tronco", "Toque leve do tríceps no chão, sem quicar"],
-        e: ["Cotovelos abertos a 90°", "Bater um halter no outro em cima", "Arquear demais a lombar"],
+        e: ["Cotovelos abertos a 90°", "Bater um halter no outro em cima", "Arquear a lombar"],
         q: "supino no chão com halteres floor press execução" },
       { n: "Remada sentada no pilates board", eq: "Pilates board (cabos/bandas)", s: "3", r: "12–15", d: 60, c: "2-1-2", rpe: "7–8", j: "Série alternada",
-        ele: "Banda mais forte ou cabo duplo.",
+        ele: "Banda forte. Se a lombar reclamar sentado, faça ajoelhado.",
         ela: "Banda média.",
         f: "Banda mais leve e amplitude menor", p: "Pausa de 3 s com os cotovelos atrás",
         t: ["Sente alto, com os joelhos levemente dobrados", "Puxe as alças até a linha das costelas", "Volte devagar, deixando as escápulas se afastarem"],
         e: ["Jogar o tronco para trás para puxar", "Ombros subindo em direção às orelhas"],
         q: "pilates board remada sentada elástico", q2: "remada sentada com elástico execução" },
-      { n: "Desenvolvimento sentado", eq: "Halteres + cadeira com encosto", s: "3", r: "10–12", d: 75, c: "2-1-2", rpe: "7–8", j: "Série alternada",
-        ele: "2 halteres de 6–8 kg.",
-        ela: "2 halteres de 2–4 kg.",
+      { n: "Desenvolvimento com pegada neutra", eq: "Halteres + cadeira com encosto", s: "3", r: "10–12", d: 75, c: "2-1-2", rpe: "7", j: "Série alternada",
+        ele: "2 halteres de 5–7 kg, palmas viradas uma para a outra, empurrando um pouco à frente da cabeça.",
+        eleC: "Histórico de bursite: só a amplitude sem dor. Se o ombro direito doer acima de 3/10, troque por 3 séries de flexão inclinada.",
+        ela: "2 halteres de 3–5 kg, sentada com as costas apoiadas para proteger a lombar.",
         f: "Alternado, um braço por vez", p: "Em pé, com descida de 3 s",
-        t: ["Halteres na linha das orelhas, cotovelos levemente à frente", "Suba sem travar o cotovelo", "Abdômen firme, sem arquear a lombar"],
-        e: ["Arquear as costas para empurrar", "Descer só até a metade"],
-        q: "desenvolvimento de ombro com halteres sentado execução" },
+        t: ["Halteres na linha das orelhas, levemente à frente", "Suba sem travar o cotovelo", "Abdômen firme, costas no encosto"],
+        e: ["Arquear as costas para empurrar", "Forçar amplitude com dor"],
+        q: "desenvolvimento de ombro com halteres pegada neutra sentado" },
       { n: "Crucifixo invertido", eq: "Halteres leves ou elástico", s: "3", r: "15", d: 45, c: "2-1-2", rpe: "7", j: "Lado a lado",
-        ele: "2 halteres de 3–4 kg.",
+        ele: "2 halteres de 3–4 kg, com o peito apoiado num encosto inclinado ou sentado com o tronco sobre as coxas (poupa a lombar).",
         ela: "2 halteres de 1–2 kg ou elástico leve.",
         f: "Pull-apart com elástico em pé", p: "Pausa de 2 s no topo",
-        t: ["Tronco inclinado, coluna neutra", "Braços levemente dobrados e fixos", "Abra os braços para os lados, como se afastasse as mãos"],
+        t: ["Coluna neutra", "Braços levemente dobrados e fixos", "Abra os braços para os lados, como se afastasse as mãos"],
         e: ["Usar carga pesada e balançar", "Encolher os ombros"],
         q: "crucifixo invertido com halteres execução" },
+      { n: "Rotação externa de ombro", eq: "Elástico preso na altura do cotovelo, ou halter leve deitado de lado", s: "3", r: "15 por lado", d: 30, c: "2-1-2", rpe: "6–7", j: "Lado a lado",
+        ele: "Prioridade para o ombro direito: 3 séries, halter de 1–2 kg deitado de lado ou elástico leve.",
+        ela: "2 séries com elástico leve.",
+        f: "Sem carga, deitado de lado", p: "Elástico mais forte + pausa de 2 s",
+        t: ["Cotovelo colado ao corpo (toalha enrolada entre braço e tronco)", "Gire o antebraço para fora, devagar", "Ombro longe da orelha"],
+        e: ["Afastar o cotovelo do corpo", "Usar carga pesada"],
+        q: "rotação externa de ombro com elástico execução fisioterapia" },
       { n: "Prancha lateral", eq: "Tapete", s: "3", r: "20–40 s por lado", d: 30, c: "Isometria", rpe: "7", j: "Juntos",
-        ele: "Até 45 s; depois, eleve a perna de cima.",
-        ela: "20–30 s; joelhos dobrados se precisar.",
-        f: "Prancha lateral com os joelhos apoiados", p: "Subir e descer o quadril 10 vezes",
+        ele: "Até 45 s. Ótima para a lombar porque trabalha o abdômen sem dobrar a coluna.",
+        ela: "20–40 s. Também fortalece o glúteo médio, que ajuda no quadril.",
+        f: "Prancha lateral com os joelhos apoiados", p: "Elevar a perna de cima",
         t: ["Cotovelo embaixo do ombro", "Corpo alinhado e quadril alto", "Pescoço neutro"],
         e: ["Quadril caindo", "Tronco girando para a frente"],
         q: "prancha lateral execução correta" }
     ],
     cardio: { t: "Bike: intervalado moderado", min: "12–16 min", z: "Zona 4 nos tiros",
-      txt: "3 min leve, depois tiros de 30 s forte (Zona 4, só dá para falar poucas palavras) com 60 s leve (Zona 1–2) entre eles, e 3 min leve no fim. Semana 1: 4 tiros · Semana 2: 6 · Semana 3: 8 · Semana 4: troque por 12 min em Zona 2. Façam um depois do outro na bike, ou um na bike e o outro na esteira subindo só a velocidade da caminhada nos tiros." },
-    vc: { min: "5 min", itens: [
-      "Peitoral no batente da porta: 30 s por lado",
-      "Dorsal: mãos no sofá, quadril para trás: 30 s",
+      txt: "3 min leve, depois tiros de 30 s forte (Zona 4, só dá para falar poucas palavras) com 60 s leve entre eles, e 3 min leve no fim. Semana 1: 4 tiros · Semana 2: 6 · Semana 3: 8 · Semana 4: troque por 12 min em Zona 2. Ele faz os tiros só na bike. Ela pode usar a bike ou subir a velocidade da caminhada na esteira. Façam um depois do outro, ou um na bike e outro na esteira." },
+    vc: { min: "6 min", itens: [
+      "Peitoral no batente da porta, braço abaixo da linha do ombro: 30 s por lado",
+      "Dorsal: mãos no sofá, quadril para trás: 45 s",
       "Ombro posterior, braço cruzado no peito: 30 s por lado",
-      "Tríceps acima da cabeça: 30 s por lado",
+      "Postura da criança: 45 s",
       "Respiração diafragmática deitado: 1 min"
     ]}
   },
   {
     id: "qua", nome: "Quarta", curto: "Qua", foco: "Recuperação ativa", tag: "Leve", rest: true, noLoad: true,
-    sub: "Cardio leve em Zona 2 + mobilidade. Ajuda a recuperar e a gastar energia sem cansar o corpo.",
-    dur: "40–45 min", junto: "Revezamento esteira/bike",
+    sub: "Cardio leve em Zona 2 + mobilidade de coluna e quadril.",
+    dur: "50–60 min", junto: "Revezamento esteira/bike",
     aq: { min: "3 min", itens: [
-      "2 min de caminhada lenta",
+      "2 min de caminhada ou bike bem leve",
       "Movimentos articulares: pescoço, ombros, quadril e tornozelos, 10 de cada"
     ]},
     ex: [
-      { n: "Caminhada ou bike em Zona 2", eq: "Esteira ou bike", s: "1", r: "25–30 min", d: 0, c: "Contínuo", rpe: "4–5", j: "Revezamento: um na esteira, o outro na bike; troquem na metade",
-        ele: "Caminhada rápida a 5,5–6,5 km/h ou bike leve.",
-        ela: "Caminhada rápida a 5–6 km/h ou bike leve.",
-        f: "Caminhada a 4–5 km/h por 20 min", p: "Alternar 3 min de caminhada rápida e 1 min de trote leve (só sem dor nos joelhos)",
-        t: ["Você precisa conseguir conversar em frases completas", "Passadas leves: a esteira é portátil, evite pisadas pesadas", "Postura alta, sem se pendurar no apoio"],
-        e: ["Transformar o dia leve em treino intenso", "Correr com dor articular"],
-        q: "caminhada na esteira zona 2 como fazer" },
-      { n: "Abertura torácica (open book)", eq: "Tapete", s: "2", r: "8 por lado", d: 20, c: "Lento", rpe: "2–3", j: "Juntos",
-        ele: "Segure 2 s no fim de cada giro.", ela: "Segure 2 s no fim de cada giro.",
+      { n: "Bike ou caminhada em Zona 2", eq: "Bike ou esteira", s: "1", r: "35–40 min", d: 0, c: "Contínuo", rpe: "4–5", j: "Revezamento: ele fica na bike; ela na esteira (ou trocam se ela preferir)",
+        ele: "Prefira a bike: o movimento sem impacto ajuda a nutrir a cartilagem do joelho. Na esteira, só caminhada, sem trote.",
+        ela: "Caminhada rápida a 5,5–6,5 km/h ou bike.",
+        f: "25 min", p: "Ele: 45 min de bike. Ela: alternar 3 min de caminhada rápida e 1 min de trote leve",
+        t: ["Você precisa conseguir conversar em frases completas", "Na bike, ajuste o banco: joelho quase estendido embaixo", "Na esteira portátil, passadas leves, sem pisadas pesadas"],
+        e: ["Transformar o dia leve em treino intenso", "Banco da bike baixo demais (força o joelho)"],
+        q: "como regular altura do banco da bicicleta ergométrica joelho" },
+      { n: "Abertura torácica (open book)", eq: "Tapete", s: "2", r: "8 por lado", d: 0, c: "Lento", rpe: "2–3", j: "Juntos",
+        ele: "Segure 2 s no fim de cada giro. Movimente o ombro direito só até onde for confortável.", ela: "Segure 2 s no fim de cada giro.",
         f: "Amplitude menor, com almofada sob a cabeça", p: "Segure 5 s e respire no fim do giro",
         t: ["Deitado de lado, joelhos dobrados a 90°", "Abra o braço de cima acompanhando com o olhar", "Joelhos colados no chão"],
         e: ["Joelhos se separando", "Forçar o ombro além do conforto"],
         q: "mobilidade torácica open book execução" },
-      { n: "Mobilidade de quadril 90/90", eq: "Tapete", s: "2", r: "6 por lado", d: 20, c: "Lento", rpe: "3", j: "Juntos",
-        ele: "Use as mãos no chão como apoio se precisar.", ela: "Use as mãos no chão como apoio se precisar.",
+      { n: "Mobilidade de quadril 90/90", eq: "Tapete", s: "2", r: "6 por lado", d: 0, c: "Lento", rpe: "3", j: "Juntos",
+        ele: "Mãos no chão como apoio. Se o joelho reclamar, abra menos o ângulo.", ela: "Ótimo para a dor no quadril. Segure 10 s em cada lado.",
         f: "Com as mãos apoiadas atrás do corpo", p: "Sem as mãos, tronco alto",
-        t: ["Sente com as duas pernas dobradas a 90°", "Gire os joelhos de um lado para o outro", "Tronco alto, sem pressa"],
+        t: ["Sente com as duas pernas dobradas", "Gire os joelhos de um lado para o outro", "Tronco alto, sem pressa"],
         e: ["Forçar o joelho com dor", "Prender a respiração"],
         q: "mobilidade de quadril 90 90 execução" },
-      { n: "Gato-camelo", eq: "Tapete", s: "2", r: "10", d: 20, c: "Lento", rpe: "2", j: "Juntos",
-        ele: "Movimento vértebra por vértebra.", ela: "Movimento vértebra por vértebra.",
+      { n: "Gato-camelo", eq: "Tapete", s: "2", r: "10", d: 0, c: "Lento", rpe: "2", j: "Juntos",
+        ele: "Movimento pequeno e sem dor. Serve para soltar a coluna, não para alongar.", ela: "Movimento vértebra por vértebra.",
         f: "Amplitude menor", p: "Pausa de 3 s em cada extremo",
-        t: ["Quatro apoios, mãos sob os ombros", "Arredonde e depois estenda a coluna devagar", "Respire: solta o ar ao arredondar"],
-        e: ["Movimento só do pescoço", "Pressa"],
+        t: ["Quatro apoios, mãos sob os ombros", "Arredonde e depois estenda a coluna devagar", "Solte o ar ao arredondar"],
+        e: ["Movimento só do pescoço", "Forçar os extremos"],
         q: "gato camelo mobilidade coluna" },
+      { n: "Alongamento do flexor do quadril", eq: "Tapete + almofada", s: "2", r: "45 s por lado", d: 0, c: "Estático", rpe: "3", j: "Juntos",
+        ele: "Almofada grossa sob o joelho de trás.", ela: "Importante para quem passa o dia em pé e inclinada sobre clientes.",
+        f: "Amplitude menor", p: "Braço do mesmo lado acima da cabeça",
+        t: ["Joelho de trás no chão, sobre uma almofada", "Encaixe o quadril e contraia o glúteo de trás", "Leve o corpo um pouco à frente, sem arquear"],
+        e: ["Arquear a lombar", "Forçar até doer"],
+        q: "alongamento flexor do quadril ajoelhado" },
       { n: "Alongamento de posterior com elástico", eq: "Elástico do pilates board ou toalha", s: "2", r: "30–45 s por perna", d: 0, c: "Estático", rpe: "3", j: "Juntos",
-        ele: "Perna de baixo estendida no chão.", ela: "Perna de baixo estendida no chão.",
-        f: "Perna de baixo dobrada", p: "Leve a perna para o lado após o alongamento frontal",
+        ele: "Deitado, perna de baixo dobrada para proteger a lombar.", ela: "Perna de baixo estendida no chão.",
+        f: "Perna de baixo dobrada", p: "Leve a perna para o lado depois do alongamento frontal",
         t: ["Deitado, elástico na sola do pé", "Joelho estendido sem travar", "Sinta alongar, sem dor"],
         e: ["Puxar até doer", "Tirar o quadril do chão"],
         q: "alongamento posterior de coxa deitado com elástico" },
-      { n: "Respiração 90/90", eq: "Tapete + sofá", s: "1", r: "2–3 min", d: 0, c: "4 s inspira, 6 s expira", rpe: "1", j: "Juntos",
-        ele: "Pés apoiados no sofá, joelhos e quadril a 90°.", ela: "Pés apoiados no sofá, joelhos e quadril a 90°.",
+      { n: "Respiração 90/90", eq: "Tapete + sofá", s: "1", r: "3 min", d: 0, c: "4 s inspira, 6 s expira", rpe: "1", j: "Juntos",
+        ele: "Pés apoiados no sofá, joelhos e quadril a 90°. Posição de alívio para a lombar.", ela: "Pés apoiados no sofá, joelhos e quadril a 90°.",
         f: "Sentado com apoio nas costas", p: "Expiração de 8 s",
         t: ["Mão no abdômen: ele sobe ao inspirar", "Costelas descem ao soltar o ar", "Ombros relaxados"],
         e: ["Respirar só com o peito", "Acelerar o ritmo"],
@@ -591,90 +636,104 @@ var DIAS = [
     ],
     cardio: null,
     vc: null,
-    nota: { t: "Hoje é para recuperar", txt: "A meta é sair melhor do que entrou. Se o corpo estiver muito dolorido, faça só a caminhada e a respiração." }
+    nota: { t: "Hoje é para recuperar", txt: "A meta é sair melhor do que entrou. Se a lombar ou o joelho estiverem sensíveis, faça só a bike e a respiração. Ela: se o quadril estiver dolorido depois do trabalho, dê prioridade ao 90/90 e ao flexor do quadril." }
   },
   {
     id: "qui", nome: "Quinta", curto: "Qui", foco: "Inferiores B", tag: "Pernas",
-    sub: "Posterior de coxa e glúteos + core. Dia pesado de pernas.",
-    dur: "55–60 min", junto: "Série alternada",
-    aq: { min: "6–7 min", itens: [
-      "3 min de bike leve",
-      "10 good mornings sem carga (mãos no peito)",
-      "8 pontes de glúteo unilaterais por lado",
-      "10 balanços de perna para a frente e para trás, por lado",
-      "8 afundos reversos sem carga",
+    sub: "Posterior de coxa e glúteos + core anti-rotação. Dobradiça de quadril com técnica rigorosa.",
+    dur: "65–75 min", junto: "Série alternada",
+    aq: { min: "10 min", itens: [
+      "5 min de bike leve",
+      MCGILL,
+      "10 dobradiças de quadril com um cabo de vassoura nas costas (cabeça, costas e quadril encostados no cabo)",
+      "10 pontes de glúteo",
+      "10 ostras com elástico por lado",
       "1 série leve do terra romeno (8 repetições)"
     ]},
     ex: [
-      { n: "Terra romeno (stiff)", eq: "Barra montada ou 2 halteres", s: "4", r: "10–12", d: 90, c: "3-1-1", rpe: "7–8", j: "Série alternada",
-        ele: "Barra de 18–20 kg (kit completo). Ficou fácil? Na semana 3, faça a versão unilateral.",
-        ela: "Barra ou halteres somando 10–16 kg.",
-        f: "Um halter leve, descendo só até os joelhos", p: "Terra romeno unilateral com halteres",
-        t: ["Joelhos levemente dobrados e fixos", "Leve o quadril para trás, com a carga rente às coxas", "Coluna neutra; pare quando sentir a posterior alongar"],
+      { n: "Terra romeno (stiff)", eq: "Barra montada ou 2 halteres", s: "4", r: "10–12", d: 90, c: "3-1-1", rpe: "7", j: "Série alternada: quem descansa observa se a coluna fica reta",
+        ele: "Semanas 1–2: halteres somando 10–12 kg, descendo só até logo abaixo dos joelhos. Semana 3: até 16–20 kg, se não houver dor.",
+        eleC: "Lombar: é o exercício que mais exige técnica de você. Coluna neutra do início ao fim. Em dia de lombar sensível, troque por elevação pélvica.",
+        ela: "Barra de 16–20 kg. Ensina a dobrar o quadril sem curvar a coluna, o que ajuda no dia a dia do trabalho.",
+        f: "Dobradiça com cabo de vassoura nas costas, sem carga", p: "Terra romeno unilateral com halteres",
+        t: ["Joelhos levemente dobrados e fixos", "Leve o quadril para trás, com a carga rente às coxas", "Pare quando sentir a posterior alongar ou a coluna querer curvar"],
         e: ["Arredondar as costas", "Dobrar demais os joelhos (vira agachamento)", "Descer além da sua mobilidade"],
         q: "stiff terra romeno com halteres execução correta" },
-      { n: "Agachamento sumô", eq: "Halter montado como kettlebell", s: "3", r: "12–15", d: 75, c: "3-1-1", rpe: "7–8", j: "Série alternada",
-        ele: "Halter de 10 kg com pausa de 2 s embaixo.",
-        ela: "Halter de 8–10 kg.",
+      { n: "Agachamento sumô na caixa", eq: "Halter (modo kettlebell) + sofá ou cadeira", s: "3", r: "12–15", d: 75, c: "3-1-1", rpe: "7–8", j: "Série alternada",
+        ele: "Halter de 10 kg, encostando de leve no sofá.",
+        eleC: "Joelho: amplitude sem dor. Pés um pouco mais abertos costumam incomodar menos.",
+        ela: "Halter de 10 kg, sem a caixa, com pausa de 2 s embaixo.",
         f: "Sumô sem carga, amplitude menor", p: "Descida de 4 s + 1½ repetição",
         t: ["Pés além da largura dos ombros, pontas para fora", "Empurre os joelhos para fora", "Tronco alto, halter pendurado entre as pernas"],
         e: ["Joelhos fechando", "Inclinar demais o tronco à frente"],
         q: "agachamento sumô com halter execução correta" },
-      { n: "Afundo reverso alternado", eq: "Halteres", s: "3", r: "10 por perna", d: 75, c: "2-1-1", rpe: "8", j: "Série alternada",
-        ele: "2 halteres de 8–10 kg.",
-        ela: "2 halteres de 4–6 kg. Passo um pouco mais longo para trabalhar mais glúteo.",
+      { n: "Afundo reverso alternado", eq: "Halteres", s: "3", r: "10 por perna", d: 75, c: "2-1-1", rpe: "7–8", j: "Série alternada",
+        ele: "Sem carga ou 2 halteres de 4–6 kg, amplitude curta. O afundo para trás costuma incomodar menos o joelho que o para a frente.",
+        eleC: "Se o joelho doer, troque por subida em degrau baixo.",
+        ela: "2 halteres de 6–8 kg. Passo um pouco mais longo para trabalhar mais glúteo.",
         f: "Afundo reverso sem carga, com a mão na parede", p: "Pé da frente sobre uma anilha ou degrau (déficit)",
         t: ["Passo para trás longo o bastante", "Joelho de trás desce em direção ao chão", "Volte empurrando o calcanhar da frente"],
         e: ["Tronco desabando para a frente", "Joelho da frente fechando para dentro"],
         q: "afundo reverso com halteres execução" },
       { n: "Flexora deslizante no pilates board", eq: "Pilates board (plataforma deslizante) ou toalha em piso liso", s: "3", r: "8–12", d: 60, c: "2-1-3", rpe: "8", j: "Série alternada",
-        ele: "Bilateral; avance para uma perna só.",
-        ela: "Bilateral, mantendo o quadril elevado o tempo todo.",
+        ele: "Bilateral, amplitude curta.",
+        eleC: "Se doer atrás do joelho, faça só a ponte segurando 20 s.",
+        ela: "Bilateral, mantendo o quadril elevado o tempo todo. Depois, uma perna só.",
         f: "Só a ponte de glúteo, sem deslizar", p: "Uma perna, ou volta lenta de 5 s",
         t: ["Calcanhares sobre a parte que desliza", "Suba o quadril e mantenha-o alto", "Puxe os calcanhares em direção ao glúteo e estenda devagar"],
         e: ["Deixar o quadril cair", "Insistir com câimbra: reduza a amplitude e alongue"],
         q: "pilates board flexora deslizante posterior de coxa", q2: "flexora com toalha deslizante no chão" },
       { n: "Elevação pélvica unilateral", eq: "Sofá + tapete (halter opcional)", s: "3", r: "10–12 por perna", d: 45, c: "2-2-2", rpe: "8", j: "Lado a lado",
-        ele: "2 séries, sem carga ou com 5 kg.",
-        ela: "3–4 séries, halter de 4–8 kg no quadril.",
+        ele: "2–3 séries, sem carga ou com 5 kg.",
+        ela: "3–4 séries, halter de 6–10 kg no quadril.",
         f: "Ponte de glúteo com as duas pernas, no chão", p: "Com halter + pausa de 3 s no topo",
         t: ["Perna livre dobrada e elevada", "Quadril nivelado, sem girar", "Contraia o glúteo no topo"],
         e: ["Subir arqueando a lombar", "Quadril girando para o lado da perna livre"],
         q: "elevação pélvica unilateral execução" },
+      { n: "Ostra com elástico", eq: "Mini band acima dos joelhos + tapete", s: "3", r: "15 por lado", d: 30, c: "2-1-2", rpe: "7–8", j: "Lado a lado",
+        ele: "2 séries.",
+        ela: "3–4 séries. Fortalece o glúteo médio, que costuma aliviar dores musculares no quadril.",
+        f: "Sem elástico", p: "Elástico forte + quadril elevado (ostra em prancha lateral)",
+        t: ["Deitado de lado, quadril e joelhos dobrados a ~45°", "Pés juntos; abra o joelho de cima sem girar o quadril para trás", "Pausa de 1 s no topo"],
+        e: ["Rolar o quadril para trás", "Fazer rápido"],
+        q: "ostra clamshell com elástico glúteo médio execução" },
+      { n: "Pallof press com elástico", eq: "Elástico preso em um móvel pesado ou na porta, na altura do peito", s: "3", r: "10 por lado", d: 30, c: "2-2-2", rpe: "7", j: "Série alternada",
+        ele: "Ótimo para a lombar: treina o abdômen a resistir à rotação sem mexer a coluna.",
+        ela: "Ajoelhada nas semanas 1–2, depois em pé.",
+        f: "Ajoelhado, elástico leve", p: "Em pé, mais longe do ponto de apoio",
+        t: ["Elástico na lateral do corpo, mãos no peito", "Empurre as mãos à frente sem deixar o tronco girar", "Segure 2 s e volte devagar"],
+        e: ["Girar o tronco", "Arquear a lombar"],
+        q: "pallof press com elástico execução" },
       { n: "Recolhimento de joelhos", eq: "Pilates board (plataforma deslizante) ou toalha", s: "3", r: "10–12", d: 45, c: "2-1-2", rpe: "7–8", j: "Juntos",
-        ele: "Ficou fácil? Faça o pike (quadril alto).",
-        ela: "Recolhimento curto, quadril estável.",
-        f: "Escalador lento no chão", p: "Pike deslizante",
+        ele: "Recolhimento curto e controlado.",
+        eleC: "Se a lombar afundar ou doer, troque por escalador lento.",
+        ela: "Recolhimento completo, quadril estável.",
+        f: "Escalador lento no chão", p: "Pike deslizante (quadril alto)",
         t: ["Mãos sob os ombros, prancha firme", "Traga os joelhos ao peito sem subir demais o quadril", "Volte devagar, sem deixar a lombar afundar"],
         e: ["Lombar afundando na volta", "Ombros passando à frente das mãos"],
-        q: "pilates board recolhimento de joelhos", q2: "abdominal recolhimento de joelhos com toalha deslizante" },
-      { n: "Perdigueiro (bird dog)", eq: "Tapete", s: "3", r: "8 por lado", d: 30, c: "2-2-2", rpe: "6", j: "Juntos",
-        ele: "Elástico leve no pé para mais tensão.",
-        ela: "Sem carga.",
-        f: "Mover só o braço ou só a perna", p: "Encostar cotovelo e joelho embaixo do tronco entre as repetições",
-        t: ["Quatro apoios, coluna neutra", "Estenda braço e perna opostos, como se crescesse", "Quadril não gira; segure 2 s"],
-        e: ["Arquear a lombar para subir a perna", "Fazer com pressa"],
-        q: "perdigueiro bird dog exercício execução" }
+        q: "pilates board recolhimento de joelhos", q2: "abdominal recolhimento de joelhos com toalha deslizante" }
     ],
-    cardio: { t: "Esteira em Zona 2", min: "12–15 min", z: "Zona 2",
-      txt: "Caminhada rápida, sem corrida: as pernas já trabalharam pesado. Revezem com a bike, se preferirem." },
-    vc: { min: "5 min", itens: [
-      "Posterior de coxa em pé, calcanhar no sofá: 30 s por lado",
+    cardio: { t: "Bike ou esteira em Zona 2", min: "12–15 min", z: "Zona 2",
+      txt: "Ele na bike. Ela em caminhada rápida na esteira, sem corrida: as pernas já trabalharam pesado." },
+    vc: { min: "6–8 min", itens: [
+      "Posterior de coxa deitado com elástico: 30 s por perna",
       "Adutores sentado (borboleta): 45 s",
-      "Glúteo em figura 4: 30 s por lado",
-      "Lombar: joelhos ao peito, deitado: 45 s",
+      "Glúteo em figura 4: 45 s por lado",
+      "Flexor do quadril em afundo ajoelhado: 45 s por lado",
+      "Joelhos ao peito, deitado: 45 s",
       "4 respirações lentas"
     ]}
   },
   {
     id: "sex", nome: "Sexta", curto: "Sex", foco: "Superiores B", tag: "Superior",
-    sub: "Costas, ombros e braços + core.",
-    dur: "50–55 min", junto: "Bi-set em dupla",
-    aq: { min: "6 min", itens: [
-      "3 min de bike leve",
-      "10 círculos de braço",
+    sub: "Costas, ombros e braços + core. Sem carga acima da cabeça para ele.",
+    dur: "60–70 min", junto: "Bi-set em dupla",
+    aq: { min: "10 min", itens: [
+      "4 min de bike leve",
+      MCGILL,
+      "10 círculos de braço, sem dor",
       "12 pull-aparts com elástico",
-      "10 rotações externas por lado",
+      "12 rotações externas por lado",
       "10 roscas leves + 10 extensões de tríceps leves"
     ]},
     ex: [
@@ -687,74 +746,86 @@ var DIAS = [
         q: "remada unilateral com halter apoiado execução" },
       { n: "Flexão fechada nos apoios", eq: "Pilates board (apoios)", s: "3", r: "6–12", d: 75, c: "3-0-1", rpe: "8", j: "Série alternada",
         ele: "Completa; pés elevados se passar de 12.",
+        eleC: "Ombro direito: se doer, faça inclinada (mãos no sofá).",
         ela: "Inclinada ou com joelhos.",
         f: "Na parede, com as mãos próximas", p: "Pés elevados + pausa embaixo",
         t: ["Mãos na largura dos ombros ou um pouco menos", "Cotovelos rentes ao corpo", "Prancha firme do início ao fim"],
         e: ["Abrir os cotovelos", "Quadril caindo"],
         q: "pilates board flexão pegada fechada", q2: "flexão de braço pegada fechada execução" },
       { n: "Pullover com halter no chão", eq: "Halter + tapete", s: "3", r: "12", d: 60, c: "3-1-2", rpe: "7", j: "Lado a lado",
-        ele: "Halter de 8–10 kg.",
-        ela: "Halter de 4–6 kg.",
+        ele: "Troque por remada no pilates board com pegada neutra, 3 × 12–15.",
+        eleC: "O pullover leva o ombro acima da cabeça com carga, posição que costuma irritar quem já teve bursite.",
+        ela: "Halter de 5–7 kg.",
         f: "Halter leve e amplitude curta", p: "Descida de 4 s",
-        t: ["Deitado, joelhos dobrados, lombar apoiada", "Braços quase estendidos; leve o halter atrás da cabeça só até onde o ombro permite", "Traga de volta usando as costas"],
+        t: ["Deitada, joelhos dobrados, lombar apoiada", "Braços quase estendidos; leve o halter atrás da cabeça só até onde o ombro permite", "Traga de volta usando as costas"],
         e: ["Arquear a lombar", "Passar da amplitude confortável do ombro"],
-        q: "pullover com halter deitado no chão execução" },
-      { n: "Elevação lateral", eq: "Halteres leves ou elástico", s: "3", r: "12–15", d: 45, c: "2-1-3", rpe: "8", j: "Lado a lado",
-        ele: "2 halteres de 4–6 kg.",
-        ela: "2 halteres de 1–3 kg.",
+        q: "pullover com halter deitado no chão execução", q2: "pilates board remada pegada neutra" },
+      { n: "Elevação lateral no plano da escápula", eq: "Halteres leves ou elástico", s: "3", r: "12–15", d: 45, c: "2-1-3", rpe: "8", j: "Lado a lado",
+        ele: "2 halteres de 3–5 kg, braços ~30° à frente do corpo, subindo só até 70–80°, polegar levemente para cima.",
+        eleC: "Pare abaixo da linha do ombro se o ombro direito doer. Nunca faça remada alta.",
+        ela: "2 halteres de 2–4 kg.",
         f: "Unilateral, segurando em um apoio", p: "Pausa de 1 s no topo + descida de 4 s",
-        t: ["Cotovelos levemente dobrados", "Suba até a linha do ombro, não acima", "Pense em levar as mãos para longe, não para cima"],
+        t: ["Cotovelos levemente dobrados", "Suba até perto da linha do ombro, não acima", "Pense em levar as mãos para longe, não para cima"],
         e: ["Balançar o tronco", "Encolher os ombros"],
-        q: "elevação lateral com halteres execução correta" },
+        q: "elevação lateral no plano da escápula com halteres execução" },
       { n: "Rosca direta", eq: "Halteres ou barra", s: "3", r: "10–12", d: 60, c: "2-1-3", rpe: "8", j: "Bi-set em dupla: um faz rosca enquanto o outro faz tríceps; depois troquem",
-        ele: "2 halteres de 8–10 kg ou barra de 14–18 kg.",
-        ela: "2 halteres de 3–5 kg.",
+        ele: "2 halteres de 8–10 kg. Com barra, use pegada confortável para o ombro.",
+        ela: "2 halteres de 4–6 kg.",
         f: "Rosca com elástico no board", p: "Rosca 21 ou descida de 4 s",
         t: ["Cotovelos colados ao corpo", "Suba sem balançar o tronco", "Desça até quase estender o braço"],
-        e: ["Jogar o corpo para trás", "Cotovelo indo para a frente"],
+        e: ["Jogar o corpo para trás (sobrecarrega a lombar)", "Cotovelo indo para a frente"],
         q: "rosca direta com halteres execução correta" },
       { n: "Tríceps francês", eq: "Halter", s: "3", r: "10–12", d: 60, c: "3-1-1", rpe: "8", j: "Bi-set em dupla com a rosca",
-        ele: "1 halter de 8–12 kg segurado com as duas mãos.",
-        ela: "1 halter de 3–6 kg.",
-        f: "Extensão de tríceps com elástico do board", p: "Tríceps deitado (testa) com halteres",
-        t: ["Cotovelos apontando para cima, perto da cabeça", "Desça o halter atrás da cabeça com controle", "Abdômen firme, sem arquear a lombar"],
+        ele: "Troque por tríceps testa deitado no chão com 2 halteres de 5–7 kg, pegada neutra.",
+        eleC: "Evita levar o ombro acima da cabeça com carga.",
+        ela: "1 halter de 4–6 kg, sentada com as costas apoiadas.",
+        f: "Extensão de tríceps com elástico do board", p: "Descida de 4 s",
+        t: ["Cotovelos apontando para cima, perto da cabeça", "Desça o halter de forma controlada", "Abdômen firme, sem arquear a lombar"],
         e: ["Abrir os cotovelos", "Arquear a lombar"],
-        q: "tríceps francês com halter execução correta" },
+        q: "tríceps francês com halter execução correta", q2: "tríceps testa com halteres deitado no chão" },
+      { n: "Pull-apart com elástico", eq: "Elástico do kit", s: "3", r: "15–20", d: 30, c: "2-1-2", rpe: "7", j: "Lado a lado",
+        ele: "Elástico leve, braços na altura do peito. Bom para a postura e para o ombro.",
+        ela: "Elástico leve.",
+        f: "Elástico mais fraco, amplitude menor", p: "Pausa de 2 s com os braços abertos",
+        t: ["Braços estendidos à frente, na altura do peito", "Abra o elástico aproximando as escápulas", "Volte devagar"],
+        e: ["Encolher os ombros", "Arquear a lombar"],
+        q: "pull apart com elástico execução" },
       { n: "Prancha com toque no ombro", eq: "Apoios do pilates board ou tapete", s: "3", r: "10 por lado", d: 30, c: "Lento", rpe: "7", j: "Juntos, de frente um para o outro",
-        ele: "Pés juntos (mais difícil).",
-        ela: "Pés afastados (mais estável).",
+        ele: "Pés afastados (mais estável).",
+        ela: "Pés afastados; aproxime os pés quando ficar fácil.",
         f: "Com os joelhos no chão", p: "Pés juntos + toque lento de 2 s",
         t: ["Pés afastados dão mais estabilidade", "Quadril parado, sem balançar", "Toque o ombro oposto devagar"],
         e: ["Quadril balançando de um lado para o outro", "Prender a respiração"],
         q: "prancha com toque no ombro execução" }
     ],
-    cardio: { t: "Bike em Zona 2", min: "12–15 min", z: "Zona 2",
-      txt: "Pedalada contínua em ritmo de conversa. Quem terminar o bi-set primeiro começa a pedalar; o outro usa a esteira." },
-    vc: { min: "5 min", itens: [
-      "Peitoral no batente da porta: 30 s por lado",
-      "Dorsal: mãos no sofá, quadril para trás: 30 s",
+    cardio: { t: "Bike em Zona 2", min: "15 min", z: "Zona 2",
+      txt: "Pedalada contínua em ritmo de conversa. Quem terminar o bi-set primeiro começa a pedalar; o outro usa a esteira ou espera a vez." },
+    vc: { min: "6 min", itens: [
+      "Peitoral no batente da porta, braço abaixo da linha do ombro: 30 s por lado",
+      "Dorsal: mãos no sofá, quadril para trás: 45 s",
       "Bíceps com a mão na parede: 30 s por lado",
-      "Tríceps acima da cabeça: 30 s por lado",
+      "Ombro posterior, braço cruzado no peito: 30 s por lado",
       "Pescoço, inclinação lateral suave: 20 s por lado"
     ]}
   },
   {
     id: "sab", nome: "Sábado", curto: "Sáb", foco: "Circuito em dupla", tag: "Full body",
     sub: "Corpo todo em intensidade moderada + cardio. Carga leve: ontem foi dia de superiores.",
-    dur: "45–50 min", junto: "Circuito em dupla",
-    aq: { min: "6 min", itens: [
-      "3 min de caminhada na esteira ou bike leve",
-      "10 agachamentos livres",
-      "10 good mornings sem carga",
+    dur: "60–65 min", junto: "Circuito em dupla",
+    aq: { min: "10 min", itens: [
+      "4 min de bike ou caminhada leve",
+      MCGILL,
+      "10 agachamentos livres até o sofá",
+      "10 dobradiças de quadril sem carga",
       "10 pull-aparts com elástico",
-      "8 flexões inclinadas",
-      "20 s de polichinelo sem salto (passo lateral)"
+      "8 flexões inclinadas"
     ]},
-    intro: "6 estações, 40 s de trabalho + 20 s para trocar. Pausa de 90 s entre rodadas. Um começa na estação 1 e o outro na 4; avancem juntos. Rodadas: Semana 1: 3 · Semanas 2 e 3: 4 · Semana 4: 2. RPE 6–7.",
+    intro: "6 estações, 40 s de trabalho + 20 s para trocar. Pausa de 90 s entre rodadas. Um começa na estação 1 e o outro na 4; avancem juntos. Rodadas: Semana 1: 3 · Semanas 2 e 3: 4 · Semana 4: 2. RPE 6–7. Velocidade controlada: não é corrida contra o relógio.",
     ex: [
       { n: "Agachamento com desenvolvimento", eq: "Halteres", s: "3–4 rodadas", r: "40 s", d: 20, c: "Controlada", rpe: "6–7", j: "Circuito em dupla",
-        ele: "2 halteres de 5–6 kg.",
-        ela: "2 halteres de 2–3 kg.",
+        ele: "Troque por agachamento goblet na caixa (8–10 kg), sem o desenvolvimento.",
+        eleC: "Protege o ombro direito e o joelho.",
+        ela: "2 halteres de 3–4 kg.",
         f: "Agachamento com halteres nos ombros, sem empurrar", p: "Halteres mais pesados",
         t: ["Agache com os halteres apoiados nos ombros", "Use o impulso da subida para empurrar acima da cabeça", "Abdômen firme, sem arquear no topo"],
         e: ["Arquear a lombar no topo", "Joelhos para dentro"],
@@ -767,39 +838,40 @@ var DIAS = [
         e: ["Jogar o tronco para trás", "Encolher os ombros"],
         q: "pilates board remada elástico", q2: "remada com elástico execução" },
       { n: "Swing com halter", eq: "Halter montado como kettlebell", s: "3–4 rodadas", r: "40 s", d: 20, c: "Explosiva no quadril", rpe: "7", j: "Circuito em dupla",
-        ele: "10–12 kg.",
-        ela: "6–8 kg.",
-        f: "Terra romeno com halter, sem balanço", p: "Mais carga ou swing com uma mão",
+        ele: "Troque por elevação pélvica com halter de 10 kg no quadril.",
+        eleC: "Movimentos balísticos de quadril não são indicados para quem já teve travamentos lombares.",
+        ela: "Halter de 8–10 kg. Só depois de dominar o terra romeno; antes disso, faça terra romeno leve nesta estação.",
+        f: "Terra romeno com halter, sem balanço", p: "Swing com uma mão",
         t: ["É um movimento de quadril (dobradiça), não um agachamento", "Os braços só guiam; o glúteo projeta o halter até a altura do peito", "Coluna neutra e glúteo contraído no topo"],
         e: ["Levantar com os braços e ombros", "Arredondar as costas", "Usar o halter sem conferir as travas das anilhas"],
         q: "kettlebell swing execução correta iniciante" },
       { n: "Flexão nos apoios", eq: "Pilates board (apoios)", s: "3–4 rodadas", r: "40 s", d: 20, c: "Ritmo próprio", rpe: "7", j: "Circuito em dupla",
-        ele: "Completa.",
+        ele: "Completa, parando 2 repetições antes de perder a forma.",
         ela: "Inclinada ou com joelhos.",
         f: "Flexão na parede", p: "Pés elevados",
         t: ["Corpo em linha", "Cotovelos a ~45°", "Pare 2 repetições antes de perder a forma"],
         e: ["Quadril caindo", "Amplitude curta"],
         q: "flexão de braço execução correta iniciante" },
-      { n: "Afundo alternado", eq: "Peso corporal ou halteres leves", s: "3–4 rodadas", r: "40 s", d: 20, c: "2-0-1", rpe: "6–7", j: "Circuito em dupla",
-        ele: "2 halteres de 4–6 kg.",
-        ela: "Sem carga ou 2 halteres de 2–3 kg.",
-        f: "Afundo parado com apoio", p: "Afundo com halteres mais pesados",
-        t: ["Passo firme à frente", "Joelho de trás desce em direção ao chão", "Tronco alto"],
+      { n: "Afundo reverso alternado", eq: "Peso corporal ou halteres leves", s: "3–4 rodadas", r: "40 s", d: 20, c: "2-0-1", rpe: "6–7", j: "Circuito em dupla",
+        ele: "Sem carga, amplitude curta. Se o joelho reclamar, faça ponte de glúteo nesta estação.",
+        ela: "2 halteres de 3–4 kg.",
+        f: "Afundo reverso com apoio na parede", p: "Halteres mais pesados",
+        t: ["Passo firme para trás", "Joelho de trás desce em direção ao chão", "Tronco alto"],
         e: ["Joelho da frente fechando para dentro", "Passo curto demais"],
-        q: "afundo alternado execução correta" },
+        q: "afundo reverso alternado execução correta" },
       { n: "Escalador lento", eq: "Apoios do pilates board ou tapete", s: "3–4 rodadas", r: "40 s", d: 20, c: "Controlada", rpe: "7", j: "Circuito em dupla",
-        ele: "Ritmo moderado.",
-        ela: "Ritmo lento e controlado.",
+        ele: "Ritmo lento, quadril firme.",
+        ela: "Ritmo moderado.",
         f: "Com as mãos no sofá (inclinado)", p: "Joelho em direção ao cotovelo oposto",
         t: ["Mãos sob os ombros", "Quadril na linha do corpo", "Respiração ritmada"],
-        e: ["Quadril alto demais", "Pés batendo forte no chão"],
+        e: ["Quadril alto demais", "Lombar afundando"],
         q: "escalador mountain climber execução correta" }
     ],
-    cardio: { t: "Revezamento esteira e bike", min: "10–12 min", z: "Zona 2–3",
-      txt: "5 min na bike + 5 min na esteira, trocando de aparelho na metade. Termine com 2 min bem leves." },
-    vc: { min: "5 min", itens: [
-      "Flexor do quadril em afundo ajoelhado: 30 s por lado",
-      "Posterior de coxa sentado: 45 s",
+    cardio: { t: "Cardio lado a lado", min: "15 min", z: "Zona 2–3",
+      txt: "Ele na bike; ela na esteira (caminhada rápida, ou trote leve se estiver confortável). 5 min em Zona 2, 7 min em Zona 3, 3 min leves." },
+    vc: { min: "6 min", itens: [
+      "Flexor do quadril em afundo ajoelhado: 45 s por lado",
+      "Posterior de coxa deitado com elástico: 30 s por perna",
       "Peitoral no batente da porta: 30 s por lado",
       "Postura da criança: 45 s",
       "4 respirações lentas"
@@ -808,35 +880,35 @@ var DIAS = [
   {
     id: "dom", nome: "Domingo", curto: "Dom", foco: "Recuperação e check-in", tag: "Leve", rest: true, noLoad: true,
     sub: "Caminhada leve, mobilidade e registro semanal do progresso.",
-    dur: "30–45 min", junto: "Caminhada juntos",
+    dur: "45–60 min", junto: "Caminhada juntos",
     aq: { min: "3 min", itens: ["Comece com 3 min de caminhada bem leve"] },
     ex: [
-      { n: "Caminhada leve", eq: "Esteira ou rua", s: "1", r: "20–40 min", d: 0, c: "Contínuo", rpe: "3–4", j: "Juntos, na rua ou revezando a esteira",
-        ele: "Zona 1–2.", ela: "Zona 1–2.",
-        f: "15 min", p: "40 min em Zona 2",
+      { n: "Caminhada leve", eq: "Esteira, rua ou bike", s: "1", r: "30–45 min", d: 0, c: "Contínuo", rpe: "3–4", j: "Juntos, na rua ou revezando esteira e bike",
+        ele: "Terreno plano, tênis com bom amortecimento. Se o joelho incomodar, troque por bike.", ela: "Zona 1–2.",
+        f: "20 min", p: "45 min em Zona 2",
         t: ["Conversa fácil o tempo todo", "Passada natural", "Ao ar livre é ainda melhor para a cabeça"],
         e: ["Acelerar para compensar a semana", "Ignorar dor nos pés ou joelhos"],
         q: "caminhada leve recuperação ativa benefícios" },
       { n: "Mobilidade de tornozelo na parede", eq: "Parede", s: "2", r: "10 por lado", d: 0, c: "Lento", rpe: "2", j: "Juntos",
-        ele: "Pé a um palmo da parede.", ela: "Pé a um palmo da parede.",
+        ele: "Tornozelo com boa mobilidade tira carga do joelho no agachamento.", ela: "Pé a um palmo da parede.",
         f: "Pé mais perto da parede", p: "Pé mais longe, calcanhar sempre no chão",
         t: ["Leve o joelho em direção à parede", "Calcanhar não sai do chão", "Joelho alinhado com o segundo dedo"],
         e: ["Calcanhar levantando", "Joelho caindo para dentro"],
         q: "mobilidade de tornozelo joelho na parede" },
-      { n: "Alongamento do flexor do quadril", eq: "Tapete", s: "2", r: "45 s por lado", d: 0, c: "Estático", rpe: "3", j: "Juntos",
-        ele: "Contraia o glúteo da perna de trás.", ela: "Contraia o glúteo da perna de trás.",
+      { n: "Alongamento do flexor do quadril", eq: "Tapete + almofada", s: "2", r: "45 s por lado", d: 0, c: "Estático", rpe: "3", j: "Juntos",
+        ele: "Almofada grossa sob o joelho de trás.", ela: "Contraia o glúteo da perna de trás.",
         f: "Amplitude menor", p: "Braço do mesmo lado acima da cabeça",
         t: ["Joelho de trás no chão, sobre uma almofada", "Encaixe o quadril e contraia o glúteo", "Leve o corpo um pouco à frente"],
         e: ["Arquear a lombar", "Forçar até doer"],
         q: "alongamento flexor do quadril ajoelhado" },
       { n: "Rotação torácica deitado", eq: "Tapete", s: "2", r: "8 por lado", d: 0, c: "Lento", rpe: "2", j: "Juntos",
-        ele: "Segure 2 s no fim do giro.", ela: "Segure 2 s no fim do giro.",
+        ele: "Giro curto e sem dor; a lombar não deve torcer.", ela: "Segure 2 s no fim do giro.",
         f: "Amplitude menor", p: "Segure 5 s respirando",
         t: ["Joelhos juntos e dobrados", "Gire o tronco com o braço", "Respire fundo no fim"],
         e: ["Joelhos se separando", "Forçar o ombro"],
         q: "rotação torácica deitado mobilidade" },
       { n: "Postura da criança", eq: "Tapete", s: "2", r: "60 s", d: 0, c: "Respiração lenta", rpe: "1", j: "Juntos",
-        ele: "Joelhos afastados se o quadril pedir.", ela: "Joelhos afastados se o quadril pedir.",
+        ele: "Almofada sob o quadril se os joelhos reclamarem.", ela: "Joelhos afastados se o quadril pedir.",
         f: "Almofada sob o quadril", p: "Mãos para um lado e depois para o outro",
         t: ["Quadril em direção aos calcanhares", "Braços longos à frente", "Respire nas costas"],
         e: ["Forçar os joelhos", "Prender a respiração"],
@@ -844,12 +916,12 @@ var DIAS = [
     ],
     cardio: null,
     vc: null,
-    nota: { t: "Check-in de domingo", txt: "Pesem-se em jejum 3 a 4 vezes na semana e usem a média, não um dia isolado. Meçam a cintura na altura do umbigo. Fotos de frente, lado e costas a cada 2 semanas, com a mesma luz. Deem uma nota de 0 a 10 para sono, energia e dores. Força subindo + cintura caindo = recomposição funcionando, mesmo que a balança mude pouco." }
+    nota: { t: "Check-in de domingo", txt: "Pesem-se em jejum 3 a 4 vezes na semana e usem a média, não um dia isolado. Meçam a cintura na altura do umbigo. Fotos de frente, lado e costas a cada 2 semanas, com a mesma luz. Deem uma nota de 0 a 10 para sono, energia e dores (ele: joelho, lombar e ombro; ela: lombar e quadril). Dor subindo duas semanas seguidas é sinal para reduzir a carga e procurar avaliação." }
   }
 ];
 
 /* ===================== ARMAZENAMENTO ===================== */
-var KEY = "treino-casal-v1";
+var KEY = "treino-casal-v2";
 var state = { week: 1, theme: "auto", done: {}, load: {} };
 var storageOK = true;
 
@@ -963,7 +1035,8 @@ function exCard(d, ex, i) {
     "<div><dt>Cadência</dt><dd>" + esc(ex.c) + "</dd></div>" +
     "<div><dt>RPE</dt><dd>" + esc(ex.rpe) + "</dd></div></dl>";
   if (ex.j) h += '<div class="chips"><span class="chip together">Juntos · ' + esc(ex.j) + "</span>" + (sets.adj ? '<span class="chip">Séries ajustadas para a semana ' + state.week + " (original: " + esc(ex.s) + ")</span>" : "") + "</div>";
-  h += '<div class="who"><div class="ele"><b>Ele</b>' + esc(ex.ele) + '</div><div class="ela"><b>Ela</b>' + esc(ex.ela) + "</div></div>";
+  h += '<div class="who"><div class="ele"><b>Ele</b>' + esc(ex.ele) + (ex.eleC ? '<p class="careful"><strong>Atenção:</strong> ' + esc(ex.eleC) + "</p>" : "") +
+    '</div><div class="ela"><b>Ela</b>' + esc(ex.ela) + (ex.elaC ? '<p class="careful"><strong>Atenção:</strong> ' + esc(ex.elaC) + "</p>" : "") + "</div></div>";
   h += '<div class="levels"><div><b>Mais fácil</b>' + esc(ex.f) + "</div><div><b>Mais difícil</b>" + esc(ex.p) + "</div></div>";
   if (!d.noLoad) {
     var pe = prev[id + ":ele"], pa = prev[id + ":ela"];
@@ -1028,54 +1101,60 @@ var PAGES = {};
 PAGES.guia = function () {
   return '<section class="page">' +
   '<div><div class="eyebrow">Como usar</div><h2>Guia da rotina</h2></div>' +
-  '<p class="lead">Escolha a semana do ciclo no topo, abra o dia e marque cada bloco ao terminar. As cargas ficam salvas por semana, e a carga da semana anterior aparece dentro do campo como referência.</p>' +
-  '<div class="panel warn"><h3>Hipóteses assumidas</h3><ul>' +
-  "<li>Os dois são iniciantes ou intermediários, sem lesões nem restrições médicas.</li>" +
-  "<li>Sessões de 45–60 min, no horário que for melhor para vocês.</li>" +
-  "<li>Kit de halteres com 20 kg no total: dá para montar 2 halteres de até ~10 kg cada, 1 halter de até ~16 kg ou uma barra de até ~20 kg.</li>" +
-  "<li>Há tapete ou piso confortável. Se não houver, use um cobertor dobrado nos exercícios de chão.</li>" +
-  "<li>Se alguma dessas hipóteses não valer para vocês, ajuste cargas e exercícios (ou peça uma nova versão).</li></ul></div>" +
+  '<p class="lead">Escolha a semana do ciclo no topo, abra o dia e marque cada bloco ao terminar. As cargas ficam salvas por semana, e a carga da semana anterior aparece dentro do campo como referência. Nos cartões, a caixa “Atenção” traz os ajustes de segurança de cada um.</p>' +
+  '<div class="grid2">' +
+  '<div class="panel"><h3 class="ele-t">Ele · 30 anos · 1,65 m · 74 kg</h3><ul>' +
+  "<li><b>Joelho com desgaste:</b> agachamentos até uma caixa (sofá), afundos curtos e para trás, isometria na parede e muita bike. Sem corrida e sem saltos.</li>" +
+  "<li><b>Lombar com 4 travamentos:</b> remadas sempre apoiadas, sem swing, terra romeno com carga e amplitude progressivas, core que trabalha sem dobrar a coluna (bloco McGill em todo aquecimento).</li>" +
+  "<li><b>Histórico de bursite no ombro direito:</b> pegada neutra, nada de carga acima da cabeça na sexta e no sábado, elevação lateral até 70–80°, rotação externa 2 vezes por semana.</li>" +
+  "<li><b>Cardio:</b> bike como aparelho principal; esteira só para caminhada.</li></ul></div>" +
+  '<div class="panel"><h3 class="ela-t">Ela · 25 anos · 1,67 m · 75 kg</h3><ul>' +
+  "<li><b>Dor lombar do trabalho:</b> treino de dobradiça de quadril (terra romeno), prancha lateral e Pallof para a coluna aguentar melhor as horas em pé e inclinada.</li>" +
+  "<li><b>Dor muscular no quadril:</b> glúteo médio 2 vezes por semana (caminhada lateral, ostra, prancha lateral) e mobilidade do quadril nos dias leves.</li>" +
+  "<li><b>Ênfase:</b> mais séries de glúteos e pernas, carga máxima do kit na elevação pélvica.</li>" +
+  "<li><b>Cardio:</b> bike ou esteira; trote leve permitido nos dias de Zona 2 se estiver confortável.</li></ul></div></div>" +
+  '<div class="panel warn"><h3>Dia de coluna sensível</h3><p>Acordou com a lombar travando ou dolorida? Não treine pesado nesse dia. Troque o treino por: 15–20 min de bike leve, bloco de coluna McGill, caminhada curta e respiração 90/90. Volte ao plano normal quando a dor estiver em até 2/10. Evite também treinar na primeira hora depois de acordar: os discos da coluna ficam mais cheios de líquido e mais sensíveis a esforço nesse período.</p></div>' +
   '<div class="panel"><h3>A semana em uma tabela</h3><div class="tablewrap"><table><thead><tr><th>Dia</th><th>Foco</th><th>Grupos</th><th>Intensidade</th><th>Juntos</th></tr></thead><tbody>' +
-  "<tr><td><b>Seg</b></td><td>Inferiores A</td><td>Quadríceps, glúteos, panturrilha, core</td><td>Alta</td><td>Série alternada</td></tr>" +
-  "<tr><td><b>Ter</b></td><td>Superiores A</td><td>Peito, costas, ombros, core + HIIT</td><td>Alta</td><td>Série alternada</td></tr>" +
+  "<tr><td><b>Seg</b></td><td>Inferiores A</td><td>Quadríceps, glúteos, glúteo médio, panturrilha, core</td><td>Alta</td><td>Série alternada</td></tr>" +
+  "<tr><td><b>Ter</b></td><td>Superiores A</td><td>Peito, costas, ombros, manguito, core + HIIT na bike</td><td>Alta</td><td>Série alternada</td></tr>" +
   "<tr><td><b>Qua</b></td><td>Recuperação ativa</td><td>Cardio Zona 2 + mobilidade</td><td>Leve</td><td>Revezamento</td></tr>" +
-  "<tr><td><b>Qui</b></td><td>Inferiores B</td><td>Posterior de coxa, glúteos, core</td><td>Alta</td><td>Série alternada</td></tr>" +
+  "<tr><td><b>Qui</b></td><td>Inferiores B</td><td>Posterior de coxa, glúteos, core anti-rotação</td><td>Alta</td><td>Série alternada</td></tr>" +
   "<tr><td><b>Sex</b></td><td>Superiores B</td><td>Costas, ombros, braços, core</td><td>Alta</td><td>Bi-set em dupla</td></tr>" +
   "<tr><td><b>Sáb</b></td><td>Circuito</td><td>Corpo todo + cardio</td><td>Moderada</td><td>Circuito em dupla</td></tr>" +
   "<tr><td><b>Dom</b></td><td>Recuperação + check-in</td><td>Caminhada e mobilidade</td><td>Leve</td><td>Lado a lado</td></tr>" +
-  "</tbody></table></div><p>Cada grupo muscular recebe estímulo forte 2 vezes por semana, sempre com pelo menos 1 dia de intervalo entre os dias pesados do mesmo grupo. O sábado usa cargas leves e serve como estímulo extra e gasto calórico.</p></div>" +
+  "</tbody></table></div><p>Cada grupo muscular recebe estímulo forte 2 vezes por semana, com pelo menos 1 dia de intervalo entre os dias pesados do mesmo grupo. Os dias de treino duram 60–75 min: 10 min de aquecimento, 40–45 min de força, 12–15 min de cardio e 6–8 min de volta à calma.</p></div>" +
   '<div class="grid2">' +
   '<div class="panel"><h3>Como ler o cartão</h3><ul>' +
   "<li><b>Séries × Reps:</b> 4 × 10–12 = 4 séries de 10 a 12 repetições.</li>" +
-  "<li><b>Cadência 3-1-1:</b> 3 s descendo, 1 s de pausa, 1 s subindo. Descer devagar compensa a carga limitada.</li>" +
+  "<li><b>Cadência 3-1-1:</b> 3 s descendo, 1 s de pausa, 1 s subindo. Descer devagar compensa a carga limitada e protege as articulações.</li>" +
   "<li><b>Descanso:</b> toque no botão verde para iniciar o temporizador.</li>" +
-  "<li><b>Ele / Ela:</b> carga e foco sugeridos para cada um.</li></ul></div>" +
+  "<li><b>Ele / Ela:</b> carga e foco sugeridos. <b>Atenção:</b> ajuste de segurança obrigatório.</li></ul></div>" +
   '<div class="panel"><h3>RPE: esforço de 1 a 10</h3><ul>' +
   "<li><b>RPE 6:</b> sobrariam 4 repetições.</li>" +
   "<li><b>RPE 7:</b> sobrariam 3 repetições.</li>" +
   "<li><b>RPE 8:</b> sobrariam 2. Esse é o alvo da maioria das séries.</li>" +
-  "<li><b>RPE 9:</b> sobraria 1. Use só na última série, na semana 3.</li>" +
-  "<li><b>RPE 10:</b> falha total. Não é necessário nesta rotina.</li></ul></div></div>" +
-  '<div class="panel"><h3>Zonas de cardio em linguagem simples</h3><div class="tablewrap"><table><thead><tr><th>Zona</th><th>Como se sente</th><th>Teste da fala</th><th>Esforço</th><th>Para quê</th></tr></thead><tbody>' +
-  "<tr><td><b>Zona 1</b></td><td>Muito leve</td><td>Fala e até canta</td><td>2–3/10</td><td>Aquecimento e recuperação</td></tr>" +
-  "<tr><td><b>Zona 2</b></td><td>Leve a moderado, sustentável</td><td>Conversa em frases completas</td><td>4–5/10</td><td>Base aeróbica, gasto de gordura, recuperação</td></tr>" +
-  "<tr><td><b>Zona 3</b></td><td>Moderado, respiração acelerada</td><td>Frases curtas</td><td>6–7/10</td><td>Condicionamento</td></tr>" +
-  "<tr><td><b>Zona 4</b></td><td>Forte</td><td>Só poucas palavras</td><td>8–9/10</td><td>Tiros curtos de 20–30 s</td></tr>" +
-  "</tbody></table></div><p>Quem usa relógio pode estimar: frequência cardíaca máxima ≈ 208 − 0,7 × idade. A Zona 2 fica em torno de 60–70% desse valor. É uma estimativa; o teste da fala funciona bem.</p></div>" +
+  "<li><b>RPE 9:</b> sobraria 1. Só na última série, na semana 3, e nunca nos exercícios com “Atenção” para lombar ou joelho.</li>" +
+  "<li><b>RPE 10:</b> falha total. Não é usado nesta rotina.</li></ul></div></div>" +
+  '<div class="panel"><h3>Zonas de cardio em linguagem simples</h3><div class="tablewrap"><table><thead><tr><th>Zona</th><th>Como se sente</th><th>Teste da fala</th><th>Esforço</th><th>Ele (bpm)</th><th>Ela (bpm)</th></tr></thead><tbody>' +
+  "<tr><td><b>Zona 1</b></td><td>Muito leve</td><td>Fala e até canta</td><td>2–3/10</td><td>até 112</td><td>até 114</td></tr>" +
+  "<tr><td><b>Zona 2</b></td><td>Leve a moderado, sustentável</td><td>Conversa em frases completas</td><td>4–5/10</td><td>112–131</td><td>114–133</td></tr>" +
+  "<tr><td><b>Zona 3</b></td><td>Moderado, respiração acelerada</td><td>Frases curtas</td><td>6–7/10</td><td>131–150</td><td>133–152</td></tr>" +
+  "<tr><td><b>Zona 4</b></td><td>Forte</td><td>Só poucas palavras</td><td>8–9/10</td><td>150–168</td><td>152–171</td></tr>" +
+  "</tbody></table></div><p>Os batimentos são estimativas pela fórmula 208 − 0,7 × idade (ele ≈ 187, ela ≈ 190 bpm de máxima). Se usarem relógio, sirvam-se deles como referência; o teste da fala continua valendo mais.</p></div>" +
   '<div class="grid2">' +
   '<div class="panel"><h3>Modos de treinar juntos</h3><ul>' +
-  "<li><b>Série alternada:</b> um executa enquanto o outro descansa e observa a técnica. O descanso vira o tempo da série do outro.</li>" +
+  "<li><b>Série alternada:</b> um executa enquanto o outro descansa e observa a técnica (principalmente a coluna dele no terra romeno).</li>" +
   "<li><b>Lado a lado:</b> os dois fazem ao mesmo tempo, cada um com sua carga.</li>" +
   "<li><b>Bi-set em dupla:</b> um faz o exercício A enquanto o outro faz o B; depois trocam.</li>" +
   "<li><b>Circuito em dupla:</b> cada um começa numa estação e avançam juntos.</li>" +
-  "<li><b>Revezamento:</b> um na esteira, outro na bike, trocando na metade.</li></ul></div>" +
+  "<li><b>Revezamento:</b> ele na bike, ela na esteira.</li></ul></div>" +
   '<div class="panel"><h3>Cuidados com os equipamentos</h3><ul>' +
-  "<li>Confira as travas das anilhas antes de cada exercício, principalmente no swing e acima da cabeça.</li>" +
-  "<li>Esteira portátil: respeite o limite de peso do fabricante, use o clipe de segurança, deixe 2 m livres atrás e prefira caminhada rápida a corrida.</li>" +
-  "<li>Use a bike para os tiros fortes: o impacto nas articulações é menor.</li>" +
-  "<li>Elásticos: verifique rachaduras antes de usar e prenda bem as alças no pilates board.</li>" +
+  "<li>Confira as travas das anilhas antes de cada exercício.</li>" +
+  "<li>Bike: banco na altura em que o joelho fica quase estendido com o pedal embaixo. Banco baixo força o joelho.</li>" +
+  "<li>Esteira portátil: respeite o limite de peso do fabricante, use o clipe de segurança e deixe 2 m livres atrás.</li>" +
+  "<li>Elásticos: verifique rachaduras antes de usar e prenda bem as alças no pilates board e nos móveis.</li>" +
   "<li>Use tênis na esteira e nos exercícios em pé com carga.</li></ul></div></div>" +
-  '<div class="panel"><h3>Sobre os vídeos</h3><p>Os botões “Ver vídeo” abrem uma busca no YouTube com termos em português para cada exercício. Não há vídeos incorporados porque os links não foram verificados um a um. Prefira resultados de canais de profissionais de educação física ou fisioterapia. Nos exercícios do pilates board, o segundo botão busca o equivalente com elástico, que é mais fácil de encontrar.</p></div>' +
+  '<div class="panel"><h3>Sobre os vídeos</h3><p>Os botões “Ver vídeo” abrem uma busca no YouTube com termos em português para cada exercício. Não há vídeos incorporados porque os links não foram verificados um a um. Prefira resultados de canais de profissionais de educação física ou fisioterapia. Quando há um segundo botão, ele busca o equivalente com elástico ou a variação indicada para ele.</p></div>' +
   "</section>";
 };
 
@@ -1086,61 +1165,68 @@ PAGES.progressao = function () {
   }
   return '<section class="page">' +
   '<div><div class="eyebrow">Ciclo de 4 semanas</div><h2>Progressão</h2></div>' +
-  '<p class="lead">O objetivo é progredir um pouco por semana sem perder técnica. Ao trocar a semana no topo, a página ajusta automaticamente o número de séries e mostra a orientação do período.</p>' +
+  '<p class="lead">O objetivo é progredir um pouco por semana sem perder técnica e sem aumentar dor. Ao trocar a semana no topo, a página ajusta automaticamente o número de séries e mostra a orientação do período.</p>' +
   '<div class="wkcards">' +
-  card(1, "Adaptação", "", "1 a menos nos exercícios de 4 séries", "RPE 6–7", "Faixa inferior, técnica perfeita", "HIIT com 4 tiros; Zona 2 no restante", "Aprender os movimentos e as cadências") +
+  card(1, "Adaptação", "", "1 a menos nos exercícios de 4 séries", "RPE 6–7", "Faixa inferior, técnica perfeita", "HIIT com 4 tiros; Zona 2 no restante", "Aprender os movimentos. Ele: menor carga sugerida em tudo") +
   card(2, "Acúmulo", "", "Todas as séries", "RPE 7–8", "Buscar o topo da faixa", "HIIT com 6 tiros", "Volume completo") +
   card(3, "Intensificação", "", "Todas as séries", "RPE 8, até 9 na última", "Topo da faixa → subir carga ou técnica", "HIIT com 8 tiros", "Dupla progressão") +
   card(4, "Deload", "deload", "Máximo de 2 por exercício", "RPE 6", "Faixa do meio", "Só Zona 2", "Recuperar e medir") +
   "</div>" +
   '<div class="panel"><h3>Dupla progressão: a regra principal</h3><p>Cada exercício tem uma faixa de repetições, por exemplo 10–12. Comece com uma carga que permita 10 repetições com RPE 7–8. Quando conseguir 12 repetições em todas as séries, com a cadência certa, suba a carga no próximo treino e volte para 10.</p>' +
-  '<p><b>Exemplo:</b> agachamento goblet 4 × 10–12 com 8 kg. Fez 12-12-12-12 com RPE 8? Próximo treino: 9–10 kg, buscando 10 repetições. Os incrementos dependem das anilhas do kit (normalmente 1–2,5 kg por lado).</p></div>' +
-  '<div class="panel"><h3>Quando o kit de 20 kg ficar leve</h3><p>Isso vai acontecer primeiro nas pernas dele. Use estas técnicas, uma de cada vez, nesta ordem:</p><ol>' +
+  '<p><b>Exemplo:</b> elevação pélvica 4 × 12–15 com 16 kg. Fez 15-15-15-15 com RPE 8? Próximo treino: 18–20 kg, buscando 12 repetições.</p></div>' +
+  '<div class="panel warn"><h3>Progressão para articulações sensíveis (ele)</h3><ol>' +
+  "<li><b>Primeiro a amplitude:</b> aumente a profundidade do agachamento ou do afundo só quando a atual estiver sem dor por 2 semanas.</li>" +
+  "<li><b>Depois as repetições,</b> e só então a carga.</li>" +
+  "<li><b>Regra das 24 h:</b> dor no joelho ou na lombar até 3/10 durante o exercício é aceitável se, no dia seguinte, estiver igual ou melhor do que antes. Se piorar, volte ao nível da semana anterior.</li>" +
+  "<li><b>Terra romeno:</b> suba no máximo 2 kg por semana e só com a coluna neutra em todas as repetições.</li></ol></div>" +
+  '<div class="panel"><h3>Quando o kit de 20 kg ficar leve</h3><p>Isso vai acontecer primeiro nos glúteos e pernas dela. Use estas técnicas, uma de cada vez, nesta ordem:</p><ol>' +
   "<li><b>Descida mais lenta:</b> 4–5 s na fase de descida.</li>" +
-  "<li><b>Pausas:</b> 2–3 s na posição mais difícil (fundo do agachamento, cotovelo atrás na remada).</li>" +
+  "<li><b>Pausas:</b> 2–3 s na posição mais difícil.</li>" +
   "<li><b>1½ repetição:</b> desce, sobe até a metade, desce de novo, sobe tudo. Conta como 1.</li>" +
-  "<li><b>Unilateral:</b> troque a versão com as duas pernas ou braços por uma (búlgaro, terra romeno unilateral, elevação pélvica unilateral).</li>" +
+  "<li><b>Unilateral:</b> troque a versão com as duas pernas ou braços por uma.</li>" +
   "<li><b>Mais repetições:</b> suba a faixa para 15–20 mantendo RPE 8.</li>" +
   "<li><b>Descanso menor:</b> reduza 15 s por semana, até 45–60 s.</li>" +
-  "<li><b>Série com pausa curta (rest-pause):</b> só na última série. Faça até RPE 9, descanse 15 s e faça mais 3–5 repetições.</li></ol></div>" +
-  '<div class="grid2"><div class="panel"><h3>Depois da semana 4</h3><p>Recomece na semana 1 usando as cargas da semana 3 como ponto de partida. A cada ciclo, troque 1 ou 2 exercícios por uma variação mais difícil (por exemplo, flexão inclinada → flexão no chão; goblet → búlgaro com pausa).</p></div>' +
-  '<div class="panel"><h3>Como saber se está funcionando</h3><ul><li>Cargas ou repetições subindo a cada 1–2 semanas.</li><li>Cintura diminuindo 0,5–1 cm por mês.</li><li>Peso médio caindo 0,5–1% por semana, ou estável com a cintura caindo.</li><li>Sono e energia bons. Se pioram por 2 semanas, reduza o volume ou o déficit calórico.</li></ul></div></div>' +
+  "<li><b>Rest-pause (só ela, só na última série):</b> até RPE 9, 15 s de pausa, mais 3–5 repetições.</li></ol></div>" +
+  '<div class="grid2"><div class="panel"><h3>Depois da semana 4</h3><p>Recomece na semana 1 usando as cargas da semana 3 como ponto de partida. A cada ciclo, troque 1 ou 2 exercícios por uma variação mais difícil. Para ele, só avance para versões com mais dobra de joelho ou carga na coluna se o ciclo anterior terminou sem aumento de dor.</p></div>' +
+  '<div class="panel"><h3>Como saber se está funcionando</h3><ul><li>Cargas ou repetições subindo a cada 1–2 semanas.</li><li>Cintura diminuindo 0,5–1 cm por mês.</li><li>Peso médio caindo 0,4–0,7 kg por semana, ou estável com a cintura caindo.</li><li>Dores iguais ou menores que no início.</li><li>Sono e energia bons. Se pioram por 2 semanas, reduza o volume ou o déficit calórico.</li></ul></div></div>' +
   "</section>";
 };
 
 PAGES.alimentacao = function () {
   return '<section class="page">' +
   '<div><div class="eyebrow">Recomposição corporal</div><h2>Alimentação, hidratação e sono</h2></div>' +
-  '<p class="lead">Orientações gerais para perder gordura e ganhar músculo ao mesmo tempo. Não é dieta. Para um plano individual, procurem um nutricionista.</p>' +
+  '<p class="lead">Orientações gerais para perder gordura e ganhar músculo ao mesmo tempo. Os números abaixo são estimativas de ponto de partida, não uma dieta. Para um plano individual, procurem um nutricionista.</p>' +
+  '<div class="panel"><h3>Números de partida</h3><div class="tablewrap"><table><thead><tr><th></th><th>Ele (74 kg)</th><th>Ela (75 kg)</th></tr></thead><tbody>' +
+  "<tr><td><b>Proteína por dia</b></td><td>120–160 g</td><td>120–165 g</td></tr>" +
+  "<tr><td><b>Gasto estimado (manutenção)</b></td><td>≈ 2.400–2.600 kcal</td><td>≈ 2.250–2.400 kcal</td></tr>" +
+  "<tr><td><b>Alvo com déficit moderado</b></td><td>≈ 2.000–2.200 kcal</td><td>≈ 1.800–2.000 kcal</td></tr>" +
+  "<tr><td><b>Ritmo de perda saudável</b></td><td>0,4–0,7 kg por semana</td><td>0,4–0,7 kg por semana</td></tr>" +
+  "<tr><td><b>Água por dia</b></td><td>≈ 2,6 L + 0,5 L por hora de treino</td><td>≈ 2,6 L + 0,5 L por hora de treino</td></tr>" +
+  "</tbody></table></div><p>Calorias estimadas pela equação de Mifflin-St Jeor com fator de atividade de treino diário. O gasto real varia; ajustem pela média do peso e da cintura ao longo de 2–3 semanas.</p></div>" +
   '<div class="grid2">' +
   '<div class="panel"><h3>Proteína</h3><ul>' +
-  "<li>Meta: 1,6 a 2,2 g por kg de peso por dia.</li>" +
-  "<li>Exemplo: 80 kg → 130–175 g/dia; 60 kg → 95–130 g/dia.</li>" +
-  "<li>Divida em 3 a 5 refeições com 25–40 g cada, incluindo uma refeição com proteína depois do treino.</li>" +
+  "<li>Divida em 4 refeições com 30–40 g cada, incluindo uma depois do treino.</li>" +
+  "<li>30 g de proteína ≈ 4 ovos, ou 120 g de frango, ou 1 pote de iogurte natural proteico + 1 ovo, ou 1 concha grande de feijão + 80 g de carne.</li>" +
   "<li>Fontes: ovos, frango, peixe, carne magra, iogurte natural, queijos brancos, leite, feijão, lentilha, grão-de-bico, tofu.</li></ul></div>" +
-  '<div class="panel"><h3>Déficit calórico moderado</h3><ul>' +
-  "<li>Coma cerca de 300 a 500 kcal a menos do que gasta por dia (10–20% abaixo da manutenção).</li>" +
-  "<li>Ritmo saudável: perder 0,5 a 1% do peso por semana.</li>" +
-  "<li>Déficit grande demais derruba força, sono e humor, e faz perder músculo.</li>" +
-  "<li>Monte o prato com metade de vegetais, um quarto de proteína e um quarto de carboidrato (arroz, batata, mandioca, aveia, frutas).</li>" +
-  "<li>Deixe uma parte dos carboidratos para antes ou depois do treino.</li></ul></div>" +
-  '<div class="panel"><h3>Hidratação</h3><ul>' +
-  "<li>Base: cerca de 35 ml por kg por dia (70 kg ≈ 2,5 L), ajustando ao calor e ao suor.</li>" +
-  "<li>Mais 400–600 ml por hora de treino, em goles.</li>" +
-  "<li>Sinal prático: urina amarelo-clara.</li>" +
-  "<li>Deixem uma garrafa para cada um ao lado da área de treino.</li></ul></div>" +
+  '<div class="panel"><h3>O prato</h3><ul>' +
+  "<li>Metade de vegetais, um quarto de proteína e um quarto de carboidrato (arroz, batata, mandioca, aveia, frutas).</li>" +
+  "<li>Deixe uma parte dos carboidratos para antes ou depois do treino.</li>" +
+  "<li>Déficit grande demais derruba força, sono e humor e faz perder músculo.</li>" +
+  "<li>Ela: no trabalho, deixe lanches com proteína à mão (iogurte, ovos cozidos, castanhas) para não ficar muitas horas sem comer.</li></ul></div>" +
+  '<div class="panel"><h3>Peso e articulações (ele)</h3><p>Perder gordura alivia o joelho: estima-se que cada 1 kg a menos tire cerca de 4 kg de carga do joelho a cada passo. Proteína adequada e força no quadríceps também protegem a articulação. Suplementos “para cartilagem” só com orientação do seu médico.</p></div>' +
   '<div class="panel"><h3>Sono e recuperação</h3><ul>' +
-  "<li>7 a 9 horas por noite. Dormir mal aumenta a fome e reduz o ganho de massa.</li>" +
-  "<li>Horários regulares para deitar e acordar ajudam mais do que dormir muito no fim de semana.</li>" +
-  "<li>Álcool atrapalha o sono e a recuperação muscular. Quanto menos, melhor.</li>" +
+  "<li>7 a 9 horas por noite. Dormir mal aumenta a fome, a dor e reduz o ganho de massa.</li>" +
+  "<li>Horários regulares para deitar e acordar.</li>" +
+  "<li>Álcool atrapalha o sono e a recuperação muscular.</li>" +
   "<li>Se treinarem à noite, terminem o cardio intenso pelo menos 2 h antes de dormir.</li></ul></div></div>" +
-  '<div class="panel warn"><h3>Procurem um nutricionista</h3><p>Cada um tem necessidades diferentes de calorias, proteína e micronutrientes. Um nutricionista ajusta o plano à rotina, aos gostos e à saúde de vocês. Suplementos como whey e creatina são bem estudados, mas o uso deve ser orientado por nutricionista ou médico, principalmente em caso de doença renal, gestação ou uso de medicamentos.</p></div>' +
+  '<div class="panel warn"><h3>Procurem um nutricionista</h3><p>Um nutricionista ajusta calorias, proteína e micronutrientes à rotina, aos gostos e à saúde de vocês. Whey e creatina são suplementos bem estudados, mas o uso deve ser orientado por nutricionista ou médico.</p></div>' +
   "</section>";
 };
 
 PAGES.seguranca = function () {
   return '<section class="page">' +
   '<div><div class="eyebrow">Fisioterapia e prevenção</div><h2>Segurança</h2></div>' +
+  '<div class="panel warn"><h3>Antes de começar (ele)</h3><p>Com desgaste no joelho, 4 travamentos lombares e histórico de bursite, o ideal é levar esta rotina a um ortopedista ou fisioterapeuta antes da primeira semana. A quiropraxia pode continuar, mas o exercício de fortalecimento orientado por fisioterapeuta é o tratamento com mais evidência para dor lombar recorrente e para desgaste no joelho. Um fisioterapeuta presencial pode confirmar quais exercícios desta lista são os melhores para o seu caso.</p></div>' +
   '<div class="panel danger"><h3>Pare o treino e procure atendimento médico se sentir</h3><ul>' +
   "<li>Dor, aperto ou pressão no peito, que pode irradiar para braço, mandíbula ou costas.</li>" +
   "<li>Falta de ar desproporcional ao esforço, que não melhora ao parar.</li>" +
@@ -1148,26 +1234,34 @@ PAGES.seguranca = function () {
   "<li>Palpitações ou batimento irregular.</li>" +
   "<li>Dor de cabeça súbita e muito forte.</li>" +
   "<li>Formigamento, dormência ou fraqueza súbita em um lado do corpo.</li>" +
-  "<li>Dor articular aguda em pontada, estalo seguido de dor ou inchaço na articulação.</li>" +
-  "<li>Náusea intensa ou suor frio fora do normal.</li></ul><p>Em emergência, ligue 192 (SAMU).</p></div>" +
+  "<li><b>Urgente:</b> dor lombar com dormência na região genital ou entre as pernas, perda de controle da urina ou das fezes, ou fraqueza progressiva nas pernas.</li>" +
+  "<li>Dor articular aguda em pontada, estalo seguido de dor ou inchaço na articulação.</li></ul><p>Em emergência, ligue 192 (SAMU).</p></div>" +
   '<div class="grid2">' +
   '<div class="panel"><h3>Regra da dor (0 a 10)</h3><ul>' +
   "<li><b>Normal:</b> ardência no músculo durante a série e dor muscular tardia por 24–72 h.</li>" +
-  "<li><b>Atenção (até 3/10):</b> desconforto articular leve que não piora. Reduza a carga ou a amplitude.</li>" +
-  "<li><b>Pare o exercício (acima de 3/10):</b> dor articular que aumenta durante a série ou persiste no dia seguinte. Troque pela versão mais fácil e, se continuar, procure um fisioterapeuta.</li></ul></div>" +
-  '<div class="panel"><h3>Antes de começar</h3><ul>' +
-  "<li>Façam uma avaliação médica, principalmente se houver pressão alta, diabetes, doença cardíaca, histórico familiar de morte súbita, tabagismo, uso de medicamentos contínuos ou mais de 40 anos com vida sedentária.</li>" +
-  "<li>Em caso de gestação, suspeita de gestação ou pós-parto, não sigam esta rotina sem liberação do obstetra e orientação de fisioterapeuta pélvico.</li>" +
-  "<li>Lesões ou cirurgias anteriores pedem adaptação individual.</li></ul></div>" +
+  "<li><b>Aceitável (até 3/10):</b> desconforto articular que não piora durante a série e, no dia seguinte, está igual ou melhor.</li>" +
+  "<li><b>Pare o exercício (acima de 3/10):</b> dor que aumenta durante a série ou que piora no dia seguinte. Use a versão mais fácil e, se continuar, procure um fisioterapeuta.</li></ul></div>" +
+  '<div class="panel"><h3>Se a lombar travar (ele)</h3><ul>' +
+  "<li>Pare o treino e não force o movimento que travou.</li>" +
+  "<li>Repouso total na cama costuma atrasar a melhora. Prefira caminhadas curtas e posições de alívio, como a respiração 90/90 com os pés no sofá.</li>" +
+  "<li>Volte ao treino pela versão de “Dia de coluna sensível” (aba Guia) e só retome o terra romeno depois de 1 semana sem dor.</li>" +
+  "<li>Procure avaliação se a dor descer pela perna, abaixo do joelho, ou não melhorar em 1–2 semanas.</li></ul></div>" +
+  '<div class="panel"><h3>Joelho e ombro (ele)</h3><ul>' +
+  "<li>Joelho inchado, quente, que trava ou falha (“cede”): pare os exercícios de perna, mantenha só a bike leve e procure o ortopedista.</li>" +
+  "<li>Ombro direito: dor à noite deitado sobre ele, ou dor ao levantar o braço que dura mais de 1 semana, pede avaliação. Nunca treine o ombro com dor acima de 3/10.</li></ul></div>" +
+  '<div class="panel"><h3>Lombar e quadril (ela)</h3><ul>' +
+  "<li>No trabalho, dobre o quadril (como no terra romeno) em vez de curvar a coluna sobre a cliente, e ajuste a altura da maca sempre que possível.</li>" +
+  "<li>A cada 45–60 min de atendimento, faça 30 s de extensão suave em pé e 5 pontes ou agachamentos.</li>" +
+  "<li>Dor na lateral do quadril que dura mais de 3 semanas, piora ao deitar de lado ou ao subir escadas pode ser tendinopatia do glúteo médio e merece avaliação de fisioterapeuta.</li></ul></div>" +
   '<div class="panel"><h3>Técnica e ambiente</h3><ul>' +
-  "<li>Aquecimento nunca é opcional.</li>" +
+  "<li>Aquecimento e bloco de coluna nunca são opcionais.</li>" +
   "<li>Expire na fase de esforço. Não prenda a respiração por várias repetições.</li>" +
-  "<li>Área livre de tapetes soltos, brinquedos e animais.</li>" +
-  "<li>Sem pressa entre séries: o temporizador ajuda a manter o ritmo.</li></ul></div>" +
+  "<li>Evitem treinar na primeira hora depois de acordar.</li>" +
+  "<li>Área livre de tapetes soltos, objetos e animais.</li></ul></div>" +
   '<div class="panel"><h3>Sinais de excesso de treino</h3><ul>' +
   "<li>Cansaço que não passa, sono ruim e irritação por mais de 1 semana.</li>" +
   "<li>Força caindo por 2 semanas seguidas.</li>" +
-  "<li>Frequência cardíaca de repouso mais alta que o normal ao acordar.</li>" +
+  "<li>Dores articulares aumentando semana a semana.</li>" +
   "<li>O que fazer: troque os próximos 2–3 dias por recuperação ativa e reveja sono e alimentação.</li></ul></div></div>" +
   '<div class="panel warn"><h3>Aviso</h3><p>Esta rotina tem caráter educativo e não substitui avaliação médica nem acompanhamento presencial de profissionais de educação física, fisioterapia e nutrição.</p></div>' +
   "</section>";
