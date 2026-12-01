@@ -393,8 +393,8 @@ document.documentElement.lang = "pt-BR";
 
 /* ===================== DADOS ===================== */
 var SEMANAS = {
-  1: { nome: "Adaptação", txt: "Use uma série a menos nos exercícios de 4 séries. RPE 6–7 (sobram 3–4 repetições). Foco total em técnica e cadência. Ele: use a menor carga sugerida em tudo e observe joelho, lombar e ombro no dia seguinte. HIIT de terça: 4 tiros." },
-  2: { nome: "Acúmulo", txt: "Séries completas. RPE 7–8. Tente chegar ao topo da faixa de repetições em todas as séries. HIIT: 6 tiros." },
+  1: { nome: "Adaptação", txt: "Use uma série a menos nos exercícios de 4 séries. RPE 6–7 (sobram 3–4 repetições). Foco total em técnica e cadência. Ele: siga as orientações de “Semanas 1–2” dos cartões (retorno depois da cirurgia e da pausa) e observe virilha, joelho, lombar e ombro no dia seguinte. HIIT de terça: 4 tiros." },
+  2: { nome: "Acúmulo", txt: "Séries completas. RPE 7–8. Tente chegar ao topo da faixa de repetições em todas as séries. Ele: ainda nas versões de “Semanas 1–2” dos cartões. HIIT: 6 tiros." },
   3: { nome: "Intensificação", txt: "Dupla progressão: bateu o topo da faixa em todas as séries? Aumente a carga ou use uma técnica (descida de 4 s, pausa, 1½ repetição, unilateral). RPE 8, até 9 na última série. HIIT: 8 tiros." },
   4: { nome: "Deload", txt: "Semana leve para recuperar: no máximo 2 séries por exercício, mesma carga ou 10% menos, RPE 6. Cardio só em Zona 2 (sem tiros). Refaça medidas no domingo." }
 };
@@ -411,29 +411,30 @@ var DIAS = [
       "8 gato-camelo lentos",
       MCGILL,
       "15 extensões terminais de joelho com elástico por perna (principalmente ele)",
+      "Adução isométrica leve com almofada entre os joelhos: 3 × 20 s (ele)",
       "10 pontes de glúteo com 2 s de contração no topo",
       "1 série leve do 1º exercício (metade da carga, 8 repetições)"
     ]},
     ex: [
       { n: "Agachamento goblet na caixa", eq: "Halter (modo kettlebell) + sofá ou cadeira firme como alvo", s: "4", r: "10–12", d: 90, c: "3-1-1", rpe: "7–8", j: "Série alternada: um executa, o outro descansa e observa a técnica",
-        ele: "Halter de 8–10 kg. Encoste de leve no sofá ou cadeira (altura do joelho) e levante sem relaxar em cima.",
-        eleC: "Joelho: use só a amplitude sem dor (até 3/10 e sem piorar no dia seguinte). Se doer, suba o alvo com uma almofada.",
+        ele: "Semanas 1–2: halter de 6 kg e caixa alta (cadeira + almofada). Depois, 8–10 kg na altura do joelho. Pés na largura do quadril, pontas pouco viradas para fora.",
+        eleC: "Virilha e joelho: base estreita, porque base larga estica os adutores. Dor até 3/10 e sem piorar no dia seguinte; se passar disso, troque pela isometria na parede.",
         ela: "Halter de 8–10 kg. Quando dominar a técnica, faça sem a caixa, descendo até a coxa paralela.",
         f: "Sentar e levantar da cadeira, sem carga", p: "Sem caixa, com pausa de 3 s embaixo + 1½ repetição",
         t: ["Quadril vai para trás e para baixo, como quem senta", "Joelhos acompanham a direção dos pés", "Halter colado ao peito, tronco alto e abdômen firme"],
         e: ["Joelhos caindo para dentro", "Despencar em cima do sofá", "Arredondar a lombar no fundo"],
         q: "agachamento goblet na caixa com halter execução" },
       { n: "Agachamento búlgaro", eq: "Halteres + sofá ou cadeira firme", s: "3", r: "8–10 por perna", d: 75, c: "3-0-1", rpe: "8", j: "Série alternada",
-        ele: "Troque por afundo parado (split squat) com amplitude curta: o joelho de trás desce só até a metade. 2 halteres de 6–8 kg.",
-        eleC: "Se o joelho da frente doer acima de 3/10, troque por subida em degrau baixo (15–20 cm).",
+        ele: "Semanas 1–2: troque por subida em degrau baixo (15–20 cm), sem carga. Depois, afundo parado com amplitude curta (joelho de trás só até a metade), 2 halteres de 4–6 kg.",
+        eleC: "Afundos alongam o adutor e o posterior da perna de trás. Se a virilha ou o joelho doerem acima de 3/10, volte ao degrau.",
         ela: "2 halteres de 5–8 kg. Tronco levemente inclinado à frente para trabalhar mais glúteo.",
         f: "Afundo parado com a mão apoiada na parede, sem carga", p: "Descida de 4 s + pausa de 2 s embaixo",
         t: ["O pé de trás só se apoia; quem trabalha é a perna da frente", "Desça em linha reta, com o quadril entre os pés", "Joelho da frente alinhado com o segundo dedo do pé"],
         e: ["Passo curto demais (o calcanhar da frente levanta)", "Empurrar com a perna de trás", "Usar apoio instável, como cadeira que desliza"],
         q: "agachamento búlgaro com halteres em casa execução" },
       { n: "Elevação pélvica", eq: "Barra montada + sofá + toalha dobrada no quadril", s: "4", r: "12–15", d: 75, c: "2-2-2", rpe: "8", j: "Lado a lado, no mesmo sofá, se houver espaço",
-        ele: "Barra de 16–20 kg. Um dos melhores exercícios para você: muito glúteo com pouca carga no joelho e na coluna.",
-        eleC: "Suba só até alinhar quadril e tronco. Arquear a lombar no topo é o erro que mais incomoda a coluna.",
+        ele: "Semanas 1–2: barra de 10–12 kg. Depois, 16–20 kg. Um dos melhores exercícios para você: muito glúteo com pouca carga no joelho, na coluna e no tendão posterior.",
+        eleC: "Cicatriz da hérnia: apoie a barra sobre os ossos do quadril, não sobre a virilha, com toalha grossa. Se pressionar a cicatriz, segure um halter com as duas mãos sobre o quadril. Solte o ar na subida e não arqueie a lombar no topo.",
         ela: "Barra de 20 kg (kit todo). Prioridade do dia: na última série, termine com 10 repetições parciais no topo.",
         f: "Ponte de glúteo no chão, sem carga", p: "Elevação pélvica unilateral com halter no quadril",
         t: ["Escápulas apoiadas na borda do sofá", "Queixo levemente em direção ao peito, olhar para a frente", "Suba até o quadril alinhar com o tronco e contraia o glúteo por 2 s"],
@@ -455,13 +456,21 @@ var DIAS = [
         e: ["Arquear a lombar para subir mais", "Girar o quadril", "Fazer rápido, sem controle"],
         q: "pilates board coice de glúteo", q2: "coice de glúteo com elástico quatro apoios execução" },
       { n: "Agachamento isométrico na parede", eq: "Parede", s: "3", r: "30–45 s", d: 60, c: "Isometria", rpe: "7", j: "Juntos, lado a lado na parede",
-        ele: "Joelho dobrado a ~60° (meia altura), sem descer a 90°. Exercícios parados como este costumam aliviar a dor no joelho e fortalecer o quadríceps.",
+        ele: "Pés na largura do quadril, joelho dobrado a ~60° (meia altura), sem descer a 90°. Exercícios parados como este costumam aliviar a dor no joelho e fortalecer o quadríceps.",
         eleC: "Se doer acima de 3/10, suba mais (menos dobra).",
         ela: "Coxas paralelas ao chão (90°). Para progredir, segure um halter no colo.",
         f: "Meia altura, 20 s", p: "90° com halter no colo, ou com uma perna estendida",
         t: ["Costas inteiras apoiadas na parede", "Joelhos sobre os tornozelos", "Respiração normal"],
         e: ["Joelhos passando à frente dos pés", "Prender o ar"],
         q: "agachamento isométrico na parede wall sit execução" },
+      { n: "Adução isométrica com almofada", eq: "Almofada firme ou bola entre os joelhos + tapete", s: "4", r: "30–45 s", d: 30, c: "Isometria", rpe: "5–7", j: "Lado a lado",
+        ele: "Aperte com 50–70% da força nas semanas 1–2, subindo até 80%. É a base do tratamento da tendinopatia dos adutores e costuma reduzir a dor na virilha.",
+        eleC: "Dor na virilha até 2/10 durante o aperto. Respire o tempo todo, sem prender o ar.",
+        ela: "2 séries de 30 s. Ajuda a estabilidade do quadril.",
+        f: "Aperto bem leve, 20 s", p: "Copenhagen com o joelho apoiado no sofá",
+        t: ["Deitado de costas, joelhos dobrados, almofada entre os joelhos", "Aperte aos poucos até a força combinada e segure", "Respiração normal do começo ao fim"],
+        e: ["Apertar com força máxima desde o início", "Prender a respiração"],
+        q: "isometria de adutores com bola entre os joelhos fisioterapia" },
       { n: "Panturrilha unilateral em pé", eq: "Halter + degrau (ou anilha no chão)", s: "3", r: "15–20 por perna", d: 45, c: "2-2-2", rpe: "8", j: "Lado a lado",
         ele: "Halter de 8–10 kg na mão do mesmo lado.",
         ela: "Halter de 6–8 kg.",
@@ -471,7 +480,7 @@ var DIAS = [
         q: "panturrilha unilateral em pé no degrau com halter" },
       { n: "Prancha frontal", eq: "Apoios do pilates board ou tapete", s: "3", r: "30–45 s", d: 30, c: "Isometria", rpe: "7", j: "Juntos ao mesmo tempo, de frente um para o outro",
         ele: "30–45 s com glúteo contraído.",
-        eleC: "Se sentir a lombar, encurte para 20 s e aperte mais o glúteo.",
+        eleC: "Se sentir a lombar, encurte para 20 s e aperte mais o glúteo. Respire durante toda a prancha: prender o ar aumenta a pressão na região da cirurgia.",
         ela: "30–45 s, com qualidade antes de tempo.",
         f: "Prancha com os joelhos no chão", p: "Prancha alta nos apoios com toque no ombro",
         t: ["Cotovelos embaixo dos ombros", "Glúteo e abdômen contraídos", "Respiração contínua, sem prender o ar"],
@@ -604,7 +613,7 @@ var DIAS = [
         e: ["Joelhos se separando", "Forçar o ombro além do conforto"],
         q: "mobilidade torácica open book execução" },
       { n: "Mobilidade de quadril 90/90", eq: "Tapete", s: "2", r: "6 por lado", d: 0, c: "Lento", rpe: "3", j: "Juntos",
-        ele: "Mãos no chão como apoio. Se o joelho reclamar, abra menos o ângulo.", ela: "Ótimo para a dor no quadril. Segure 10 s em cada lado.",
+        ele: "Amplitude pequena, mãos no chão. Se puxar a virilha esquerda ou o joelho reclamar, troque por rotação de quadril deitado: joelhos dobrados, balançando de um lado para o outro.", ela: "Ótimo para a dor no quadril. Segure 10 s em cada lado.",
         f: "Com as mãos apoiadas atrás do corpo", p: "Sem as mãos, tronco alto",
         t: ["Sente com as duas pernas dobradas", "Gire os joelhos de um lado para o outro", "Tronco alto, sem pressa"],
         e: ["Forçar o joelho com dor", "Prender a respiração"],
@@ -622,7 +631,7 @@ var DIAS = [
         e: ["Arquear a lombar", "Forçar até doer"],
         q: "alongamento flexor do quadril ajoelhado" },
       { n: "Alongamento de posterior com elástico", eq: "Elástico do pilates board ou toalha", s: "2", r: "30–45 s por perna", d: 0, c: "Estático", rpe: "3", j: "Juntos",
-        ele: "Deitado, perna de baixo dobrada para proteger a lombar.", ela: "Perna de baixo estendida no chão.",
+        ele: "Não faça: troque por ponte isométrica, 3 × 30 s.", eleC: "Alongar o posterior até o limite comprime o tendão irritado da perna esquerda. Na tendinopatia, fortalecer funciona melhor que alongar.", ela: "Perna de baixo estendida no chão.",
         f: "Perna de baixo dobrada", p: "Leve a perna para o lado depois do alongamento frontal",
         t: ["Deitado, elástico na sola do pé", "Joelho estendido sem travar", "Sinta alongar, sem dor"],
         e: ["Puxar até doer", "Tirar o quadril do chão"],
@@ -648,20 +657,29 @@ var DIAS = [
       "10 dobradiças de quadril com um cabo de vassoura nas costas (cabeça, costas e quadril encostados no cabo)",
       "10 pontes de glúteo",
       "10 ostras com elástico por lado",
+      "Adução isométrica leve com almofada entre os joelhos: 3 × 20 s (ele)",
       "1 série leve do terra romeno (8 repetições)"
     ]},
     ex: [
       { n: "Terra romeno (stiff)", eq: "Barra montada ou 2 halteres", s: "4", r: "10–12", d: 90, c: "3-1-1", rpe: "7", j: "Série alternada: quem descansa observa se a coluna fica reta",
-        ele: "Semanas 1–2: halteres somando 10–12 kg, descendo só até logo abaixo dos joelhos. Semana 3: até 16–20 kg, se não houver dor.",
-        eleC: "Lombar: é o exercício que mais exige técnica de você. Coluna neutra do início ao fim. Em dia de lombar sensível, troque por elevação pélvica.",
+        ele: "Semanas 1–2: não faça; use a ponte isométrica (próximo cartão). Semana 3: halteres somando 8–10 kg, descendo só até acima dos joelhos. Aumente amplitude e carga devagar nos ciclos seguintes.",
+        eleC: "Tendão posterior esquerdo e lombar: descer muito com carga comprime o tendão e exige muito da coluna. Coluna neutra, amplitude curta, dor até 3/10 e sem piora no dia seguinte.",
         ela: "Barra de 16–20 kg. Ensina a dobrar o quadril sem curvar a coluna, o que ajuda no dia a dia do trabalho.",
         f: "Dobradiça com cabo de vassoura nas costas, sem carga", p: "Terra romeno unilateral com halteres",
         t: ["Joelhos levemente dobrados e fixos", "Leve o quadril para trás, com a carga rente às coxas", "Pare quando sentir a posterior alongar ou a coluna querer curvar"],
         e: ["Arredondar as costas", "Dobrar demais os joelhos (vira agachamento)", "Descer além da sua mobilidade"],
         q: "stiff terra romeno com halteres execução correta" },
+      { n: "Ponte isométrica para posterior de coxa", eq: "Tapete", s: "4", r: "30–45 s", d: 45, c: "Isometria", rpe: "6–7", j: "Lado a lado",
+        ele: "4 séries. Base da recuperação do tendão posterior esquerdo: carrega o tendão sem comprimi-lo. Pode repetir nos dias leves.",
+        eleC: "Se der câimbra ou dor acima de 3/10 no osso de sentar, aproxime os pés do quadril.",
+        ela: "2 séries de 30 s; depois, com uma perna só.",
+        f: "Ponte comum segurando 15 s", p: "Unilateral, depois com os pés mais longe do quadril",
+        t: ["Pés um pouco mais longe do quadril que na ponte de glúteo", "Suba o quadril e empurre os calcanhares para baixo e em direção ao glúteo", "Segure respirando normalmente"],
+        e: ["Arquear a lombar", "Prender o ar"],
+        q: "ponte isométrica posterior de coxa tendinopatia isquiotibiais" },
       { n: "Agachamento sumô na caixa", eq: "Halter (modo kettlebell) + sofá ou cadeira", s: "3", r: "12–15", d: 75, c: "3-1-1", rpe: "7–8", j: "Série alternada",
-        ele: "Halter de 10 kg, encostando de leve no sofá.",
-        eleC: "Joelho: amplitude sem dor. Pés um pouco mais abertos costumam incomodar menos.",
+        ele: "Troque por agachamento goblet na caixa com base estreita (pés na largura do quadril), halter de 6–8 kg.",
+        eleC: "A base larga do sumô estica e carrega os adutores, onde está a tendinopatia que causa a dor na virilha.",
         ela: "Halter de 10 kg, sem a caixa, com pausa de 2 s embaixo.",
         f: "Sumô sem carga, amplitude menor", p: "Descida de 4 s + 1½ repetição",
         t: ["Pés além da largura dos ombros, pontas para fora", "Empurre os joelhos para fora", "Tronco alto, halter pendurado entre as pernas"],
@@ -669,27 +687,35 @@ var DIAS = [
         q: "agachamento sumô com halter execução correta" },
       { n: "Afundo reverso alternado", eq: "Halteres", s: "3", r: "10 por perna", d: 75, c: "2-1-1", rpe: "7–8", j: "Série alternada",
         ele: "Sem carga ou 2 halteres de 4–6 kg, amplitude curta. O afundo para trás costuma incomodar menos o joelho que o para a frente.",
-        eleC: "Se o joelho doer, troque por subida em degrau baixo.",
+        eleC: "Semanas 1–2: troque por subida em degrau baixo. Depois, se a virilha ou o joelho doerem, volte ao degrau.",
         ela: "2 halteres de 6–8 kg. Passo um pouco mais longo para trabalhar mais glúteo.",
         f: "Afundo reverso sem carga, com a mão na parede", p: "Pé da frente sobre uma anilha ou degrau (déficit)",
         t: ["Passo para trás longo o bastante", "Joelho de trás desce em direção ao chão", "Volte empurrando o calcanhar da frente"],
         e: ["Tronco desabando para a frente", "Joelho da frente fechando para dentro"],
         q: "afundo reverso com halteres execução" },
       { n: "Flexora deslizante no pilates board", eq: "Pilates board (plataforma deslizante) ou toalha em piso liso", s: "3", r: "8–12", d: 60, c: "2-1-3", rpe: "8", j: "Série alternada",
-        ele: "Bilateral, amplitude curta.",
-        eleC: "Se doer atrás do joelho, faça só a ponte segurando 20 s.",
+        ele: "Semanas 1–2: troque por mais 3 séries de ponte isométrica. Semana 3: bilateral, amplitude curta, sem estender totalmente os joelhos.",
+        eleC: "Estender os joelhos com carga alonga o tendão posterior irritado. Aumente a amplitude só sem dor.",
         ela: "Bilateral, mantendo o quadril elevado o tempo todo. Depois, uma perna só.",
         f: "Só a ponte de glúteo, sem deslizar", p: "Uma perna, ou volta lenta de 5 s",
         t: ["Calcanhares sobre a parte que desliza", "Suba o quadril e mantenha-o alto", "Puxe os calcanhares em direção ao glúteo e estenda devagar"],
         e: ["Deixar o quadril cair", "Insistir com câimbra: reduza a amplitude e alongue"],
         q: "pilates board flexora deslizante posterior de coxa", q2: "flexora com toalha deslizante no chão" },
       { n: "Elevação pélvica unilateral", eq: "Sofá + tapete (halter opcional)", s: "3", r: "10–12 por perna", d: 45, c: "2-2-2", rpe: "8", j: "Lado a lado",
-        ele: "2–3 séries, sem carga ou com 5 kg.",
+        ele: "Semanas 1–2: com as duas pernas. Depois, unilateral sem carga; na perna esquerda, só se o posterior não doer.",
         ela: "3–4 séries, halter de 6–10 kg no quadril.",
         f: "Ponte de glúteo com as duas pernas, no chão", p: "Com halter + pausa de 3 s no topo",
         t: ["Perna livre dobrada e elevada", "Quadril nivelado, sem girar", "Contraia o glúteo no topo"],
         e: ["Subir arqueando a lombar", "Quadril girando para o lado da perna livre"],
         q: "elevação pélvica unilateral execução" },
+      { n: "Copenhagen com joelho apoiado", eq: "Sofá ou cadeira firme + tapete", s: "3", r: "10–20 s por lado", d: 45, c: "Isometria", rpe: "6–7", j: "Lado a lado",
+        ele: "A partir da semana 2, se a adução com almofada não doer acima de 2/10. Comece com 10 s por lado, sempre com o joelho apoiado. Antes disso, faça mais 3 séries de adução com almofada.",
+        eleC: "Fortalece os adutores de forma progressiva. Se a virilha esquerda doer acima de 3/10, volte para a adução com almofada.",
+        ela: "3 × 15–20 s por lado. Ótimo para o quadril.",
+        f: "Adução isométrica com almofada", p: "Pé apoiado no sofá em vez do joelho (alavanca longa)",
+        t: ["Deitado de lado, joelho de cima apoiado no sofá", "Levante o quadril até alinhar o corpo; a perna de baixo acompanha", "Cotovelo embaixo do ombro, respirando"],
+        e: ["Quadril caindo", "Passar para a alavanca longa cedo demais"],
+        q: "copenhagen adutor progressão joelho apoiado" },
       { n: "Ostra com elástico", eq: "Mini band acima dos joelhos + tapete", s: "3", r: "15 por lado", d: 30, c: "2-1-2", rpe: "7–8", j: "Lado a lado",
         ele: "2 séries.",
         ela: "3–4 séries. Fortalece o glúteo médio, que costuma aliviar dores musculares no quadril.",
@@ -716,8 +742,8 @@ var DIAS = [
     cardio: { t: "Bike ou esteira em Zona 2", min: "12–15 min", z: "Zona 2",
       txt: "Ele na bike. Ela em caminhada rápida na esteira, sem corrida: as pernas já trabalharam pesado." },
     vc: { min: "6–8 min", itens: [
-      "Posterior de coxa deitado com elástico: 30 s por perna",
-      "Adutores sentado (borboleta): 45 s",
+      "Posterior de coxa deitado com elástico, 30 s por perna (ela; ele pula por causa do tendão posterior)",
+      "Adutores sentado em borboleta, 45 s (ela; ele pula por causa do tendão adutor)",
       "Glúteo em figura 4: 45 s por lado",
       "Flexor do quadril em afundo ajoelhado: 45 s por lado",
       "Joelhos ao peito, deitado: 45 s",
@@ -823,8 +849,8 @@ var DIAS = [
     intro: "6 estações, 40 s de trabalho + 20 s para trocar. Pausa de 90 s entre rodadas. Um começa na estação 1 e o outro na 4; avancem juntos. Rodadas: Semana 1: 3 · Semanas 2 e 3: 4 · Semana 4: 2. RPE 6–7. Velocidade controlada: não é corrida contra o relógio.",
     ex: [
       { n: "Agachamento com desenvolvimento", eq: "Halteres", s: "3–4 rodadas", r: "40 s", d: 20, c: "Controlada", rpe: "6–7", j: "Circuito em dupla",
-        ele: "Troque por agachamento goblet na caixa (8–10 kg), sem o desenvolvimento.",
-        eleC: "Protege o ombro direito e o joelho.",
+        ele: "Troque por agachamento goblet na caixa com base estreita (6–8 kg), sem o desenvolvimento.",
+        eleC: "Protege o ombro direito, o joelho e a virilha.",
         ela: "2 halteres de 3–4 kg.",
         f: "Agachamento com halteres nos ombros, sem empurrar", p: "Halteres mais pesados",
         t: ["Agache com os halteres apoiados nos ombros", "Use o impulso da subida para empurrar acima da cabeça", "Abdômen firme, sem arquear no topo"],
@@ -853,14 +879,14 @@ var DIAS = [
         e: ["Quadril caindo", "Amplitude curta"],
         q: "flexão de braço execução correta iniciante" },
       { n: "Afundo reverso alternado", eq: "Peso corporal ou halteres leves", s: "3–4 rodadas", r: "40 s", d: 20, c: "2-0-1", rpe: "6–7", j: "Circuito em dupla",
-        ele: "Sem carga, amplitude curta. Se o joelho reclamar, faça ponte de glúteo nesta estação.",
+        ele: "Semanas 1–2: ponte de glúteo nesta estação. Depois, afundo reverso sem carga e amplitude curta, se a virilha e o joelho permitirem.",
         ela: "2 halteres de 3–4 kg.",
         f: "Afundo reverso com apoio na parede", p: "Halteres mais pesados",
         t: ["Passo firme para trás", "Joelho de trás desce em direção ao chão", "Tronco alto"],
         e: ["Joelho da frente fechando para dentro", "Passo curto demais"],
         q: "afundo reverso alternado execução correta" },
       { n: "Escalador lento", eq: "Apoios do pilates board ou tapete", s: "3–4 rodadas", r: "40 s", d: 20, c: "Controlada", rpe: "7", j: "Circuito em dupla",
-        ele: "Ritmo lento, quadril firme.",
+        ele: "Ritmo lento, quadril firme. Se puxar a virilha, troque por prancha alta parada.",
         ela: "Ritmo moderado.",
         f: "Com as mãos no sofá (inclinado)", p: "Joelho em direção ao cotovelo oposto",
         t: ["Mãos sob os ombros", "Quadril na linha do corpo", "Respiração ritmada"],
@@ -871,7 +897,7 @@ var DIAS = [
       txt: "Ele na bike; ela na esteira (caminhada rápida, ou trote leve se estiver confortável). 5 min em Zona 2, 7 min em Zona 3, 3 min leves." },
     vc: { min: "6 min", itens: [
       "Flexor do quadril em afundo ajoelhado: 45 s por lado",
-      "Posterior de coxa deitado com elástico: 30 s por perna",
+      "Posterior de coxa deitado com elástico, 30 s por perna (ela; ele faz ponte isométrica 30 s)",
       "Peitoral no batente da porta: 30 s por lado",
       "Postura da criança: 45 s",
       "4 respirações lentas"
@@ -921,7 +947,7 @@ var DIAS = [
 ];
 
 /* ===================== ARMAZENAMENTO ===================== */
-var KEY = "treino-casal-v2";
+var KEY = "treino-casal-v3";
 var state = { week: 1, theme: "auto", done: {}, load: {} };
 var storageOK = true;
 
@@ -1107,6 +1133,8 @@ PAGES.guia = function () {
   "<li><b>Joelho com desgaste:</b> agachamentos até uma caixa (sofá), afundos curtos e para trás, isometria na parede e muita bike. Sem corrida e sem saltos.</li>" +
   "<li><b>Lombar com 4 travamentos:</b> remadas sempre apoiadas, sem swing, terra romeno com carga e amplitude progressivas, core que trabalha sem dobrar a coluna (bloco McGill em todo aquecimento).</li>" +
   "<li><b>Histórico de bursite no ombro direito:</b> pegada neutra, nada de carga acima da cabeça na sexta e no sábado, elevação lateral até 70–80°, rotação externa 2 vezes por semana.</li>" +
+  "<li><b>Hérnia inguinal operada em abril de 2026:</b> recuperado, mas parado desde então. As semanas 1–2 são de retorno, com cargas menores e respiração sem prender o ar.</li>" +
+  "<li><b>Tendinopatia leve dos adutores e inicial do posterior de coxa, ambos à esquerda (ressonância de out/2025):</b> sem sumô e sem alongamentos fortes do posterior; entram isometrias para os tendões (adução com almofada, ponte isométrica, Copenhagen) e agachamento com base estreita.</li>" +
   "<li><b>Cardio:</b> bike como aparelho principal; esteira só para caminhada.</li></ul></div>" +
   '<div class="panel"><h3 class="ela-t">Ela · 25 anos · 1,67 m · 75 kg</h3><ul>' +
   "<li><b>Dor lombar do trabalho:</b> treino de dobradiça de quadril (terra romeno), prancha lateral e Pallof para a coluna aguentar melhor as horas em pé e inclinada.</li>" +
@@ -1114,6 +1142,11 @@ PAGES.guia = function () {
   "<li><b>Ênfase:</b> mais séries de glúteos e pernas, carga máxima do kit na elevação pélvica.</li>" +
   "<li><b>Cardio:</b> bike ou esteira; trote leve permitido nos dias de Zona 2 se estiver confortável.</li></ul></div></div>" +
   '<div class="panel warn"><h3>Dia de coluna sensível</h3><p>Acordou com a lombar travando ou dolorida? Não treine pesado nesse dia. Troque o treino por: 15–20 min de bike leve, bloco de coluna McGill, caminhada curta e respiração 90/90. Volte ao plano normal quando a dor estiver em até 2/10. Evite também treinar na primeira hora depois de acordar: os discos da coluna ficam mais cheios de líquido e mais sensíveis a esforço nesse período.</p></div>' +
+  '<div class="panel warn"><h3>Retorno ao treino (ele)</h3><ol>' +
+  "<li><b>Semanas 1–2:</b> versões indicadas como “Semanas 1–2” nos cartões. Sem terra romeno, sem afundos, sem flexora deslizante. Isometrias para adutores e posterior em todo treino de pernas.</li>" +
+  "<li><b>Semanas 3–4:</b> volta gradual de afundo curto, terra romeno curto e flexora curta, se a virilha e o posterior ficarem em até 3/10 e sem piora no dia seguinte.</li>" +
+  "<li><b>Próximo ciclo:</b> aumentar amplitude e carga aos poucos. Sem sprints, saltos ou chutes enquanto houver dor na virilha.</li>" +
+  "<li>Você já melhorou com reforço muscular antes: se tiver o protocolo antigo do fisioterapeuta, ele tem prioridade sobre esta lista.</li></ol></div>" +
   '<div class="panel"><h3>A semana em uma tabela</h3><div class="tablewrap"><table><thead><tr><th>Dia</th><th>Foco</th><th>Grupos</th><th>Intensidade</th><th>Juntos</th></tr></thead><tbody>' +
   "<tr><td><b>Seg</b></td><td>Inferiores A</td><td>Quadríceps, glúteos, glúteo médio, panturrilha, core</td><td>Alta</td><td>Série alternada</td></tr>" +
   "<tr><td><b>Ter</b></td><td>Superiores A</td><td>Peito, costas, ombros, manguito, core + HIIT na bike</td><td>Alta</td><td>Série alternada</td></tr>" +
@@ -1174,11 +1207,12 @@ PAGES.progressao = function () {
   "</div>" +
   '<div class="panel"><h3>Dupla progressão: a regra principal</h3><p>Cada exercício tem uma faixa de repetições, por exemplo 10–12. Comece com uma carga que permita 10 repetições com RPE 7–8. Quando conseguir 12 repetições em todas as séries, com a cadência certa, suba a carga no próximo treino e volte para 10.</p>' +
   '<p><b>Exemplo:</b> elevação pélvica 4 × 12–15 com 16 kg. Fez 15-15-15-15 com RPE 8? Próximo treino: 18–20 kg, buscando 12 repetições.</p></div>' +
-  '<div class="panel warn"><h3>Progressão para articulações sensíveis (ele)</h3><ol>' +
+  '<div class="panel warn"><h3>Progressão para articulações e tendões sensíveis (ele)</h3><ol>' +
   "<li><b>Primeiro a amplitude:</b> aumente a profundidade do agachamento ou do afundo só quando a atual estiver sem dor por 2 semanas.</li>" +
   "<li><b>Depois as repetições,</b> e só então a carga.</li>" +
   "<li><b>Regra das 24 h:</b> dor no joelho ou na lombar até 3/10 durante o exercício é aceitável se, no dia seguinte, estiver igual ou melhor do que antes. Se piorar, volte ao nível da semana anterior.</li>" +
-  "<li><b>Terra romeno:</b> suba no máximo 2 kg por semana e só com a coluna neutra em todas as repetições.</li></ol></div>" +
+  "<li><b>Terra romeno:</b> suba no máximo 2 kg por semana e só com a coluna neutra em todas as repetições.</li>" +
+  "<li><b>Tendões (adutor e posterior esquerdos):</b> isometria → força lenta em amplitude sem dor → amplitude maior → só então mais carga. Tendões respondem bem a carga progressiva e mal a pausas longas e picos de esforço.</li></ol></div>" +
   '<div class="panel"><h3>Quando o kit de 20 kg ficar leve</h3><p>Isso vai acontecer primeiro nos glúteos e pernas dela. Use estas técnicas, uma de cada vez, nesta ordem:</p><ol>' +
   "<li><b>Descida mais lenta:</b> 4–5 s na fase de descida.</li>" +
   "<li><b>Pausas:</b> 2–3 s na posição mais difícil.</li>" +
@@ -1226,7 +1260,7 @@ PAGES.alimentacao = function () {
 PAGES.seguranca = function () {
   return '<section class="page">' +
   '<div><div class="eyebrow">Fisioterapia e prevenção</div><h2>Segurança</h2></div>' +
-  '<div class="panel warn"><h3>Antes de começar (ele)</h3><p>Com desgaste no joelho, 4 travamentos lombares e histórico de bursite, o ideal é levar esta rotina a um ortopedista ou fisioterapeuta antes da primeira semana. A quiropraxia pode continuar, mas o exercício de fortalecimento orientado por fisioterapeuta é o tratamento com mais evidência para dor lombar recorrente e para desgaste no joelho. Um fisioterapeuta presencial pode confirmar quais exercícios desta lista são os melhores para o seu caso.</p></div>' +
+  '<div class="panel warn"><h3>Antes de começar (ele)</h3><p>Com desgaste no joelho, 4 travamentos lombares, histórico de bursite, tendinopatia nos adutores e no posterior esquerdos e uma cirurgia de hérnia em abril de 2026, o ideal é levar esta rotina a um ortopedista ou fisioterapeuta antes da primeira semana. A ressonância é de outubro de 2025, antes da cirurgia; a dor na virilha ao agachar hoje deve ser reavaliada para confirmar se vem do tendão. A quiropraxia pode continuar, mas o exercício de fortalecimento orientado por fisioterapeuta é o tratamento com mais evidência para dor lombar recorrente e para desgaste no joelho. Um fisioterapeuta presencial pode confirmar quais exercícios desta lista são os melhores para o seu caso.</p></div>' +
   '<div class="panel danger"><h3>Pare o treino e procure atendimento médico se sentir</h3><ul>' +
   "<li>Dor, aperto ou pressão no peito, que pode irradiar para braço, mandíbula ou costas.</li>" +
   "<li>Falta de ar desproporcional ao esforço, que não melhora ao parar.</li>" +
@@ -1246,6 +1280,11 @@ PAGES.seguranca = function () {
   "<li>Repouso total na cama costuma atrasar a melhora. Prefira caminhadas curtas e posições de alívio, como a respiração 90/90 com os pés no sofá.</li>" +
   "<li>Volte ao treino pela versão de “Dia de coluna sensível” (aba Guia) e só retome o terra romeno depois de 1 semana sem dor.</li>" +
   "<li>Procure avaliação se a dor descer pela perna, abaixo do joelho, ou não melhorar em 1–2 semanas.</li></ul></div>" +
+  '<div class="panel"><h3>Cirurgia de hérnia e virilha (ele)</h3><ul>' +
+  "<li>Solte o ar no esforço e nunca prenda a respiração para levantar peso: isso aumenta a pressão dentro do abdômen.</li>" +
+  "<li>Pare e procure o cirurgião se aparecer volume (caroço) na virilha ou perto da cicatriz, dor na cicatriz que aumenta com esforço, ou sensação de peso na região.</li>" +
+  "<li>Dor de tendão na virilha: até 3/10 durante o exercício é aceitável se não piorar no dia seguinte. Dor que aumenta semana a semana pede fisioterapeuta.</li>" +
+  "<li>Evite alongar os adutores e o posterior esquerdos até o limite; fortalecer com isometria funciona melhor na tendinopatia.</li></ul></div>" +
   '<div class="panel"><h3>Joelho e ombro (ele)</h3><ul>' +
   "<li>Joelho inchado, quente, que trava ou falha (“cede”): pare os exercícios de perna, mantenha só a bike leve e procure o ortopedista.</li>" +
   "<li>Ombro direito: dor à noite deitado sobre ele, ou dor ao levantar o braço que dura mais de 1 semana, pede avaliação. Nunca treine o ombro com dor acima de 3/10.</li></ul></div>" +
