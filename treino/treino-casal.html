@@ -109,6 +109,22 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; li
 }
 .wk[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.who-sel { grid-template-columns: auto repeat(3, 1fr); }
+.who-sel .wk.w-ele[aria-pressed="true"] { background: var(--ele); border-color: var(--ele); color: var(--surface); }
+.who-sel .wk.w-ela[aria-pressed="true"] { background: var(--ela); border-color: var(--ela); color: var(--surface); }
+.chip.c-ele { background: var(--ele-bg); color: var(--ele); }
+.chip.c-ela { background: var(--ela-bg); color: var(--ela); }
+.who.solo { grid-template-columns: 1fr; }
+.loads.solo { grid-template-columns: 1fr; }
+.swap { margin: 4px 0 0; font-size: .82rem; color: var(--ele); font-weight: 600; }
+.vidslot { display: grid; gap: 6px; }
+.player { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vcap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: .78rem; color: var(--muted); }
+.vcap span { min-width: 0; overflow-wrap: anywhere; }
+.vcap button { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 600; font-size: .8rem; }
+.vnote { margin: 0; font-size: .8rem; color: var(--warn); }
+.btn.video[aria-expanded="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .day {
   min-height: 52px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
   display: grid; place-items: center; padding: 4px 0; line-height: 1.1;
@@ -342,6 +358,12 @@ footer p { margin: 0; max-width: 70ch; }
       <button class="wk" type="button" data-week="3" id="wk3">3</button>
       <button class="wk" type="button" data-week="4" id="wk4">4 · Deload</button>
     </div>
+    <div class="weeks who-sel" role="group" aria-label="Quem vai treinar">
+      <span class="lbl">Treino</span>
+      <button class="wk" type="button" data-who="juntos" id="who-juntos">Juntos</button>
+      <button class="wk w-ele" type="button" data-who="ele" id="who-ele">Só ele</button>
+      <button class="wk w-ela" type="button" data-who="ela" id="who-ela">Só ela</button>
+    </div>
     <nav class="days" id="daysNav" aria-label="Dias da semana"></nav>
     <nav class="info" aria-label="Seções">
       <button type="button" data-view="guia" id="nav-guia">Guia</button>
@@ -353,6 +375,7 @@ footer p { margin: 0; max-width: 70ch; }
 </header>
 
 <div class="wrap">
+  <div class="banner" id="embedWarn" hidden>Você está vendo a página dentro do Claude, que bloqueia vídeos incorporados. Para assistir aos vídeos aqui dentro da página, abra a versão publicada fora do Claude (veja a aba Guia).</div>
   <div class="banner" id="storageWarn" hidden>O navegador não permitiu salvar dados. Você pode treinar normalmente, mas as marcações e cargas serão perdidas ao fechar a página. Tente abrir fora da janela anônima.</div>
   <main id="view" aria-live="polite"></main>
   <footer>
@@ -431,7 +454,7 @@ var DIAS = [
         f: "Afundo parado com a mão apoiada na parede, sem carga", p: "Descida de 4 s + pausa de 2 s embaixo",
         t: ["O pé de trás só se apoia; quem trabalha é a perna da frente", "Desça em linha reta, com o quadril entre os pés", "Joelho da frente alinhado com o segundo dedo do pé"],
         e: ["Passo curto demais (o calcanhar da frente levanta)", "Empurrar com a perna de trás", "Usar apoio instável, como cadeira que desliza"],
-        q: "agachamento búlgaro com halteres em casa execução" },
+        q: "agachamento búlgaro com halteres em casa execução", eleN: "Subida no degrau baixo ou afundo curto", eleQ: "subida no degrau step up execução correta" },
       { n: "Elevação pélvica", eq: "Barra montada + sofá + toalha dobrada no quadril", s: "4", r: "12–15", d: 75, c: "2-2-2", rpe: "8", j: "Lado a lado, no mesmo sofá, se houver espaço",
         ele: "Semanas 1–2: barra de 10–12 kg. Depois, 16–20 kg. Um dos melhores exercícios para você: muito glúteo com pouca carga no joelho, na coluna e no tendão posterior.",
         eleC: "Cicatriz da hérnia: apoie a barra sobre os ossos do quadril, não sobre a virilha, com toalha grossa. Se pressionar a cicatriz, segure um halter com as duas mãos sobre o quadril. Solte o ar na subida e não arqueie a lombar no topo.",
@@ -454,7 +477,7 @@ var DIAS = [
         f: "Coice sem elástico, joelho dobrado", p: "Banda mais forte + pausa de 2 s no topo",
         t: ["Quatro apoios: mãos sob os ombros, joelhos sob o quadril", "Empurre o calcanhar para trás e para cima", "Abdômen firme e quadril parado"],
         e: ["Arquear a lombar para subir mais", "Girar o quadril", "Fazer rápido, sem controle"],
-        q: "pilates board coice de glúteo", q2: "coice de glúteo com elástico quatro apoios execução" },
+        q: "coice de glúteo com elástico quatro apoios execução" },
       { n: "Agachamento isométrico na parede", eq: "Parede", s: "3", r: "30–45 s", d: 60, c: "Isometria", rpe: "7", j: "Juntos, lado a lado na parede",
         ele: "Pés na largura do quadril, joelho dobrado a ~60° (meia altura), sem descer a 90°. Exercícios parados como este costumam aliviar a dor no joelho e fortalecer o quadríceps.",
         eleC: "Se doer acima de 3/10, suba mais (menos dobra).",
@@ -526,7 +549,7 @@ var DIAS = [
         f: "Flexão na parede ou inclinada", p: "Pés elevados ou pausa de 2 s embaixo",
         t: ["Mãos um pouco além da largura dos ombros", "Corpo em linha da cabeça ao calcanhar", "Cotovelos a cerca de 45° do tronco"],
         e: ["Quadril caindo", "Cotovelos abertos a 90° (sobrecarrega o ombro)", "Amplitude pela metade"],
-        q: "pilates board flexão de braço apoios", q2: "flexão de braço execução correta iniciante" },
+        q: "flexão de braço execução correta iniciante" },
       { n: "Remada com halteres", eq: "Halteres + sofá", s: "4", r: "10–12", d: 90, c: "2-1-3", rpe: "7–8", j: "Série alternada",
         ele: "Remada unilateral com mão e joelho apoiados no sofá, halter de 10–12 kg.",
         eleC: "Lombar: não faça a remada curvada sem apoio. O apoio tira a carga da coluna.",
@@ -534,7 +557,7 @@ var DIAS = [
         f: "Remada unilateral apoiada com halter leve", p: "Pausa de 2 s com os cotovelos atrás + descida de 4 s",
         t: ["Coluna neutra do início ao fim", "Puxe os cotovelos em direção ao quadril", "Aproxime as escápulas no final"],
         e: ["Arredondar as costas", "Usar impulso do tronco", "Encolher os ombros"],
-        q: "remada unilateral com halter apoiado execução", q2: "remada curvada com halteres execução correta" },
+        q: "remada curvada com halteres execução correta", eleN: "Remada unilateral apoiada", eleQ: "remada unilateral com halter apoiado execução" },
       { n: "Supino no chão, pegada neutra", eq: "Halteres + tapete", s: "3", r: "10–12", d: 75, c: "3-1-1", rpe: "7–8", j: "Lado a lado",
         ele: "2 halteres de 8–10 kg, palmas viradas uma para a outra.",
         eleC: "O chão limita a descida e protege o ombro. Pare se o ombro direito doer.",
@@ -549,7 +572,7 @@ var DIAS = [
         f: "Banda mais leve e amplitude menor", p: "Pausa de 3 s com os cotovelos atrás",
         t: ["Sente alto, com os joelhos levemente dobrados", "Puxe as alças até a linha das costelas", "Volte devagar, deixando as escápulas se afastarem"],
         e: ["Jogar o tronco para trás para puxar", "Ombros subindo em direção às orelhas"],
-        q: "pilates board remada sentada elástico", q2: "remada sentada com elástico execução" },
+        q: "remada sentada com elástico execução" },
       { n: "Desenvolvimento com pegada neutra", eq: "Halteres + cadeira com encosto", s: "3", r: "10–12", d: 75, c: "2-1-2", rpe: "7", j: "Série alternada",
         ele: "2 halteres de 5–7 kg, palmas viradas uma para a outra, empurrando um pouco à frente da cabeça.",
         eleC: "Histórico de bursite: só a amplitude sem dor. Se o ombro direito doer acima de 3/10, troque por 3 séries de flexão inclinada.",
@@ -635,7 +658,7 @@ var DIAS = [
         f: "Perna de baixo dobrada", p: "Leve a perna para o lado depois do alongamento frontal",
         t: ["Deitado, elástico na sola do pé", "Joelho estendido sem travar", "Sinta alongar, sem dor"],
         e: ["Puxar até doer", "Tirar o quadril do chão"],
-        q: "alongamento posterior de coxa deitado com elástico" },
+        q: "alongamento posterior de coxa deitado com elástico", eleN: "Ponte isométrica (no lugar do alongamento)", eleQ: "ponte isométrica posterior de coxa tendinopatia isquiotibiais" },
       { n: "Respiração 90/90", eq: "Tapete + sofá", s: "1", r: "3 min", d: 0, c: "4 s inspira, 6 s expira", rpe: "1", j: "Juntos",
         ele: "Pés apoiados no sofá, joelhos e quadril a 90°. Posição de alívio para a lombar.", ela: "Pés apoiados no sofá, joelhos e quadril a 90°.",
         f: "Sentado com apoio nas costas", p: "Expiração de 8 s",
@@ -684,7 +707,7 @@ var DIAS = [
         f: "Sumô sem carga, amplitude menor", p: "Descida de 4 s + 1½ repetição",
         t: ["Pés além da largura dos ombros, pontas para fora", "Empurre os joelhos para fora", "Tronco alto, halter pendurado entre as pernas"],
         e: ["Joelhos fechando", "Inclinar demais o tronco à frente"],
-        q: "agachamento sumô com halter execução correta" },
+        q: "agachamento sumô com halter execução correta", eleN: "Agachamento goblet na caixa, base estreita", eleQ: "agachamento goblet na caixa com halter execução" },
       { n: "Afundo reverso alternado", eq: "Halteres", s: "3", r: "10 por perna", d: 75, c: "2-1-1", rpe: "7–8", j: "Série alternada",
         ele: "Sem carga ou 2 halteres de 4–6 kg, amplitude curta. O afundo para trás costuma incomodar menos o joelho que o para a frente.",
         eleC: "Semanas 1–2: troque por subida em degrau baixo. Depois, se a virilha ou o joelho doerem, volte ao degrau.",
@@ -700,7 +723,7 @@ var DIAS = [
         f: "Só a ponte de glúteo, sem deslizar", p: "Uma perna, ou volta lenta de 5 s",
         t: ["Calcanhares sobre a parte que desliza", "Suba o quadril e mantenha-o alto", "Puxe os calcanhares em direção ao glúteo e estenda devagar"],
         e: ["Deixar o quadril cair", "Insistir com câimbra: reduza a amplitude e alongue"],
-        q: "pilates board flexora deslizante posterior de coxa", q2: "flexora com toalha deslizante no chão" },
+        q: "flexora com toalha deslizante no chão" },
       { n: "Elevação pélvica unilateral", eq: "Sofá + tapete (halter opcional)", s: "3", r: "10–12 por perna", d: 45, c: "2-2-2", rpe: "8", j: "Lado a lado",
         ele: "Semanas 1–2: com as duas pernas. Depois, unilateral sem carga; na perna esquerda, só se o posterior não doer.",
         ela: "3–4 séries, halter de 6–10 kg no quadril.",
@@ -737,7 +760,7 @@ var DIAS = [
         f: "Escalador lento no chão", p: "Pike deslizante (quadril alto)",
         t: ["Mãos sob os ombros, prancha firme", "Traga os joelhos ao peito sem subir demais o quadril", "Volte devagar, sem deixar a lombar afundar"],
         e: ["Lombar afundando na volta", "Ombros passando à frente das mãos"],
-        q: "pilates board recolhimento de joelhos", q2: "abdominal recolhimento de joelhos com toalha deslizante" }
+        q: "abdominal recolhimento de joelhos com toalha deslizante" }
     ],
     cardio: { t: "Bike ou esteira em Zona 2", min: "12–15 min", z: "Zona 2",
       txt: "Ele na bike. Ela em caminhada rápida na esteira, sem corrida: as pernas já trabalharam pesado." },
@@ -777,7 +800,7 @@ var DIAS = [
         f: "Na parede, com as mãos próximas", p: "Pés elevados + pausa embaixo",
         t: ["Mãos na largura dos ombros ou um pouco menos", "Cotovelos rentes ao corpo", "Prancha firme do início ao fim"],
         e: ["Abrir os cotovelos", "Quadril caindo"],
-        q: "pilates board flexão pegada fechada", q2: "flexão de braço pegada fechada execução" },
+        q: "flexão de braço pegada fechada execução" },
       { n: "Pullover com halter no chão", eq: "Halter + tapete", s: "3", r: "12", d: 60, c: "3-1-2", rpe: "7", j: "Lado a lado",
         ele: "Troque por remada no pilates board com pegada neutra, 3 × 12–15.",
         eleC: "O pullover leva o ombro acima da cabeça com carga, posição que costuma irritar quem já teve bursite.",
@@ -785,7 +808,7 @@ var DIAS = [
         f: "Halter leve e amplitude curta", p: "Descida de 4 s",
         t: ["Deitada, joelhos dobrados, lombar apoiada", "Braços quase estendidos; leve o halter atrás da cabeça só até onde o ombro permite", "Traga de volta usando as costas"],
         e: ["Arquear a lombar", "Passar da amplitude confortável do ombro"],
-        q: "pullover com halter deitado no chão execução", q2: "pilates board remada pegada neutra" },
+        q: "pullover com halter deitado no chão execução", eleN: "Remada no pilates board, pegada neutra", eleQ: "remada sentada com elástico execução" },
       { n: "Elevação lateral no plano da escápula", eq: "Halteres leves ou elástico", s: "3", r: "12–15", d: 45, c: "2-1-3", rpe: "8", j: "Lado a lado",
         ele: "2 halteres de 3–5 kg, braços ~30° à frente do corpo, subindo só até 70–80°, polegar levemente para cima.",
         eleC: "Pare abaixo da linha do ombro se o ombro direito doer. Nunca faça remada alta.",
@@ -808,7 +831,7 @@ var DIAS = [
         f: "Extensão de tríceps com elástico do board", p: "Descida de 4 s",
         t: ["Cotovelos apontando para cima, perto da cabeça", "Desça o halter de forma controlada", "Abdômen firme, sem arquear a lombar"],
         e: ["Abrir os cotovelos", "Arquear a lombar"],
-        q: "tríceps francês com halter execução correta", q2: "tríceps testa com halteres deitado no chão" },
+        q: "tríceps francês com halter execução correta", eleN: "Tríceps testa no chão com halteres", eleQ: "tríceps testa com halteres deitado no chão" },
       { n: "Pull-apart com elástico", eq: "Elástico do kit", s: "3", r: "15–20", d: 30, c: "2-1-2", rpe: "7", j: "Lado a lado",
         ele: "Elástico leve, braços na altura do peito. Bom para a postura e para o ombro.",
         ela: "Elástico leve.",
@@ -847,6 +870,7 @@ var DIAS = [
       "8 flexões inclinadas"
     ]},
     intro: "6 estações, 40 s de trabalho + 20 s para trocar. Pausa de 90 s entre rodadas. Um começa na estação 1 e o outro na 4; avancem juntos. Rodadas: Semana 1: 3 · Semanas 2 e 3: 4 · Semana 4: 2. RPE 6–7. Velocidade controlada: não é corrida contra o relógio.",
+    introSolo: "6 estações, 40 s de trabalho + 20 s para trocar, em sequência. Pausa de 90 s entre rodadas. Rodadas: Semana 1: 3 · Semanas 2 e 3: 4 · Semana 4: 2. RPE 6–7. Use o cronômetro para marcar os 40 s.",
     ex: [
       { n: "Agachamento com desenvolvimento", eq: "Halteres", s: "3–4 rodadas", r: "40 s", d: 20, c: "Controlada", rpe: "6–7", j: "Circuito em dupla",
         ele: "Troque por agachamento goblet na caixa com base estreita (6–8 kg), sem o desenvolvimento.",
@@ -855,14 +879,14 @@ var DIAS = [
         f: "Agachamento com halteres nos ombros, sem empurrar", p: "Halteres mais pesados",
         t: ["Agache com os halteres apoiados nos ombros", "Use o impulso da subida para empurrar acima da cabeça", "Abdômen firme, sem arquear no topo"],
         e: ["Arquear a lombar no topo", "Joelhos para dentro"],
-        q: "agachamento com desenvolvimento thruster halteres execução" },
+        q: "agachamento com desenvolvimento thruster halteres execução", eleN: "Agachamento goblet na caixa", eleQ: "agachamento goblet na caixa com halter execução" },
       { n: "Remada no pilates board", eq: "Pilates board (cabos/bandas)", s: "3–4 rodadas", r: "40 s", d: 20, c: "2-1-2", rpe: "6–7", j: "Circuito em dupla",
         ele: "Banda forte.",
         ela: "Banda média.",
         f: "Banda mais leve", p: "Pausa de 2 s com os cotovelos atrás",
         t: ["Tronco alto", "Puxe até as costelas", "Volte devagar"],
         e: ["Jogar o tronco para trás", "Encolher os ombros"],
-        q: "pilates board remada elástico", q2: "remada com elástico execução" },
+        q: "remada com elástico execução" },
       { n: "Swing com halter", eq: "Halter montado como kettlebell", s: "3–4 rodadas", r: "40 s", d: 20, c: "Explosiva no quadril", rpe: "7", j: "Circuito em dupla",
         ele: "Troque por elevação pélvica com halter de 10 kg no quadril.",
         eleC: "Movimentos balísticos de quadril não são indicados para quem já teve travamentos lombares.",
@@ -870,7 +894,7 @@ var DIAS = [
         f: "Terra romeno com halter, sem balanço", p: "Swing com uma mão",
         t: ["É um movimento de quadril (dobradiça), não um agachamento", "Os braços só guiam; o glúteo projeta o halter até a altura do peito", "Coluna neutra e glúteo contraído no topo"],
         e: ["Levantar com os braços e ombros", "Arredondar as costas", "Usar o halter sem conferir as travas das anilhas"],
-        q: "kettlebell swing execução correta iniciante" },
+        q: "kettlebell swing execução correta iniciante", eleN: "Elevação pélvica com halter", eleQ: "elevação pélvica com halter no chão execução" },
       { n: "Flexão nos apoios", eq: "Pilates board (apoios)", s: "3–4 rodadas", r: "40 s", d: 20, c: "Ritmo próprio", rpe: "7", j: "Circuito em dupla",
         ele: "Completa, parando 2 repetições antes de perder a forma.",
         ela: "Inclinada ou com joelhos.",
@@ -946,9 +970,288 @@ var DIAS = [
   }
 ];
 
+/* ===================== VÍDEOS (verificados no YouTube) ===================== */
+var VIDEOS = {
+"abdominal recolhimento de joelhos com toalha deslizante": [
+"4w_4OZesHKc",
+"How To: Sliding Knee Tucks",
+"Live Lean TV Daily Exercises"
+],
+"afundo reverso alternado execução correta": [
+"p6S75W3TkDA",
+"AFUNDO REVERSO",
+"Equipe Fun Sports"
+],
+"afundo reverso com halteres execução": [
+"p6S75W3TkDA",
+"AFUNDO REVERSO",
+"Equipe Fun Sports"
+],
+"agachamento búlgaro com halteres em casa execução": [
+"IGf9fR4Y7Iw",
+"Como fazer agachamento búlgaro",
+"Leandro Twin"
+],
+"agachamento com desenvolvimento thruster halteres execução": [
+"Msuc04NpyFU",
+"Dumbbell Thrusters (Squat to Press)",
+"Renato Nanay Jr"
+],
+"agachamento goblet na caixa com halter execução": [
+"9MPeeeXIKLE",
+"Como fazer: Agachamento Goblet Box",
+"Core Blend Training"
+],
+"agachamento isométrico na parede wall sit execução": [
+"sHxPFpaB6W4",
+"Agachamento isométrico na parede",
+"Make You Fit O Seu Personal Trainer Online"
+],
+"agachamento sumô com halter execução correta": [
+"SozaXNWVZxA",
+"Como fazer agachamento SUMÔ ativando mais o GLÚTEO",
+"Tay Training"
+],
+"alongamento flexor do quadril ajoelhado": [
+"Vv2Y37U7eqI",
+"Alongamento - Iliopsoas Ajoelhado / Studio Fitness O2",
+"Studio Fitness O2"
+],
+"alongamento posterior de coxa deitado com elástico": [
+"r4Z87K5eIUQ",
+"Alongamento Posterior de coxa c/ elástico",
+"Coach Minutti"
+],
+"caminhada lateral com mini band glúteo médio execução": [
+"2z5sw4TbeMA",
+"Caminhada lateral com elástico",
+"Alessandra Dianin"
+],
+"caminhada leve recuperação ativa benefícios": [
+"I4Rvzr-TJuM",
+"CAMINHADA E SEUS BENEFÍCIOS",
+"Marcio Atalla"
+],
+"coice de glúteo com elástico quatro apoios execução": [
+"W_BJEOBIBbw",
+"Coice em Quatro Apoios com Elástico",
+"Mariana Jorge | Treino & Nutrição"
+],
+"como regular altura do banco da bicicleta ergométrica joelho": [
+"JF7P6b94bDs",
+"Como Regular a Bike Ergométrica: Evite Dores no Joelho e Coluna",
+"Thalita Toniatti"
+],
+"copenhagen adutor progressão joelho apoiado": [
+"DVIPuxT0ZaE",
+"Você NÃO precisa da máquina ADUTORA - Como fazer o COPENHAGEN",
+"Henrique Noal"
+],
+"crucifixo invertido com halteres execução": [
+"r1efeCcUW-8",
+"CRUCIFIXO INVERSO - 3 DICAS PARA FAZER CERTO",
+"Fit Nerdz"
+],
+"dead bug exercício abdominal execução": [
+"uQfzuKBMJeE",
+"💡 Sabe como é que o exercício Dead Bug pode fortalecer o seu core e melhorar a estabilidade?",
+"Clínica das Conchas"
+],
+"desenvolvimento de ombro com halteres pegada neutra sentado": [
+"c2ZwgNWd21k",
+"DESENVOLVIMENTO COM A PEGADA NEUTRA COM HALTERES SENTADO (exercício para ombro)",
+"Dr Rafael Gaioso de Almeida"
+],
+"elevação lateral no plano da escápula com halteres execução": [
+"lTvpFyzjHJ0",
+"Elevação lateral (plano da escapula)",
+"Gabriel Rodrigues Treinador"
+],
+"elevação pélvica com halter no chão execução": [
+"LUlcIkIsdrQ",
+"ELEVAÇÃO PÉLVICA NO SOLO COM PESO - O JEITO CERTO DE FAZER",
+"Miqueias Alves Personal"
+],
+"elevação pélvica hip thrust com barra em casa execução": [
+"ptK0azwOXwM",
+"Como fazer elevação pélvica",
+"Leandro Twin"
+],
+"elevação pélvica unilateral execução": [
+"4AeXJJRhkMw",
+"COMO REALIZAR ELEVAÇÃO PÉLVICA UNILATERAL - Fisioprev",
+"Guilherme Stellbrink I FisioPrev "
+],
+"escalador mountain climber execução correta": [
+"9wdmQlRzaO8",
+"ESCALADOR - EXECUÇÃO CORRETA (MOUNTAIN CLIMBER)",
+"Felipe Augusto"
+],
+"flexora com toalha deslizante no chão": [
+"kFLQnSYALCc",
+"Exercício em casa: Flexora com Toalha para posteriores | Home Exercise: Towel Flexor for Hamstrings",
+"Titanium TV - Titanium Gym | Body & Mind"
+],
+"flexão de braço execução correta iniciante": [
+"9ozLIq3Nmkw",
+"O melhor jeito de fazer FLEXÃO DE BRAÇO - Da iniciante a avançada",
+"Tay Training"
+],
+"flexão de braço pegada fechada execução": [
+"HM9DUyI4d-g",
+"Como fazer flexão de braço fechada",
+"Leandro Twin"
+],
+"gato camelo mobilidade coluna": [
+"SNMh1hf30Ng",
+"MOBILIDADE “GATO / CAMELO”",
+"Personal Thais Oliveira"
+],
+"isometria de adutores com bola entre os joelhos fisioterapia": [
+"moGLBpCt3No",
+"Isometria para adutores de quadril com bola",
+"Rodrigo Marcondes - Fisioterapeuta, PhD."
+],
+"kettlebell swing execução correta iniciante": [
+"MB87gQFA_y0",
+"Tutorial do Hamoy: como executar o Kettlebell Swing com perfeição",
+"Iridium Labs"
+],
+"mobilidade de quadril 90 90 execução": [
+"fmc0mIj6Ewc",
+"Mobilidade de Quadril 90/90 | Exercício de Mobilidade",
+"Ricardo Fisiologista"
+],
+"mobilidade de tornozelo joelho na parede": [
+"I53HmrTOE0Q",
+"Mobilidade de tornozelo - joelho na parede",
+"Bruno Leal Online"
+],
+"mobilidade torácica open book execução": [
+"jCPhtoVcNR0",
+"Open Book - mobilidade torácica",
+"Lya Reis Pilates"
+],
+"ostra clamshell com elástico glúteo médio execução": [
+"XgKzdYhJp1w",
+"Exercício ostra com mini band",
+"Mais leve com a Jaque 🍃"
+],
+"pallof press com elástico execução": [
+"y1fOBVtANdM",
+"Como fazer um Pallof Press com Faixa em Pé",
+"TurnFit - Vancouver Personal Trainers"
+],
+"panturrilha unilateral em pé no degrau com halter": [
+"P21ap3jlKWM",
+"PANTURRILHA UNILATERAL NO DEGRAU  - EXECUÇÃO CORRETA",
+"Jr Vieira - Treinamento e Nutrição"
+],
+"ponte isométrica posterior de coxa tendinopatia isquiotibiais": [
+"d-cel22Phps",
+"Ponte de glúteos com perna dupla - isométricos para isquiotibiais",
+"The Physio Fix"
+],
+"postura da criança alongamento": [
+"bUibpFGSSnI",
+"Postura da criança | Utthita Balasana e Balasana – Tutorial - Pri Leite",
+"Pri Leite Yoga"
+],
+"prancha abdominal execução correta": [
+"qNRqGqESAWU",
+"Como fazer abdominal prancha",
+"Leandro Twin"
+],
+"prancha com toque no ombro execução": [
+"Vhxyz6dSwTs",
+"Abdominal Toque no Ombro - COMO EXECUTAR E ERROS COMUNS",
+"Pedro Almeida - Treinador de força & Powerlifting"
+],
+"prancha lateral execução correta": [
+"zt7PjySXWCw",
+"COMO FAZER PRANCHA LATERAL - Fisioprev",
+"Guilherme Stellbrink I FisioPrev "
+],
+"pull apart com elástico execução": [
+"osRimvxXlKQ",
+"Band Pull Apart Series - Exercícios para alívio da dor no ombro",
+"Physical Therapy 101"
+],
+"pullover com halter deitado no chão execução": [
+"-KaMXMMIVrU",
+"Como fazer pull over",
+"Leandro Twin"
+],
+"remada com elástico execução": [
+"nbeUmDlFwe4",
+"Remada com elástico | EXERCÍCIO PARA COSTAS",
+"Personal Fábio Silva"
+],
+"remada curvada com halteres execução correta": [
+"T0cMo0KJXvs",
+"REMADA CURVADA COM HALTERES - COMO FAZER",
+"Miqueias Alves Personal"
+],
+"remada sentada com elástico execução": [
+"zxndd6x_NL8",
+"REMADA SENTADA COM ELÁSTICO",
+"Rodrigo Peralta"
+],
+"remada unilateral com halter apoiado execução": [
+"m4h4jT9patY",
+"Como fazer remada halteres unilateral",
+"Leandro Twin"
+],
+"respiração diafragmática 90 90 deitado": [
+"HQJ_k7qTHoA",
+"Respiração em 90 90",
+"Vida Clinic"
+],
+"rosca direta com halteres execução correta": [
+"c__3LAiXYOk",
+"ROSCA DIRETA HALTERES - O JEITO CERTO DE FAZER",
+"Miqueias Alves Personal"
+],
+"rotação externa de ombro com elástico execução fisioterapia": [
+"lWDHTERu7eY",
+"Rotação externa de ombro com elástico",
+"Suporte Saúde"
+],
+"rotação torácica deitado mobilidade": [
+"rRLxzBXquwo",
+"Rotação torácica",
+"Bruno Matoso Fisioterapia e Biomecânica "
+],
+"stiff terra romeno com halteres execução correta": [
+"3RmD9VyZZjY",
+"Levantamento Terra Romeno: O jeito certo de fazer!",
+"TREINADOR KAKÁ"
+],
+"subida no degrau step up execução correta": [
+"9LBlAgBjDKM",
+"Subida no Banco (Step Up): Aumente seu GLÚTEO com este exercício!",
+"Treinador Morin"
+],
+"supino no chão com halteres floor press execução": [
+"Z9XHtisxP3A",
+"Supino no Chão (Floor Press)",
+"DOMUS FORTITUDO"
+],
+"tríceps francês com halter execução correta": [
+"gB-QMYMlHLs",
+"Tríceps Francês com Halter Bilateral",
+"FISIculturismo.com.br"
+],
+"tríceps testa com halteres deitado no chão": [
+"VakpIeaaeXA",
+"Como fazer o  Tríceps Testa com Halteres (Aprenda em 1 Minuto)",
+"Laércio Refundini - Aulas"
+]
+};
+
 /* ===================== ARMAZENAMENTO ===================== */
-var KEY = "treino-casal-v3";
-var state = { week: 1, theme: "auto", done: {}, load: {} };
+var KEY = "treino-casal-v4";
+var state = { week: 1, theme: "auto", who: "juntos", done: {}, load: {} };
 var storageOK = true;
 
 function loadState() {
@@ -959,6 +1262,7 @@ function loadState() {
       if (s && typeof s === "object") {
         if ([1, 2, 3, 4].indexOf(s.week) >= 0) state.week = s.week;
         if (["auto", "light", "dark"].indexOf(s.theme) >= 0) state.theme = s.theme;
+        if (["juntos", "ele", "ela"].indexOf(s.who) >= 0) state.who = s.who;
         if (s.done && typeof s.done === "object") state.done = s.done;
         if (s.load && typeof s.load === "object") state.load = s.load;
       }
@@ -982,7 +1286,15 @@ function storageFail() {
   if (w) w.hidden = false;
 }
 function wk(n) { return "w" + (n || state.week); }
-function doneMap() { if (!state.done[wk()]) state.done[wk()] = {}; return state.done[wk()]; }
+function personMap(p) {
+  var w = wk();
+  if (!state.done[w]) state.done[w] = {};
+  if (!state.done[w][p]) state.done[w][p] = {};
+  return state.done[w][p];
+}
+function people() { return state.who === "juntos" ? ["ele", "ela"] : [state.who]; }
+function isDone(id) { return people().every(function (p) { return !!personMap(p)[id]; }); }
+function setDone(id, on) { people().forEach(function (p) { if (on) personMap(p)[id] = true; else delete personMap(p)[id]; }); }
 function loadMap(n) { var k = wk(n); if (!state.load[k]) state.load[k] = {}; return state.load[k]; }
 
 /* ===================== UTILIDADES ===================== */
@@ -1013,22 +1325,31 @@ function idsForDay(d) {
   return ids;
 }
 
+/* ===================== AMBIENTE ===================== */
+var IN_CLAUDE = (function () {
+  try { return !!window.claude || /claude|anthropic/i.test(location.hostname); } catch (e) { return false; }
+})();
+var FROM_FILE = location.protocol === "file:";
+
 /* ===================== RENDERIZAÇÃO ===================== */
 var VIEW = document.getElementById("view");
 var current = null;
 
 function renderNav() {
   var nav = document.getElementById("daysNav");
-  var dm = doneMap();
   nav.innerHTML = DIAS.map(function (d) {
     var ids = idsForDay(d);
-    var all = ids.every(function (k) { return dm[k]; });
+    var all = ids.every(function (k) { return isDone(k); });
     return '<button type="button" class="day' + (d.rest ? " rest" : "") + (all ? " done" : "") + '" data-view="' + d.id + '" id="nav-' + d.id + '" aria-label="' + esc(d.nome + ": " + d.foco) + '">' +
       "<b>" + d.curto + "</b><small>" + esc(d.tag) + '</small><span class="dot" aria-hidden="true"></span></button>';
   }).join("");
-  var wkBtns = document.querySelectorAll(".wk");
+  var wkBtns = document.querySelectorAll(".wk[data-week]");
   for (var i = 0; i < wkBtns.length; i++) {
     wkBtns[i].setAttribute("aria-pressed", String(Number(wkBtns[i].getAttribute("data-week")) === state.week));
+  }
+  var whoBtns = document.querySelectorAll(".wk[data-who]");
+  for (var j = 0; j < whoBtns.length; j++) {
+    whoBtns[j].setAttribute("aria-pressed", String(whoBtns[j].getAttribute("data-who") === state.who));
   }
   markNav();
 }
@@ -1041,45 +1362,96 @@ function markNav() {
 }
 
 function checkbox(id, label) {
-  var on = !!doneMap()[id];
+  var on = isDone(id);
   return '<label class="chk"><input type="checkbox" id="c-' + id + '" data-done="' + id + '"' + (on ? " checked" : "") + ' aria-label="' + esc(label) + '"><span></span></label>';
+}
+
+function vidBtn(q, label, id, k) {
+  var v = VIDEOS[q];
+  if (!v) return "";
+  return '<button type="button" class="btn video" data-vid="' + v[0] + '" data-slot="vs-' + id + '" data-k="' + k + '" aria-expanded="false">' + label + "</button>";
 }
 
 function exCard(d, ex, i) {
   var id = d.id + "-" + (i + 1);
-  var on = !!doneMap()[id];
+  var who = state.who;
+  var on = isDone(id);
   var sets = setsFor(ex.s);
   var cur = loadMap();
   var prev = state.week > 1 ? loadMap(state.week - 1) : {};
+  var name = (who === "ele" && ex.eleN) ? ex.eleN : ex.n;
   var h = '<article class="ex' + (on ? " is-done" : "") + '" id="ex-' + id + '">';
-  h += '<div class="exhead">' + checkbox(id, "Concluí " + ex.n) +
-    '<div class="t"><div class="order">' + (d.id === "sab" ? "Estação " : "Exercício ") + (i + 1) + "</div><h3>" + esc(ex.n) + '</h3><p class="eq">' + esc(ex.eq) + "</p></div></div>";
+  h += '<div class="exhead">' + checkbox(id, "Concluí " + name) +
+    '<div class="t"><div class="order">' + (d.id === "sab" ? "Estação " : "Exercício ") + (i + 1) + "</div><h3>" + esc(name) + "</h3>" +
+    ((who === "ele" && ex.eleN) ? '<p class="eq">No lugar de: ' + esc(ex.n) + "</p>" : '<p class="eq">' + esc(ex.eq) + "</p>") +
+    ((who === "juntos" && ex.eleN) ? '<p class="swap">Ele faz: ' + esc(ex.eleN) + "</p>" : "") + "</div></div>";
   h += '<dl class="specs">' +
     "<div><dt>Séries</dt><dd>" + esc(sets.v) + "</dd></div>" +
     "<div><dt>Reps</dt><dd>" + esc(ex.r) + "</dd></div>" +
     "<div><dt>Descanso</dt><dd>" + restTxt(ex.d) + "</dd></div>" +
     "<div><dt>Cadência</dt><dd>" + esc(ex.c) + "</dd></div>" +
     "<div><dt>RPE</dt><dd>" + esc(ex.rpe) + "</dd></div></dl>";
-  if (ex.j) h += '<div class="chips"><span class="chip together">Juntos · ' + esc(ex.j) + "</span>" + (sets.adj ? '<span class="chip">Séries ajustadas para a semana ' + state.week + " (original: " + esc(ex.s) + ")</span>" : "") + "</div>";
-  h += '<div class="who"><div class="ele"><b>Ele</b>' + esc(ex.ele) + (ex.eleC ? '<p class="careful"><strong>Atenção:</strong> ' + esc(ex.eleC) + "</p>" : "") +
-    '</div><div class="ela"><b>Ela</b>' + esc(ex.ela) + (ex.elaC ? '<p class="careful"><strong>Atenção:</strong> ' + esc(ex.elaC) + "</p>" : "") + "</div></div>";
+  var chips = "";
+  if (who === "juntos" && ex.j) chips += '<span class="chip together">Juntos · ' + esc(ex.j) + "</span>";
+  if (sets.adj) chips += '<span class="chip">Séries ajustadas para a semana ' + state.week + " (original: " + esc(ex.s) + ")</span>";
+  if (chips) h += '<div class="chips">' + chips + "</div>";
+  var eleBox = '<div class="ele"><b>Ele</b>' + esc(ex.ele) + (ex.eleC ? '<p class="careful"><strong>Atenção:</strong> ' + esc(ex.eleC) + "</p>" : "") + "</div>";
+  var elaBox = '<div class="ela"><b>Ela</b>' + esc(ex.ela) + (ex.elaC ? '<p class="careful"><strong>Atenção:</strong> ' + esc(ex.elaC) + "</p>" : "") + "</div>";
+  h += '<div class="who' + (who !== "juntos" ? " solo" : "") + '">' + (who !== "ela" ? eleBox : "") + (who !== "ele" ? elaBox : "") + "</div>";
   h += '<div class="levels"><div><b>Mais fácil</b>' + esc(ex.f) + "</div><div><b>Mais difícil</b>" + esc(ex.p) + "</div></div>";
   if (!d.noLoad) {
     var pe = prev[id + ":ele"], pa = prev[id + ":ela"];
-    h += '<div class="loads">' +
-      '<label class="l-ele" for="l-' + id + '-ele">Carga dele (kg)<input id="l-' + id + '-ele" data-load="' + id + ':ele" inputmode="decimal" autocomplete="off" placeholder="' + esc(pe ? "Sem. " + (state.week - 1) + ": " + pe : "ex.: 8") + '" value="' + esc(cur[id + ":ele"] || "") + '"></label>' +
-      '<label class="l-ela" for="l-' + id + '-ela">Carga dela (kg)<input id="l-' + id + '-ela" data-load="' + id + ':ela" inputmode="decimal" autocomplete="off" placeholder="' + esc(pa ? "Sem. " + (state.week - 1) + ": " + pa : "ex.: 5") + '" value="' + esc(cur[id + ":ela"] || "") + '"></label></div>';
+    var inEle = '<label class="l-ele" for="l-' + id + '-ele">Carga dele (kg)<input id="l-' + id + '-ele" data-load="' + id + ':ele" inputmode="decimal" autocomplete="off" placeholder="' + esc(pe ? "Sem. " + (state.week - 1) + ": " + pe : "ex.: 8") + '" value="' + esc(cur[id + ":ele"] || "") + '"></label>';
+    var inEla = '<label class="l-ela" for="l-' + id + '-ela">Carga dela (kg)<input id="l-' + id + '-ela" data-load="' + id + ':ela" inputmode="decimal" autocomplete="off" placeholder="' + esc(pa ? "Sem. " + (state.week - 1) + ": " + pa : "ex.: 5") + '" value="' + esc(cur[id + ":ela"] || "") + '"></label>';
+    h += '<div class="loads' + (who !== "juntos" ? " solo" : "") + '">' + (who !== "ela" ? inEle : "") + (who !== "ele" ? inEla : "") + "</div>";
   }
   h += '<div class="actions">';
-  if (ex.d) h += '<button type="button" class="btn primary" data-rest="' + ex.d + '" data-label="' + esc(ex.n) + '">Descansar ' + restTxt(ex.d) + "</button>";
-  h += '<a class="btn video" href="' + yt(ex.q) + '" target="_blank" rel="noopener noreferrer">Ver vídeo</a>';
-  if (ex.q2) h += '<a class="btn video" href="' + yt(ex.q2) + '" target="_blank" rel="noopener noreferrer">Equivalente com elástico</a>';
-  h += "</div>";
+  if (ex.d) h += '<button type="button" class="btn primary" data-rest="' + ex.d + '" data-label="' + esc(name) + '">Descansar ' + restTxt(ex.d) + "</button>";
+  if (who === "ele" && ex.eleQ) {
+    h += vidBtn(ex.eleQ, "Ver vídeo", id, "e");
+  } else {
+    h += vidBtn(ex.q, who === "juntos" && ex.eleQ ? "Vídeo (ela)" : "Ver vídeo", id, "m");
+    if (who === "juntos" && ex.eleQ) h += vidBtn(ex.eleQ, "Vídeo (versão dele)", id, "e");
+  }
+  if (ex.q2 && !(who === "ele" && ex.eleQ)) h += vidBtn(ex.q2, "Equivalente com elástico", id, "x");
+  h += '</div><div class="vidslot" id="vs-' + id + '" hidden></div>';
   h += '<details class="tech"><summary>Execução: 3 pontos-chave e erros comuns</summary><div class="cols">' +
     "<div><h4>Pontos-chave</h4><ol>" + ex.t.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" +
     '<div><h4>Evite</h4><ul class="bad">' + ex.e.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></div></details>";
   h += "</article>";
   return h;
+}
+
+/* Player de vídeo dentro do cartão: um por vez, criado só ao tocar */
+function closeVideos(exceptSlot) {
+  var slots = document.querySelectorAll(".vidslot");
+  for (var i = 0; i < slots.length; i++) {
+    if (slots[i].id === exceptSlot) continue;
+    slots[i].innerHTML = ""; slots[i].hidden = true;
+  }
+  var btns = document.querySelectorAll(".btn.video");
+  for (var j = 0; j < btns.length; j++) {
+    if (btns[j].getAttribute("data-slot") !== exceptSlot) btns[j].setAttribute("aria-expanded", "false");
+  }
+}
+function toggleVideo(btn) {
+  var slotId = btn.getAttribute("data-slot"), vid = btn.getAttribute("data-vid");
+  var slot = document.getElementById(slotId);
+  if (!slot) return;
+  if (btn.getAttribute("aria-expanded") === "true") { closeVideos(null); return; }
+  closeVideos(slotId);
+  var sib = slot.parentNode.querySelectorAll('.btn.video[data-slot="' + slotId + '"]');
+  for (var i = 0; i < sib.length; i++) sib[i].setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-expanded", "true");
+  var meta = null;
+  for (var q in VIDEOS) { if (VIDEOS[q][0] === vid) { meta = VIDEOS[q]; break; } }
+  var src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(vid) + "?rel=0&playsinline=1&modestbranding=1&autoplay=1";
+  var h = '<div class="player"><iframe src="' + src + '" title="' + esc(meta ? meta[1] : "Vídeo do exercício") + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+  h += '<p class="vcap"><span>' + esc(meta ? meta[1] + " · " + meta[2] : "") + '</span><button type="button" data-close-video="1">Fechar vídeo</button></p>';
+  if (IN_CLAUDE) h += '<p class="vnote">Dentro do Claude o vídeo não carrega. Abra a página publicada fora do Claude para assistir aqui.</p>';
+  else if (FROM_FILE) h += '<p class="vnote">Aberto direto do arquivo, o YouTube pode recusar o vídeo (erro 153). Abra a página pelo endereço publicado.</p>';
+  slot.innerHTML = h;
+  slot.hidden = false;
 }
 
 function listBlock(id, title, min, itens, open) {
@@ -1092,12 +1464,13 @@ function renderDay(d) {
   var s = SEMANAS[state.week];
   var h = '<section class="dayhead"><div class="eyebrow">' + d.nome + " · Semana " + state.week + " · " + s.nome + "</div>" +
     "<h2>" + esc(d.foco) + "</h2><p>" + esc(d.sub) + "</p>" +
-    '<div class="chips"><span class="chip num">' + esc(d.dur) + '</span><span class="chip together">Juntos · ' + esc(d.junto) + "</span></div>" +
+    '<div class="chips"><span class="chip num">' + esc(d.dur) + "</span>" +
+    (state.who === "juntos" ? '<span class="chip together">Juntos · ' + esc(d.junto) + "</span>" : '<span class="chip c-' + state.who + '">Treino individual · ' + (state.who === "ele" ? "Ele" : "Ela") + "</span>") + "</div>" +
     '<div class="progress"><div class="bar" role="progressbar" aria-label="Progresso do dia" id="pbar"><i id="pfill"></i></div><span id="ptxt">0/0</span></div></section>';
   h += '<div class="weeknote"><b>Semana ' + state.week + " · " + s.nome + ".</b> " + esc(s.txt) + "</div>";
   if (d.nota && d.id === "qua") h += '<div class="note"><h3>' + esc(d.nota.t) + "</h3>" + esc(d.nota.txt) + "</div>";
   h += listBlock(d.id + "-aq", "Aquecimento", d.aq.min, d.aq.itens, true);
-  if (d.intro) h += '<div class="note"><h3>Como funciona o circuito</h3>' + esc(d.intro) + "</div>";
+  if (d.intro) h += '<div class="note"><h3>Como funciona o circuito</h3>' + esc(state.who === "juntos" ? d.intro : (d.introSolo || d.intro)) + "</div>";
   h += '<div class="exlist">' + d.ex.map(function (ex, i) { return exCard(d, ex, i); }).join("") + "</div>";
   if (d.cardio) {
     var cid = d.id + "-cardio";
@@ -1113,8 +1486,8 @@ function renderDay(d) {
 }
 
 function updateProgress(d) {
-  var ids = idsForDay(d), dm = doneMap();
-  var n = ids.filter(function (k) { return dm[k]; }).length;
+  var ids = idsForDay(d);
+  var n = ids.filter(function (k) { return isDone(k); }).length;
   var pct = ids.length ? Math.round(n / ids.length * 100) : 0;
   var f = document.getElementById("pfill"), t = document.getElementById("ptxt"), b = document.getElementById("pbar");
   if (f) f.style.width = pct + "%";
@@ -1175,6 +1548,7 @@ PAGES.guia = function () {
   "<tr><td><b>Zona 4</b></td><td>Forte</td><td>Só poucas palavras</td><td>8–9/10</td><td>150–168</td><td>152–171</td></tr>" +
   "</tbody></table></div><p>Os batimentos são estimativas pela fórmula 208 − 0,7 × idade (ele ≈ 187, ela ≈ 190 bpm de máxima). Se usarem relógio, sirvam-se deles como referência; o teste da fala continua valendo mais.</p></div>" +
   '<div class="grid2">' +
+  '<div class="panel"><h3>Juntos ou separados</h3><p>No topo, escolha <b>Juntos</b>, <b>Só ele</b> ou <b>Só ela</b>. No modo individual, cada cartão mostra só as orientações, a carga e o vídeo de quem está treinando; quando ele faz uma variação diferente, o cartão já mostra o exercício dele. O progresso fica salvo separado para cada um: o que vocês marcam juntos conta para os dois.</p></div>' +
   '<div class="panel"><h3>Modos de treinar juntos</h3><ul>' +
   "<li><b>Série alternada:</b> um executa enquanto o outro descansa e observa a técnica (principalmente a coluna dele no terra romeno).</li>" +
   "<li><b>Lado a lado:</b> os dois fazem ao mesmo tempo, cada um com sua carga.</li>" +
@@ -1187,7 +1561,7 @@ PAGES.guia = function () {
   "<li>Esteira portátil: respeite o limite de peso do fabricante, use o clipe de segurança e deixe 2 m livres atrás.</li>" +
   "<li>Elásticos: verifique rachaduras antes de usar e prenda bem as alças no pilates board e nos móveis.</li>" +
   "<li>Use tênis na esteira e nos exercícios em pé com carga.</li></ul></div></div>" +
-  '<div class="panel"><h3>Sobre os vídeos</h3><p>Os botões “Ver vídeo” abrem uma busca no YouTube com termos em português para cada exercício. Não há vídeos incorporados porque os links não foram verificados um a um. Prefira resultados de canais de profissionais de educação física ou fisioterapia. Quando há um segundo botão, ele busca o equivalente com elástico ou a variação indicada para ele.</p></div>' +
+  '<div class="panel"><h3>Sobre os vídeos</h3><p>Cada exercício tem um vídeo que abre dentro do próprio cartão, sem sair da página. Todos os vídeos foram conferidos no YouTube (existem e permitem ser incorporados), com preferência para canais em português de educação física e fisioterapia. Os vídeos tocam pelo modo de privacidade do YouTube (youtube-nocookie.com).</p><p>Para os vídeos funcionarem, a página precisa ser aberta por um endereço na internet. Dentro do visualizador do Claude eles são bloqueados, e abrindo o arquivo direto no aparelho o YouTube pode recusar a reprodução.</p></div>' +
   "</section>";
 };
 
@@ -1333,6 +1707,12 @@ document.getElementById("themeBtn").addEventListener("click", function () {
 document.querySelector(".top").addEventListener("click", function (e) {
   var b = e.target.closest("[data-view]");
   if (b) { show(b.getAttribute("data-view")); window.scrollTo(0, 0); return; }
+  var wh = e.target.closest("[data-who]");
+  if (wh) {
+    state.who = wh.getAttribute("data-who");
+    saveState(); renderNav(); show(current);
+    return;
+  }
   var w = e.target.closest("[data-week]");
   if (w) {
     state.week = Number(w.getAttribute("data-week"));
@@ -1344,8 +1724,7 @@ VIEW.addEventListener("change", function (e) {
   var t = e.target;
   if (t.matches("[data-done]")) {
     var id = t.getAttribute("data-done");
-    var dm = doneMap();
-    if (t.checked) dm[id] = true; else delete dm[id];
+    setDone(id, t.checked);
     saveState();
     var card = document.getElementById("ex-" + id);
     if (card) card.classList.toggle("is-done", t.checked);
@@ -1369,14 +1748,16 @@ VIEW.addEventListener("click", function (e) {
   var r = e.target.closest("[data-rest]");
   if (r) { setMode("rest"); startRest(Number(r.getAttribute("data-rest")), r.getAttribute("data-label")); return; }
   if (e.target.closest("[data-sw]")) { setMode("sw"); return; }
+  var vb = e.target.closest("[data-vid]");
+  if (vb) { toggleVideo(vb); return; }
+  if (e.target.closest("[data-close-video]")) { closeVideos(null); return; }
   var reset = e.target.closest("#resetDay");
   if (reset) {
     var d = dayById(current);
     if (!d) return;
     if (resetArmed) {
       clearTimeout(resetArmed); resetArmed = null;
-      var dm = doneMap();
-      idsForDay(d).forEach(function (k) { delete dm[k]; });
+      idsForDay(d).forEach(function (k) { setDone(k, false); });
       saveState(); renderNav(); renderDay(d);
     } else {
       reset.textContent = "Toque de novo para confirmar";
@@ -1527,6 +1908,7 @@ document.addEventListener("visibilitychange", function () {
 /* ===================== INÍCIO ===================== */
 loadState();
 applyTheme();
+if (IN_CLAUDE) document.getElementById("embedWarn").hidden = false;
 var startView = location.hash.replace("#", "");
 current = (PAGES[startView] || dayById(startView)) ? startView : todayId();
 renderNav();
