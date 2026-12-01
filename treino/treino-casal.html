@@ -118,6 +118,12 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; li
 .loads.solo { grid-template-columns: 1fr; }
 .swap { margin: 4px 0 0; font-size: .82rem; color: var(--ele); font-weight: 600; }
 .vidslot { display: grid; gap: 6px; }
+.media { display: grid; gap: 4px; }
+.media img, .media video { display: block; width: 100%; max-width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; background: #FFFFFF; }
+.media video { background: #000000; }
+.media .mcap { margin: 0; font-size: .74rem; color: var(--muted); }
+.media .mph { padding: 14px; border-radius: 12px; background: var(--surface-2); color: var(--muted); font-size: .82rem; text-align: center; }
+.mctl { display: contents; }
 .player { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
 .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vcap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: .78rem; color: var(--muted); }
@@ -375,7 +381,7 @@ footer p { margin: 0; max-width: 70ch; }
 </header>
 
 <div class="wrap">
-  <div class="banner" id="embedWarn" hidden>Você está vendo a página dentro do Claude, que bloqueia vídeos incorporados. Para assistir aos vídeos aqui dentro da página, abra a versão publicada fora do Claude (veja a aba Guia).</div>
+  <div class="banner" id="embedWarn" hidden>Você está vendo a página dentro do Claude, que bloqueia GIFs e vídeos de outros sites. Para ver as demonstrações dentro da página, abra a versão publicada fora do Claude.</div>
   <div class="banner" id="storageWarn" hidden>O navegador não permitiu salvar dados. Você pode treinar normalmente, mas as marcações e cargas serão perdidas ao fechar a página. Tente abrir fora da janela anônima.</div>
   <main id="view" aria-live="polite"></main>
   <footer>
@@ -1249,6 +1255,62 @@ var VIDEOS = {
 ]
 };
 
+/* GIFs: gifdotreino.com · Vídeos: inshapeapp.com.br (endereços conferidos) */
+var MEDIA = {"seg-1":{"g":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20Goblet%20com%20Haltere.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/AGACHAMENTO-TACA-COM-HALTER.MP4","Agachamento taça com halter"]},
+"seg-2":{"g":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20B%C3%BAlgaro%20com%20Halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/BULGARO-COM-2-HALTERES-2.MP4","Búlgaro com 2 halteres"],"eg":null,"ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/STEP-UP-PESO-CORPORAL.MP4","Step up com peso corporal"]},
+"seg-3":{"g":"https://gifdotreino.com/Exercicios/Gl%C3%BAteos/Eleva%C3%A7%C3%A3o%20P%C3%A9lvica%20Com%20Barra.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-COM-TRONCO-APOIADO-NO-BANCO.MP4","Elevação pélvica com tronco apoiado no banco"]},
+"seg-4":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Caminhada%20Lateral%20com%20Faixa%20de%20Resist%C3%AAncia.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/DESLOCAMENTO-LATERAL-COM-BAND.MP4","Deslocamento lateral com miniband"]},
+"seg-5":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Gl%C3%BAteos%20Coice%20com%20Faixa%20El%C3%A1stica.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/GLUTEO-4-APOIOS-COM-BAND.MP4","4 Apoios com miniband"]},
+"seg-6":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Wall%20Sit.gif","i":null},
+"seg-7":{"g":null,"i":null},
+"seg-8":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Eleva%C3%A7%C3%A3o%20de%20Panturrilha%20em%20Uma%20Perna.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/PANTURRILHA/PANTURRILHA-UNILATERAL-NO-DEGRAU.MP4","Panturrilha unilateral no degrau"]},
+"seg-9":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ABDOMEN-SUPRA/PRANCHA-RETA-2.MP4","Prancha reta"]},
+"seg-10":{"g":null,"i":null},
+"ter-1":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Flex%C3%A3o%20inclinada.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/PEITO/FLEXAO-DE-BRACOS.MP4","Flexão de braços"],"eg":null},
+"ter-2":{"g":"https://gifdotreino.com/Exercicios/Costas/Remada%20curvada%20com%20halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/COSTAS/REMADA-CURVADA-COM-HALTERES.MP4","Remada curvada com halteres"],"eg":"https://gifdotreino.com/Exercicios/Costas/Serrote.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/COSTAS/SERROTE.MP4","Serrote"]},
+"ter-3":{"g":"https://gifdotreino.com/Exercicios/Peitoral/Supino%20com%20kettlebell%20no%20ch%C3%A3o.gif","i":null},
+"ter-4":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Remada%20sentada%20com%20faixa.gif","i":null},
+"ter-5":{"g":"https://gifdotreino.com/Exercicios/Ombros/Desenvolvimento%20de%20ombros%20com%20halteres%20em%20p%C3%A9%20com%20pegada%20neutra.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/DELTOIDE-ANTERIOR/DESENVOLVIMENTO-COM-HALTER-BANCO-90.MP4","Desenvolvimento com halter banco 90"]},
+"ter-6":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/DELTOIDE-POSTERIOR/CRUCIFIXO-INVERTIDO-COM-HALTER-SENTADO-2.MP4","Crucifixo invertido com halter sentado"]},
+"ter-7":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Rota%C3%A7%C3%A3o%20externa%20de%20ombro%20com%20faixa%20el%C3%A1stica.gif","i":null,"eg":"https://gifdotreino.com/Exercicios/Mobilidade/Rota%C3%A7%C3%A3o%20externa%20do%20ombro%20deitado%20com%20haltere.gif"},
+"ter-8":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ABDOMEN-OBLIQUO/PRANCHA-LATERAL-2.MP4","Prancha lateral"]},
+"qua-1":{"g":"https://gifdotreino.com/Exercicios/Cardio/Bike.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/CARDIO/BIKE-ERGOMETRICA.MP4","Bike ergométrica"]},
+"qua-2":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Rota%C3%A7%C3%A3o%20do%20corpo%20superior%20deitado.gif","i":null},
+"qua-3":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Alongamento%20de%20quadril%2090-90.gif","i":null},
+"qua-4":{"g":null,"i":null},
+"qua-5":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Alongamento%20dos%20flexores%20de%20quadril%20ajoelhado.gif","i":null},
+"qua-6":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Alongamento%20de%20Isquiotibiais%20deitado.gif","i":null,"eg":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Ponte%20de%20Gl%C3%BAteos.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-PESO-CORPORAL.MP4","Elevação pélvica peso corporal"]},
+"qua-7":{"g":null,"i":null},
+"qui-1":{"g":"https://gifdotreino.com/Exercicios/Pernas/Levantamento%20terra%20romeno%20com%20halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ISQUIOTIBIAIS-POSTERIOR/STIFF-COM-HALTER.MP4","Stiff com halter"]},
+"qui-2":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Ponte%20de%20Gl%C3%BAteos.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-PESO-CORPORAL.MP4","Elevação pélvica peso corporal"]},
+"qui-3":{"g":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20Sum%C3%B4%20com%20Halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ADUTOR/AGACHAMENTO-SUMO-COM-HALTER.MP4","Agachamento sumô com halter"],"eg":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20Goblet%20com%20Haltere.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/AGACHAMENTO-TACA-COM-HALTER.MP4","Agachamento taça com halter"]},
+"qui-4":{"g":"https://gifdotreino.com/Exercicios/Pernas/Avan%C3%A7o%20com%20Halteres%20para%20Tr%C3%A1s.gif","i":null},
+"qui-5":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Flex%C3%A3o%20de%20pernas%20com%20toalha.gif","i":null},
+"qui-6":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Ponte%20Unilateral%20Com%20Uma%20Perna%20Levantada.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-UNILATERAL-PESO-CORPORAL.MP4","Elevação pélvica unilateral peso corporal"]},
+"qui-7":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/ADUTOR/COPENHAGEM-2.MP4","Copenhagem"]},
+"qui-8":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/GLUTEO-OSTRA-MINIBAND.MP4","Glúteo ostra com miniband"]},
+"qui-9":{"g":null,"i":null},
+"qui-10":{"g":null,"i":null},
+"sex-1":{"g":"https://gifdotreino.com/Exercicios/Costas/Serrote.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/COSTAS/SERROTE.MP4","Serrote"]},
+"sex-2":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Flex%C3%A3o%20de%20Bra%C3%A7os%20com%20Apoio%20dos%20Joelhos%20Fechada.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/PEITO/FLEXAO-DE-BRACOS-DIAMANTE.MP4","Flexão de braços diamante"],"eg":null},
+"sex-3":{"g":"https://gifdotreino.com/Exercicios/Peitoral/Pullover%20com%20haltere.gif","i":null,"eg":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Remada%20sentada%20com%20faixa.gif","ei":null},
+"sex-4":{"g":"https://gifdotreino.com/Exercicios/Ombros/Eleva%C3%A7%C3%A3o%20lateral%20de%20bra%C3%A7os%20com%20halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/DELTOIDE-LATERAL/ELEVACAO-LATERAL-COM-HALTER-EM-PE-2.MP4","Elevação lateral com halter em pé"]},
+"sex-5":{"g":"https://gifdotreino.com/Exercicios/B%C3%ADceps/Rosca%20b%C3%ADceps%20com%20halteres.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/BICEPS/ROSCA-DIRETA-COM-HALTERES.MP4","Rosca direta com halteres"]},
+"sex-6":{"g":"https://gifdotreino.com/Exercicios/Tr%C3%ADceps/Tr%C3%ADceps%20Franc%C3%AAs%20com%20Halter%20Bilateral.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/TRICEPS/TRICEPS-FRANCES-COM-HALTER-NO-BANCO-90-2.MP4","Tríceps francês com halter no banco 90"],"eg":"https://gifdotreino.com/Exercicios/Tr%C3%ADceps/Tr%C3%ADceps%20testa%20pegada%20neutra%20com%20halteres.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/TRICEPS/TRICEPS-TESTA-COM-HALTER-NO-BANCO-RETO-2.MP4","Tríceps testa com halter no banco reto"]},
+"sex-7":{"g":null,"i":null},
+"sex-8":{"g":null,"i":["https://d34aeohwvc1m37.cloudfront.net/exercises/CARDIO/PRANCHA-TOCANDO-OS-OMBROS.MP4","Prancha tocando os ombros"]},
+"sab-1":{"g":null,"i":null,"eg":"https://gifdotreino.com/Exercicios/Pernas/Agachamento%20Goblet%20com%20Haltere.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/QUADRICEPS/AGACHAMENTO-TACA-COM-HALTER.MP4","Agachamento taça com halter"]},
+"sab-2":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Remada%20sentada%20com%20faixa.gif","i":null},
+"sab-3":{"g":"https://gifdotreino.com/Exercicios/Crossfit/Swing%20de%20kettlebell.gif","i":null,"eg":"https://gifdotreino.com/Exercicios/Gl%C3%BAteos/Ponte%20com%20Halteres.gif","ei":["https://d34aeohwvc1m37.cloudfront.net/exercises/GLUTEO/ELEVACAO-PELVICA-COM-TRONCO-APOIADO-NO-BANCO.MP4","Elevação pélvica com tronco apoiado no banco"]},
+"sab-4":{"g":"https://gifdotreino.com/Exercicios/Calistenia/Flex%C3%A3o%20inclinada.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/PEITO/FLEXAO-DE-BRACOS.MP4","Flexão de braços"],"eg":null},
+"sab-5":{"g":"https://gifdotreino.com/Exercicios/Pernas/Avan%C3%A7o%20Invertido.gif","i":null},
+"sab-6":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Escalador%20de%20Montanha.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/CARDIO/MOUNTAIN-CLIMBER-2.MP4","Mountain climber"]},
+"dom-1":{"g":"https://gifdotreino.com/Exercicios/Funcional%20e%20HIT/Caminhada%20R%C3%A1pida.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/CARDIO/ESTEIRA.MP4","Esteira"]},
+"dom-2":{"g":null,"i":null},
+"dom-3":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Alongamento%20dos%20flexores%20de%20quadril%20ajoelhado.gif","i":null},
+"dom-4":{"g":"https://gifdotreino.com/Exercicios/Mobilidade/Rota%C3%A7%C3%A3o%20espinhal%20deitado.gif","i":["https://d34aeohwvc1m37.cloudfront.net/exercises/MOBILIDADE/TORCAO-COLUNA-SOLO-2.mp4","Torção coluna solo"]},
+"dom-5":{"g":null,"i":null}};
+
 /* ===================== ARMAZENAMENTO ===================== */
 var KEY = "treino-casal-v4";
 var state = { week: 1, theme: "auto", who: "juntos", done: {}, load: {} };
@@ -1385,6 +1447,9 @@ function exCard(d, ex, i) {
     '<div class="t"><div class="order">' + (d.id === "sab" ? "Estação " : "Exercício ") + (i + 1) + "</div><h3>" + esc(name) + "</h3>" +
     ((who === "ele" && ex.eleN) ? '<p class="eq">No lugar de: ' + esc(ex.n) + "</p>" : '<p class="eq">' + esc(ex.eq) + "</p>") +
     ((who === "juntos" && ex.eleN) ? '<p class="swap">Ele faz: ' + esc(ex.eleN) + "</p>" : "") + "</div></div>";
+  var mp = who === "ele" ? "ele" : "main";
+  var mr = mediaInner(id, mp, null);
+  h += '<div class="media" id="md-' + id + '" data-p="' + mp + '" data-v="' + mr.view + '"' + (mr.html ? "" : " hidden") + ">" + mr.html + "</div>";
   h += '<dl class="specs">' +
     "<div><dt>Séries</dt><dd>" + esc(sets.v) + "</dd></div>" +
     "<div><dt>Reps</dt><dd>" + esc(ex.r) + "</dd></div>" +
@@ -1407,19 +1472,86 @@ function exCard(d, ex, i) {
   }
   h += '<div class="actions">';
   if (ex.d) h += '<button type="button" class="btn primary" data-rest="' + ex.d + '" data-label="' + esc(name) + '">Descansar ' + restTxt(ex.d) + "</button>";
-  if (who === "ele" && ex.eleQ) {
-    h += vidBtn(ex.eleQ, "Ver vídeo", id, "e");
-  } else {
-    h += vidBtn(ex.q, who === "juntos" && ex.eleQ ? "Vídeo (ela)" : "Ver vídeo", id, "m");
-    if (who === "juntos" && ex.eleQ) h += vidBtn(ex.eleQ, "Vídeo (versão dele)", id, "e");
-  }
-  if (ex.q2 && !(who === "ele" && ex.eleQ)) h += vidBtn(ex.q2, "Equivalente com elástico", id, "x");
+  h += '<span class="mctl" id="mc-' + id + '">' + mediaCtl(id, mp, mr.view) + "</span>";
+  if (ex.q2 && !(who === "ele" && ex.eleQ)) h += vidBtn(ex.q2, "Vídeo: equivalente com elástico", id, "x");
   h += '</div><div class="vidslot" id="vs-' + id + '" hidden></div>';
   h += '<details class="tech"><summary>Execução: 3 pontos-chave e erros comuns</summary><div class="cols">' +
     "<div><h4>Pontos-chave</h4><ol>" + ex.t.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" +
     '<div><h4>Evite</h4><ul class="bad">' + ex.e.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></div></details>";
   h += "</article>";
   return h;
+}
+
+/* GIF (padrão) e vídeo do inShape dentro do cartão */
+function exById(id) {
+  var parts = id.split("-"), d = dayById(parts[0]);
+  return d ? d.ex[Number(parts[1]) - 1] : null;
+}
+function mediaFor(id, p) {
+  var m = MEDIA[id] || {};
+  if (p === "ele") return { gif: ("eg" in m) ? m.eg : m.g, mp4: ("ei" in m) ? m.ei : m.i };
+  return { gif: m.g || null, mp4: m.i || null };
+}
+function hasEleVariant(id, ex) {
+  var m = MEDIA[id] || {};
+  return ("eg" in m) || ("ei" in m) || !!(ex && ex.eleQ);
+}
+function mediaInner(id, p, view) {
+  var M = mediaFor(id, p);
+  if (!M.gif && !M.mp4) return { html: "", view: "" };
+  if (!view) view = M.gif ? "gif" : "mp4";
+  if (view === "gif" && !M.gif) view = "mp4";
+  if (view === "mp4" && !M.mp4) view = "gif";
+  var tag = (state.who === "juntos" && p === "ele") ? "Versão dele · " : "";
+  if (IN_CLAUDE) return { html: '<div class="mph">' + (view === "gif" ? "O GIF" : "O vídeo") + " deste exercício aparece na versão publicada da página (o Claude bloqueia imagens e vídeos de outros sites).</div>", view: view };
+  if (view === "gif") {
+    var ex = exById(id);
+    return { view: view, html: '<img src="' + esc(M.gif) + '" alt="' + esc("Demonstração: " + (p === "ele" && ex && ex.eleN ? ex.eleN : ex ? ex.n : "")) + '" loading="lazy" decoding="async">' +
+      '<p class="mcap">' + tag + "GIF: Gif do Treino (gifdotreino.com)</p>" };
+  }
+  return { view: view, html: '<video data-src="' + esc(M.mp4[0]) + '" muted loop playsinline controls preload="none" aria-label="' + esc(M.mp4[1]) + '"></video>' +
+    '<p class="mcap">' + tag + "Vídeo: inShape · " + esc(M.mp4[1]) + "</p>" };
+}
+function mediaCtl(id, p, view) {
+  var ex = exById(id), M = mediaFor(id, p), h = "";
+  if (M.gif && M.mp4) h += '<button type="button" class="btn video" data-mtoggle="' + id + '">' + (view === "mp4" ? "Ver GIF" : "Ver vídeo") + "</button>";
+  if (!M.mp4 && ex) {
+    var q = (p === "ele" && ex.eleQ) ? ex.eleQ : ex.q;
+    h += vidBtn(q, M.gif ? "Ver vídeo" : "Ver vídeo", id, p === "ele" ? "e" : "m");
+  }
+  if (state.who === "juntos" && hasEleVariant(id, ex)) h += '<button type="button" class="btn" data-mperson="' + id + '">' + (p === "ele" ? "Ver versão principal" : "Ver versão dele") + "</button>";
+  return h;
+}
+function renderMedia(id, p, view) {
+  var box = document.getElementById("md-" + id), ctl = document.getElementById("mc-" + id);
+  if (!box || !ctl) return;
+  closeVideos(null);
+  var r = mediaInner(id, p, view);
+  box.innerHTML = r.html; box.hidden = !r.html;
+  box.setAttribute("data-p", p); box.setAttribute("data-v", r.view);
+  ctl.innerHTML = mediaCtl(id, p, r.view);
+  var v = box.querySelector("video[data-src]");
+  if (v && !v.getAttribute("src")) {
+    v.src = v.getAttribute("data-src");
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  setupMedia(box);
+}
+var mediaIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) {
+    var v = en.target;
+    if (en.isIntersecting) {
+      if (!v.getAttribute("src")) v.src = v.getAttribute("data-src");
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    } else if (!v.paused) { v.pause(); }
+  });
+}, { rootMargin: "200px" }) : null;
+function setupMedia(root) {
+  var vs = (root || VIEW).querySelectorAll("video[data-src]");
+  for (var i = 0; i < vs.length; i++) {
+    if (mediaIO) mediaIO.observe(vs[i]);
+    else if (!vs[i].getAttribute("src")) vs[i].src = vs[i].getAttribute("data-src");
+  }
 }
 
 /* Player de vídeo dentro do cartão: um por vez, criado só ao tocar */
@@ -1482,6 +1614,7 @@ function renderDay(d) {
   if (d.nota && d.id !== "qua") h += '<div class="note"><h3>' + esc(d.nota.t) + "</h3>" + esc(d.nota.txt) + "</div>";
   h += '<button type="button" class="btn resetbtn" id="resetDay">Desmarcar este dia</button>';
   VIEW.innerHTML = h;
+  setupMedia(VIEW);
   updateProgress(d);
 }
 
@@ -1561,7 +1694,7 @@ PAGES.guia = function () {
   "<li>Esteira portátil: respeite o limite de peso do fabricante, use o clipe de segurança e deixe 2 m livres atrás.</li>" +
   "<li>Elásticos: verifique rachaduras antes de usar e prenda bem as alças no pilates board e nos móveis.</li>" +
   "<li>Use tênis na esteira e nos exercícios em pé com carga.</li></ul></div></div>" +
-  '<div class="panel"><h3>Sobre os vídeos</h3><p>Cada exercício tem um vídeo que abre dentro do próprio cartão, sem sair da página. Todos os vídeos foram conferidos no YouTube (existem e permitem ser incorporados), com preferência para canais em português de educação física e fisioterapia. Os vídeos tocam pelo modo de privacidade do YouTube (youtube-nocookie.com).</p><p>Para os vídeos funcionarem, a página precisa ser aberta por um endereço na internet. Dentro do visualizador do Claude eles são bloqueados, e abrindo o arquivo direto no aparelho o YouTube pode recusar a reprodução.</p></div>' +
+  '<div class="panel"><h3>Sobre os GIFs e vídeos</h3><p><b>Padrão:</b> cada cartão abre com o GIF do exercício, do site Gif do Treino (gifdotreino.com). <b>Ver vídeo</b> troca para o vídeo de execução do inShape (inshapeapp.com.br). Quando um dos dois não tem o exercício, o cartão mostra o que existir; quando nenhum tem, o vídeo vem do YouTube (canais em português de educação física e fisioterapia). No modo Juntos, <b>Ver versão dele</b> mostra a variação que ele faz.</p><p>Os GIFs e vídeos são carregados dos sites originais (não foram copiados) e todos os endereços foram conferidos. Para funcionarem, a página precisa ser aberta por um endereço na internet: dentro do visualizador do Claude eles são bloqueados.</p></div>' +
   "</section>";
 };
 
@@ -1748,6 +1881,18 @@ VIEW.addEventListener("click", function (e) {
   var r = e.target.closest("[data-rest]");
   if (r) { setMode("rest"); startRest(Number(r.getAttribute("data-rest")), r.getAttribute("data-label")); return; }
   if (e.target.closest("[data-sw]")) { setMode("sw"); return; }
+  var mt = e.target.closest("[data-mtoggle]");
+  if (mt) {
+    var mid = mt.getAttribute("data-mtoggle"), mbox = document.getElementById("md-" + mid);
+    renderMedia(mid, mbox.getAttribute("data-p"), mbox.getAttribute("data-v") === "mp4" ? "gif" : "mp4");
+    return;
+  }
+  var mpb = e.target.closest("[data-mperson]");
+  if (mpb) {
+    var pid = mpb.getAttribute("data-mperson"), pbox = document.getElementById("md-" + pid);
+    renderMedia(pid, pbox.getAttribute("data-p") === "ele" ? "main" : "ele", null);
+    return;
+  }
   var vb = e.target.closest("[data-vid]");
   if (vb) { toggleVideo(vb); return; }
   if (e.target.closest("[data-close-video]")) { closeVideos(null); return; }
